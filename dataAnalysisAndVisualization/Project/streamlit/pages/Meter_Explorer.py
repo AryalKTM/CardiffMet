@@ -1,34 +1,30 @@
 import streamlit as st
-import pandas as pd
+from utils.charts import (
+    diurnal_profile_chart,
+    hour_dow_heatmap,
+    timeseries_line,
+    weekday_vs_weekend_chart,
+)
 from utils.data_loader import (
+    METER_TYPES,
+    get_sites,
     load_metadata,
     load_site_meter,
-    get_sites,
-    get_meter_columns_for_site,
-    METER_TYPES,
 )
 from utils.metrics import (
-    compute_series_stats,
     compute_diurnal_profile,
-    compute_weekday_weekend_profile,
     compute_heatmap_matrix,
+    compute_series_stats,
+    compute_weekday_weekend_profile,
 )
-from utils.charts import (
-    timeseries_line,
-    diurnal_profile_chart,
-    weekday_vs_weekend_chart,
-    hour_dow_heatmap,
-)
-from utils.ui import render_page_header, render_sidebar_dataset_selector
-
-cleaned = render_sidebar_dataset_selector()
+from utils.ui import render_page_header
 
 render_page_header(
     title="Meter Time-Series Explorer",
     subtitle="High-resolution exploration of hourly load profiles, diurnal curves, and weekly scheduling rhythms.",
 )
 
-meta = load_metadata(cleaned=cleaned)
+meta = load_metadata()
 sites = get_sites(meta)
 
 # --- Sidebar Filters ---
@@ -38,7 +34,7 @@ selected_site = st.sidebar.selectbox("Campus Site:", sites, index=0)
 
 # Load site-specific meter data (lightweight column filtering)
 with st.spinner(f"Loading {selected_meter.capitalize()} records for {selected_site}..."):
-    df_full = load_site_meter(selected_meter, selected_site, cleaned=cleaned)
+    df_full = load_site_meter(selected_meter, selected_site)
 
 site_buildings = list(df_full.columns)
 if not site_buildings:

@@ -1,4 +1,5 @@
 import pandas as pd
+import streamlit as st
 from utils.charts import (
     distribution_histogram,
     site_map,
@@ -8,17 +9,12 @@ from utils.charts import (
 from utils.data_loader import (
     METER_TYPES,
     load_all_meter_totals,
-    load_meter_building_counts,
     load_metadata,
     load_meter,
+    load_meter_building_counts,
 )
 from utils.metrics import compute_portfolio_kpis
-from utils.ui import render_page_header, render_sidebar_dataset_selector
-
-import streamlit as st
-
-# Sidebar data version toggle
-cleaned = render_sidebar_dataset_selector()
+from utils.ui import render_page_header
 
 render_page_header(
     title="Portfolio Overview",
@@ -26,7 +22,7 @@ render_page_header(
 )
 
 # Load metadata
-meta = load_metadata(cleaned=cleaned)
+meta = load_metadata()
 kpis = compute_portfolio_kpis(meta)
 
 # --- Section 1: Portfolio KPIs ---
@@ -111,7 +107,7 @@ st.divider()
 st.markdown("### Global Utility Consumption Breakdown")
 
 with st.spinner("Aggregating multi-utility totals across portfolio..."):
-    meter_totals = load_all_meter_totals(cleaned=cleaned)
+    meter_totals = load_all_meter_totals()
 
 col_chart, col_table = st.columns([3, 2])
 
@@ -124,13 +120,13 @@ with col_chart:
 
 with col_table:
     st.markdown("#### Utility Portfolio Summary")
-    building_counts = load_meter_building_counts(cleaned=cleaned)
+    building_counts = load_meter_building_counts()
     table_rows = []
     for m in METER_TYPES:
         col_count = building_counts.get(m)
         if col_count is None:
             try:
-                df_m = load_meter(m, nrows=5, cleaned=cleaned)
+                df_m = load_meter(m, nrows=5)
                 col_count = len(df_m.columns)
             except Exception:  # noqa: BLE001
                 col_count = 0

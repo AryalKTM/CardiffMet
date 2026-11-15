@@ -47,17 +47,3 @@ def render_page_header(title: str, subtitle: str, icon: str | None = None):
     st.title(header_text)
     st.markdown(f"<div class='page-subtitle'>{subtitle}</div>", unsafe_allow_html=True)
 
-
-def render_sidebar_dataset_selector() -> bool:
-    """Sidebar toggle to switch between Cleaned Data and Raw Data."""
-    st.sidebar.markdown("### Data Source")
-    use_cleaned = st.sidebar.toggle(
-        "Use Cleaned Data",
-        value=True,
-        help="Toggle between the preprocessed dataset (outliers capped, small gaps filled, dead columns dropped) and raw sensor readings.",
-    )
-    if use_cleaned:
-        st.sidebar.success("Active: **Cleaned & Preprocessed**")
-    else:
-        st.sidebar.warning("Active: **Raw Unprocessed**")
-    return use_cleaned

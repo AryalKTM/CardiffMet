@@ -1,9 +1,9 @@
-import streamlit as st
 import pandas as pd
+import streamlit as st
+from utils.charts import missing_comparison_bar
 from utils.data_loader import (
     load_metadata,
 )
-from utils.charts import missing_comparison_bar
 from utils.ui import render_page_header
 
 render_page_header(

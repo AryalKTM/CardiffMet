@@ -1,31 +1,28 @@
 import streamlit as st
-import pandas as pd
+from utils.charts import (
+    energy_vs_temperature_scatter,
+    weather_correlation_heatmap,
+    weather_month_hour_heatmap,
+    weather_timeseries_line,
+)
 from utils.data_loader import (
-    load_weather,
+    METER_TYPES,
+    get_meter_columns_for_site,
+    get_sites,
     load_metadata,
     load_meter,
-    get_sites,
-    get_meter_columns_for_site,
-    METER_TYPES,
+    load_weather,
 )
-from utils.metrics import compute_weather_kpis, align_energy_and_weather
-from utils.charts import (
-    weather_timeseries_line,
-    weather_month_hour_heatmap,
-    weather_correlation_heatmap,
-    energy_vs_temperature_scatter,
-)
-from utils.ui import render_page_header, render_sidebar_dataset_selector
-
-cleaned = render_sidebar_dataset_selector()
+from utils.metrics import align_energy_and_weather, compute_weather_kpis
+from utils.ui import render_page_header
 
 render_page_header(
     title="Weather & Climate Dynamics",
     subtitle="Atmospheric observations across the 19 sites and empirical correlation between ambient weather and facility energy demand.",
 )
 
-weather = load_weather(cleaned=cleaned)
-meta = load_metadata(cleaned=cleaned)
+weather = load_weather()
+meta = load_metadata()
 sites = get_sites(meta)
 
 WEATHER_VARS = [
@@ -131,7 +128,7 @@ with col_meter_sel:
 
 with st.spinner("Aligning daily energy with weather..."):
     try:
-        df_target_meter = load_meter(energy_meter_choice, cleaned=cleaned)
+        df_target_meter = load_meter(energy_meter_choice)
         site_meter_cols = get_meter_columns_for_site(df_target_meter, selected_site)
         aligned_df = align_energy_and_weather(df_target_meter, site_meter_cols, site_weather)
 
@@ -145,5 +142,5 @@ with st.spinner("Aligning daily energy with weather..."):
             )
         else:
             st.info(f"Insufficient overlapping time-series data between {energy_meter_choice} and weather for site {selected_site}.")
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         st.warning(f"Could not correlate {energy_meter_choice} with weather: {e}")
