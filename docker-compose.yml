@@ -17,6 +17,8 @@ services:
     build:
       context: ./dataAnalysisAndVisualization/Project
     restart: unless-stopped
+    ports:
+      - "8501:8501"
     volumes:
       # Mount data folder directly so it doesn't inflate docker image size
       - ./dataAnalysisAndVisualization/Project/data:/app/data:ro
@@ -32,6 +34,8 @@ services:
     build:
       context: ./progForDataAnalytics/Project
     restart: unless-stopped
+    ports:
+      - "8502:8502"
     volumes:
       - ./progForDataAnalytics/Project/data:/app/data:ro
     environment:

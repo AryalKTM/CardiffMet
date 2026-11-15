@@ -1,12 +1,7 @@
-# ==============================================================================
-# Caddyfile: Reverse Proxy & Automated HTTPS SSL for Streamlit Sites
-# Replace 'yourdomain.com' with your actual registered domain name.
-# ==============================================================================
-
-energy.yourdomain.com {
+dav.bipashreearyal.com.np {
     reverse_proxy dav-app:8501
 }
 
-health.yourdomain.com {
+pda.bipashreearyal.com.np {
     reverse_proxy pfda-app:8502
 }
