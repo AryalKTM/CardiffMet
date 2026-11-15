@@ -1,26 +1,23 @@
-import streamlit as st
 import pandas as pd
+import streamlit as st
+from utils.charts import peer_benchmark_histogram, timeseries_line
 from utils.data_loader import (
-    load_metadata,
-    load_meter_series,
-    get_sites,
-    get_usage_types,
     get_active_meters_for_building,
     get_building_info,
-    METER_TYPES,
+    get_sites,
+    get_usage_types,
+    load_metadata,
+    load_meter_series,
 )
 from utils.metrics import compute_series_stats
-from utils.charts import timeseries_line, peer_benchmark_histogram
-from utils.ui import render_page_header, render_sidebar_dataset_selector
-
-cleaned = render_sidebar_dataset_selector()
+from utils.ui import render_page_header
 
 render_page_header(
     title="Individual Building Dossier",
     subtitle="Detailed building profile, architectural specifications, multi-utility telemetry, and peer benchmarking.",
 )
 
-meta = load_metadata(cleaned=cleaned)
+meta = load_metadata()
 all_sites = get_sites(meta)
 all_usages = get_usage_types(meta)
 
@@ -92,7 +89,7 @@ if active_meters:
     for tab, meter_name in zip(meter_tabs, active_meters):
         with tab:
             try:
-                b_series = load_meter_series(meter_name, selected_building, cleaned=cleaned)
+                b_series = load_meter_series(meter_name, selected_building)
                 if b_series is not None and not b_series.empty:
                     stats = compute_series_stats(b_series)
                     
@@ -115,7 +112,7 @@ if active_meters:
                     )
                 else:
                     st.info(f"Building column not found in {meter_name}.csv.")
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 st.error(f"Error loading {meter_name}: {e}")
 else:
     st.info("No recorded meter readings found for this building.")

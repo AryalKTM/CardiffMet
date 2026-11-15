@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import pandas as pd
 import numpy as np
+import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 
@@ -20,16 +20,16 @@ def apply_theme(fig: go.Figure, height: int = 400, title: str | None = None) -> 
     fig.update_layout(
         template="plotly_white",
         height=height,
-        title=dict(text=title, font=dict(size=14, color="#1e293b")) if title else None,
-        margin=dict(l=40, r=30, t=50, b=40),
-        font=dict(family="sans-serif", size=12),
-        legend=dict(
-            orientation="h",
-            yanchor="bottom",
-            y=-0.25,
-            xanchor="center",
-            x=0.5,
-        ),
+        title={"text": title, "font": {"size": 14, "color": "#1e293b"}} if title else None,
+        margin={"l": 40, "r": 30, "t": 50, "b": 40},
+        font={"family": "sans-serif", "size": 12},
+        legend={
+            "orientation": "h",
+            "yanchor": "bottom",
+            "y": -0.25,
+            "xanchor": "center",
+            "x": 0.5,
+        },
     )
     return fig
 
@@ -71,7 +71,7 @@ def site_map(meta: pd.DataFrame, color_by: str = "site_id") -> go.Figure:
         map_style="open-street-map",
         title="Global Building Portfolio Map (Sized by Gross Floor Area)",
     )
-    fig.update_layout(height=520, margin=dict(l=0, r=0, t=40, b=0))
+    fig.update_layout(height=520, margin={"l": 0, "r": 0, "t": 40, "b": 0})
     return fig
 
 
@@ -233,8 +233,8 @@ def monthly_trend_chart(
                 y=monthly_df[col],
                 mode="lines+markers",
                 name=col,
-                line=dict(color=PALETTE[i % len(PALETTE)], width=2.5),
-                marker=dict(size=7),
+                line={"color": PALETTE[i % len(PALETTE)], "width": 2.5},
+                marker={"size": 7},
             )
         )
     fig.update_layout(
@@ -283,7 +283,7 @@ def timeseries_line(
                 y=df[col],
                 mode="lines",
                 name=col,
-                line=dict(color=PALETTE[i % len(PALETTE)], width=1.5),
+                line={"color": PALETTE[i % len(PALETTE)], "width": 1.5},
                 opacity=0.85,
             )
         )
@@ -307,15 +307,15 @@ def diurnal_profile_chart(
             y=profile_df["mean"],
             mode="lines+markers",
             name="Mean Load",
-            line=dict(color=PALETTE[0], width=2.5),
-            marker=dict(size=6),
+            line={"color": PALETTE[0], "width": 2.5},
+            marker={"size": 6},
         )
     )
     fig.update_layout(
         title=title,
         xaxis_title="Hour of Day (00:00 - 23:00)",
         yaxis_title="Average Reading",
-        xaxis=dict(dtick=2),
+        xaxis={"dtick": 2},
     )
     return apply_theme(fig, height=360)
 
@@ -333,8 +333,8 @@ def weekday_vs_weekend_chart(
             y=s_weekday.values,
             mode="lines+markers",
             name="Weekday (Mon–Fri)",
-            line=dict(color=PALETTE[1], width=2.5),
-            marker=dict(size=6),
+            line={"color": PALETTE[1], "width": 2.5},
+            marker={"size": 6},
         )
     )
     fig.add_trace(
@@ -343,15 +343,15 @@ def weekday_vs_weekend_chart(
             y=s_weekend.values,
             mode="lines+markers",
             name="Weekend (Sat–Sun)",
-            line=dict(color=PALETTE[2], width=2.5, dash="dash"),
-            marker=dict(size=6),
+            line={"color": PALETTE[2], "width": 2.5, "dash": "dash"},
+            marker={"size": 6},
         )
     )
     fig.update_layout(
         title=title,
         xaxis_title="Hour of Day (00:00 - 23:00)",
         yaxis_title="Average Reading",
-        xaxis=dict(dtick=2),
+        xaxis={"dtick": 2},
     )
     return apply_theme(fig, height=360)
 
@@ -365,12 +365,12 @@ def hour_dow_heatmap(
         pivot_df,
         aspect="auto",
         color_continuous_scale=HEATMAP_COLORSCALE,
-        labels=dict(x="Hour of Day", y="Day of Week", color="Avg Reading"),
+        labels={"x": "Hour of Day", "y": "Day of Week", "color": "Avg Reading"},
         title=title,
     )
     fig.update_layout(
-        xaxis=dict(dtick=2),
-        margin=dict(l=40, r=40, t=50, b=40),
+        xaxis={"dtick": 2},
+        margin={"l": 40, "r": 40, "t": 50, "b": 40},
         height=360,
     )
     return fig
@@ -404,10 +404,10 @@ def weather_month_hour_heatmap(p_table: pd.DataFrame, site: str) -> go.Figure:
         p_table,
         aspect="auto",
         color_continuous_scale="RdBu_r",
-        labels=dict(x="Hour of Day", y="Month", color="Temp (°C)"),
+        labels={"x": "Hour of Day", "y": "Month", "color": "Temp (°C)"},
         title=f"Outdoor Air Temperature (Month × Hour) — {site}",
     )
-    fig.update_layout(height=380, xaxis=dict(dtick=2))
+    fig.update_layout(height=380, xaxis={"dtick": 2})
     return fig
 
 

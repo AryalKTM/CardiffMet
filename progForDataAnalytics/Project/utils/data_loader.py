@@ -1,5 +1,4 @@
 import streamlit as st
-
 from utils.cleaning import load_cleaned_data
 
 

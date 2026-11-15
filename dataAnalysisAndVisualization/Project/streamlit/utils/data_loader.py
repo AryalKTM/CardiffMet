@@ -112,7 +112,7 @@ def load_meter_series(
             index_col="timestamp",
         )
         return df[building_id].astype(np.float32)
-    except Exception:
+    except Exception:  # noqa: BLE001
         return None
 
 @st.cache_data(show_spinner=False, max_entries=5)
@@ -155,7 +155,7 @@ def load_all_meter_totals(cleaned: bool = True) -> dict[str, float]:
             key = "clean" if cleaned else "raw"
             if key in data and "totals" in data[key]:
                 return data[key]["totals"]
-        except Exception:
+        except Exception:  # noqa: BLE001, S110
             pass
 
     totals = {}
@@ -176,7 +176,7 @@ def load_meter_building_counts(cleaned: bool = True) -> dict[str, int]:
             key = "clean" if cleaned else "raw"
             if key in data and "counts" in data[key]:
                 return data[key]["counts"]
-        except Exception:
+        except Exception:  # noqa: BLE001, S110
             pass
     return {}
 

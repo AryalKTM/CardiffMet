@@ -1,34 +1,32 @@
-import streamlit as st
 import pandas as pd
-from utils.data_loader import (
-    load_metadata,
-    load_meter,
-    get_sites,
-    get_meter_columns_for_site,
-    METER_TYPES,
-)
-from utils.metrics import (
-    compute_site_totals,
-    compute_top_consumers,
-    compute_monthly_aggregates,
-)
+import streamlit as st
 from utils.charts import (
-    site_consumption_bar,
-    top_consumers_bar,
     box_by_group,
     monthly_trend_chart,
     seasonal_bar_chart,
+    site_consumption_bar,
+    top_consumers_bar,
 )
-from utils.ui import render_page_header, render_sidebar_dataset_selector
-
-cleaned = render_sidebar_dataset_selector()
+from utils.data_loader import (
+    METER_TYPES,
+    get_meter_columns_for_site,
+    get_sites,
+    load_metadata,
+    load_meter,
+)
+from utils.metrics import (
+    compute_monthly_aggregates,
+    compute_site_totals,
+    compute_top_consumers,
+)
+from utils.ui import render_page_header
 
 render_page_header(
     title="Energy Analytics & Benchmarking",
     subtitle="Macro-level comparative analysis across campus sites, utility services, and facility usage categories.",
 )
 
-meta = load_metadata(cleaned=cleaned)
+meta = load_metadata()
 all_sites = get_sites(meta)
 
 # --- Global Filter Bar ---
@@ -51,7 +49,7 @@ st.divider()
 
 # Load the chosen meter dataset
 with st.spinner(f"Loading {selected_utility.capitalize()} time-series..."):
-    df_meter = load_meter(selected_utility, cleaned=cleaned)
+    df_meter = load_meter(selected_utility)
 
 # --- Section 1: Site-Level Utility Distribution ---
 st.markdown("### Campus-Level Aggregate Consumption")
@@ -105,7 +103,7 @@ for bld, total_val in building_sums.items():
     if not match.empty:
         usage = match.iloc[0].get("primaryspaceusage")
         site_id = match.iloc[0].get("site_id")
-        if pd.notna(usage) and str(usage).strip():
+        if pd.notna(usage) and str(usage).strip():  # noqa: SIM102
             if selected_site_filter == "All Sites" or site_id == selected_site_filter:
                 usage_rows.append({
                     "building": bld,
