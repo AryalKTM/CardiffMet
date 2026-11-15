@@ -1,5 +1,4 @@
 import streamlit as st
-
 from utils.data_loader import get_variables, load_data
 from utils.exploration import show_exploration
 from utils.overview import show_overview
