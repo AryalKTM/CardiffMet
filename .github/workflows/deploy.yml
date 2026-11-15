@@ -1,0 +1,34 @@
+name: Deploy to Oracle Cloud VM
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Deploy to Production VM
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: SSH to Oracle VM and Deploy
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.ORACLE_VM_HOST }}
+          username: ${{ secrets.ORACLE_VM_USER }}
+          key: ${{ secrets.ORACLE_SSH_KEY }}
+          script: |
+            set -e
+            echo "🚀 Navigating to repository directory..."
+            cd ~/CardiffMet
+
+            echo "📥 Pulling latest changes from GitHub main..."
+            git pull origin main
+
+            echo "🐳 Building and deploying Docker containers..."
+            docker compose up -d --build --remove-orphans
+
+            echo "🧹 Cleaning up dangling images..."
+            docker image prune -f
+
+            echo "✅ Deployment completed successfully!"
