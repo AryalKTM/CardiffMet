@@ -1,14 +1,16 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
-
 import streamlit as st
 
 BASE_DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 ROOT_DIR = Path(__file__).resolve().parents[2]
+SUMMARY_FILE = Path(__file__).resolve().parent / "precomputed_summary.json"
 
 METER_TYPES = [
     "electricity",
@@ -52,7 +54,7 @@ def load_metadata(cleaned: bool = True) -> pd.DataFrame:
             df[col] = pd.to_numeric(df[col], errors="coerce")
     return df
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, max_entries=2)
 def load_weather(nrows: int | None = None, cleaned: bool = True) -> pd.DataFrame:
     """Load site weather observations."""
     base_dir = _get_base_dir(cleaned)
@@ -61,15 +63,17 @@ def load_weather(nrows: int | None = None, cleaned: bool = True) -> pd.DataFrame
         weather_path = BASE_DATA_DIR / "weather" / "weather.csv"
         
     df = pd.read_csv(weather_path, parse_dates=["timestamp"], nrows=nrows)
+    for col in df.select_dtypes(include="float64").columns:
+        df[col] = df[col].astype(np.float32)
     return df
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, max_entries=1)
 def load_meter(
     meter_type: str,
     nrows: int | None = None,
     cleaned: bool = True,
 ) -> pd.DataFrame:
-    """Load hourly time-series readings for a given meter type."""
+    """Load hourly time-series readings for a given meter type with float32 optimization."""
     base_dir = _get_base_dir(cleaned)
     file_path = base_dir / "meters" / f"{meter_type}.csv"
     if not file_path.exists():
@@ -83,11 +87,77 @@ def load_meter(
         index_col="timestamp",
         nrows=nrows,
     )
+    for col in df.select_dtypes(include="float64").columns:
+        df[col] = df[col].astype(np.float32)
+    return df
+
+@st.cache_data(show_spinner=False, max_entries=20)
+def load_meter_series(
+    meter_type: str,
+    building_id: str,
+    cleaned: bool = True,
+) -> pd.Series | None:
+    """Load hourly time-series readings for a single building column (low memory)."""
+    base_dir = _get_base_dir(cleaned)
+    file_path = base_dir / "meters" / f"{meter_type}.csv"
+    if not file_path.exists():
+        file_path = BASE_DATA_DIR / "meters" / f"{meter_type}.csv"
+    if not file_path.exists():
+        return None
+    try:
+        df = pd.read_csv(
+            file_path,
+            usecols=["timestamp", building_id],
+            parse_dates=["timestamp"],
+            index_col="timestamp",
+        )
+        return df[building_id].astype(np.float32)
+    except Exception:
+        return None
+
+@st.cache_data(show_spinner=False, max_entries=5)
+def load_site_meter(
+    meter_type: str,
+    site: str,
+    cleaned: bool = True,
+) -> pd.DataFrame:
+    """Load hourly time-series readings only for buildings belonging to a specific site."""
+    base_dir = _get_base_dir(cleaned)
+    file_path = base_dir / "meters" / f"{meter_type}.csv"
+    if not file_path.exists():
+        file_path = BASE_DATA_DIR / "meters" / f"{meter_type}.csv"
+    if not file_path.exists():
+        raise FileNotFoundError(f"Meter file '{meter_type}.csv' not found in {base_dir}")
+
+    header_cols = list(pd.read_csv(file_path, nrows=0).columns)
+    site_prefix = f"{site}_"
+    target_cols = ["timestamp"] + [c for c in header_cols if c.startswith(site_prefix)]
+    if len(target_cols) <= 1:
+        return pd.DataFrame()
+
+    df = pd.read_csv(
+        file_path,
+        usecols=target_cols,
+        parse_dates=["timestamp"],
+        index_col="timestamp",
+    )
+    for col in df.select_dtypes(include="float64").columns:
+        df[col] = df[col].astype(np.float32)
     return df
 
 @st.cache_data(show_spinner=False)
 def load_all_meter_totals(cleaned: bool = True) -> dict[str, float]:
-    """Compute aggregate consumption total for each meter type (cached)."""
+    """Compute aggregate consumption total for each meter type (fast precomputed cache)."""
+    if SUMMARY_FILE.exists():
+        try:
+            with open(SUMMARY_FILE, "r") as f:
+                data = json.load(f)
+            key = "clean" if cleaned else "raw"
+            if key in data and "totals" in data[key]:
+                return data[key]["totals"]
+        except Exception:
+            pass
+
     totals = {}
     for m in METER_TYPES:
         try:
@@ -96,6 +166,19 @@ def load_all_meter_totals(cleaned: bool = True) -> dict[str, float]:
         except Exception:  # noqa: BLE001
             totals[m] = 0.0
     return totals
+
+def load_meter_building_counts(cleaned: bool = True) -> dict[str, int]:
+    """Return building counts equipped per meter type (fast precomputed cache)."""
+    if SUMMARY_FILE.exists():
+        try:
+            with open(SUMMARY_FILE, "r") as f:
+                data = json.load(f)
+            key = "clean" if cleaned else "raw"
+            if key in data and "counts" in data[key]:
+                return data[key]["counts"]
+        except Exception:
+            pass
+    return {}
 
 def get_sites(meta: pd.DataFrame) -> list[str]:
     """Return sorted unique site identifiers."""

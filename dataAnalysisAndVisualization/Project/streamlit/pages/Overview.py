@@ -8,6 +8,7 @@ from utils.charts import (
 from utils.data_loader import (
     METER_TYPES,
     load_all_meter_totals,
+    load_meter_building_counts,
     load_metadata,
     load_meter,
 )
@@ -123,13 +124,16 @@ with col_chart:
 
 with col_table:
     st.markdown("#### Utility Portfolio Summary")
+    building_counts = load_meter_building_counts(cleaned=cleaned)
     table_rows = []
     for m in METER_TYPES:
-        try:
-            df_m = load_meter(m, nrows=5, cleaned=cleaned)
-            col_count = len(df_m.columns)
-        except Exception:  # noqa: BLE001
-            col_count = 0
+        col_count = building_counts.get(m)
+        if col_count is None:
+            try:
+                df_m = load_meter(m, nrows=5, cleaned=cleaned)
+                col_count = len(df_m.columns)
+            except Exception:  # noqa: BLE001
+                col_count = 0
         table_rows.append({
             "Utility": m.capitalize(),
             "Buildings Equipped": col_count,

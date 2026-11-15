@@ -1,0 +1,46 @@
+{
+  "clean": {
+    "totals": {
+      "electricity": 3652094661.2893715,
+      "chilledwater": 434852988160.9781,
+      "gas": 1771014957.864695,
+      "hotwater": 123649045565.56442,
+      "steam": 2785194436.2920384,
+      "water": 1201580765.726261,
+      "irrigation": 152049436.5324619,
+      "solar": 1520332.7998
+    },
+    "counts": {
+      "electricity": 1572,
+      "chilledwater": 548,
+      "gas": 177,
+      "hotwater": 184,
+      "steam": 350,
+      "water": 144,
+      "irrigation": 37,
+      "solar": 4
+    }
+  },
+  "raw": {
+    "totals": {
+      "electricity": 3653670996.2971997,
+      "chilledwater": 439264714952.2036,
+      "gas": 1838419654.8419,
+      "hotwater": 130445000400.12033,
+      "steam": 12967736894.9242,
+      "water": 1241816207.03,
+      "irrigation": 192595739.88609996,
+      "solar": 1525580.2387999997
+    },
+    "counts": {
+      "electricity": 1578,
+      "chilledwater": 555,
+      "gas": 177,
+      "hotwater": 185,
+      "steam": 370,
+      "water": 146,
+      "irrigation": 37,
+      "solar": 5
+    }
+  }
+}

@@ -19,16 +19,16 @@ jobs:
           key: ${{ secrets.ORACLE_SSH_KEY }}
           script: |
             set -e
-            echo "🚀 Navigating to repository directory..."
+            echo "Navigating to repository directory..."
             cd ~/CardiffMet
 
-            echo "📥 Pulling latest changes from GitHub main..."
+            echo "Pulling latest changes from GitHub main..."
             git pull origin main
 
-            echo "🐳 Building and deploying Docker containers..."
+            echo "Building and deploying Docker containers..."
             docker compose up -d --build --remove-orphans
 
-            echo "🧹 Cleaning up dangling images..."
+            echo "Cleaning up dangling images..."
             docker image prune -f
 
-            echo "✅ Deployment completed successfully!"
+            echo "Deployment completed successfully!"

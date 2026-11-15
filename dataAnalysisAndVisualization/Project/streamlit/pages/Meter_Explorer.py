@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 from utils.data_loader import (
     load_metadata,
-    load_meter,
+    load_site_meter,
     get_sites,
     get_meter_columns_for_site,
     METER_TYPES,
@@ -36,11 +36,11 @@ st.sidebar.markdown("### Meter Filters")
 selected_meter = st.sidebar.selectbox("Meter Utility:", METER_TYPES, index=0, format_func=lambda x: x.capitalize())
 selected_site = st.sidebar.selectbox("Campus Site:", sites, index=0)
 
-# Load meter data
+# Load site-specific meter data (lightweight column filtering)
 with st.spinner(f"Loading {selected_meter.capitalize()} records for {selected_site}..."):
-    df_full = load_meter(selected_meter, cleaned=cleaned)
+    df_full = load_site_meter(selected_meter, selected_site, cleaned=cleaned)
 
-site_buildings = get_meter_columns_for_site(df_full, selected_site)
+site_buildings = list(df_full.columns)
 if not site_buildings:
     st.warning(f"No {selected_meter.capitalize()} meter records available for site **{selected_site}**.")
     st.stop()

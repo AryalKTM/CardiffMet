@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 from utils.data_loader import (
     load_metadata,
-    load_meter,
+    load_meter_series,
     get_sites,
     get_usage_types,
     get_active_meters_for_building,
@@ -85,26 +85,15 @@ st.divider()
 st.markdown("### Active Meter Readings (2016–2017)")
 
 # Detect active meters
-active_meters = []
-for m in METER_TYPES:
-    try:
-        df_check = load_meter(m, nrows=5, cleaned=cleaned)
-        if selected_building in df_check.columns:
-            active_meters.append(m)
-    except Exception:
-        pass
-
-if not active_meters:
-    active_meters = get_active_meters_for_building(meta, selected_building)
+active_meters = get_active_meters_for_building(meta, selected_building)
 
 if active_meters:
     meter_tabs = st.tabs([m.capitalize() for m in active_meters])
     for tab, meter_name in zip(meter_tabs, active_meters):
         with tab:
             try:
-                df_b_meter = load_meter(meter_name, cleaned=cleaned)
-                if selected_building in df_b_meter.columns:
-                    b_series = df_b_meter[selected_building]
+                b_series = load_meter_series(meter_name, selected_building, cleaned=cleaned)
+                if b_series is not None and not b_series.empty:
                     stats = compute_series_stats(b_series)
                     
                     # KPIs
