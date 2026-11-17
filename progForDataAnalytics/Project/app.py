@@ -3,7 +3,9 @@ from utils.data_loader import get_variables, load_data
 from utils.exploration import show_exploration
 from utils.overview import show_overview
 
-st.set_page_config(page_title="Bipashree Aryal - CMP7005", page_icon="🩺", layout="wide")
+st.set_page_config(
+    page_title="Bipashree Aryal - CMP7005", page_icon=":stethoscope:", layout="wide"
+)
 
 df = load_data()
 
@@ -19,6 +21,8 @@ selected_numerical = [
     "Cholesterol_mg_dL",
     "Pulse_Pressure",
     "Mean_Arterial_Pressure",
+    "Systolic_BP_mmHg",
+    "Diastolic_BP_mmHg",
 ]
 selected_categorical = [
     "Gender",
@@ -30,10 +34,12 @@ selected_categorical = [
     "Family_History_HTN",
     "Age_Group",
     "BMI_Group",
+    "BP_Category",
 ]
 
 st.info(
-    "This is an app for Educational purposes only, diagnostic use is strictly prohibited."
+    "This app is for educational purposes only. It must not be used for clinical "
+    "diagnosis or medical decision-making."
 )
 st.sidebar.header("Hypertension Data")
 
@@ -41,12 +47,14 @@ page = st.sidebar.radio("Select Section", ["Data Overview", "Interactive Explora
 
 st.sidebar.subheader("Filter Population")
 
+# --- Age range ---
 min_age = int(df["Age"].min())
 max_age = int(df["Age"].max())
 age_range = st.sidebar.slider(
     "Age Range", min_value=min_age, max_value=max_age, value=(min_age, max_age)
 )
 
+# --- Gender ---
 st.sidebar.write("**Gender**")
 include_female = st.sidebar.checkbox("Female", value=True)
 include_male = st.sidebar.checkbox("Male", value=True)
@@ -57,11 +65,42 @@ if include_female:
 if include_male:
     selected_genders.append("Male")
 
+# --- Hypertension status ---
+htn_options = df["Hypertension"].dropna().unique().tolist()
+selected_htn = st.sidebar.multiselect(
+    "Hypertension Status",
+    options=htn_options,
+    default=htn_options,
+)
+
+# --- BP Category ---
+bp_options = df["BP_Category"].dropna().unique().tolist()
+selected_bp = st.sidebar.multiselect(
+    "Blood Pressure Category",
+    options=bp_options,
+    default=bp_options,
+)
+
+# --- Smoking status ---
+smoking_options = df["Smoking_Status"].dropna().unique().tolist()
+selected_smoking = st.sidebar.multiselect(
+    "Smoking Status",
+    options=smoking_options,
+    default=smoking_options,
+)
+
+# --- Apply filters ---
 filtered_df = df[
     (df["Age"] >= age_range[0])
     & (df["Age"] <= age_range[1])
     & (df["Gender"].isin(selected_genders))
+    & (df["Hypertension"].isin(selected_htn))
+    & (df["BP_Category"].isin(selected_bp))
+    & (df["Smoking_Status"].isin(selected_smoking))
 ]
+
+st.sidebar.markdown("---")
+st.sidebar.write(f"**Matching patients:** {len(filtered_df):,} of {len(df):,}")
 
 if filtered_df.empty:
     st.warning(
