@@ -2,16 +2,34 @@ import pandas as pd
 import plotly.express as px
 import plotly.figure_factory as ff
 import streamlit as st
+from utils.stats import (
+    describe_correlation,
+    pearson_r,
+    summary_stats,
+    top_correlated_pairs,
+)
 
 
-def _descriptive_stats_callout(series, label):
-    """Render a compact descriptive statistics row beneath a numerical chart."""
-    col1, col2, col3, col4, col5 = st.columns(5)
-    col1.metric("Mean", f"{series.mean():.2f}")
-    col2.metric("Median", f"{series.median():.2f}")
-    col3.metric("Std Dev", f"{series.std():.2f}")
-    col4.metric("Min", f"{series.min():.2f}")
-    col5.metric("Max", f"{series.max():.2f}")
+def _descriptive_stats_panel(series, label):
+    """Render a full descriptive statistics panel beneath a numerical chart."""
+    stats = summary_stats(series.dropna())
+
+    with st.expander(f"Descriptive statistics for {label}"):
+        col1, col2, col3, col4 = st.columns(4)
+        col1.metric("Mean", stats["mean"])
+        col2.metric("Median", stats["median"])
+        col3.metric("Std Dev", stats["std"])
+        col4.metric("IQR", stats["iqr"])
+
+        col5, col6, col7, col8 = st.columns(4)
+        col5.metric("Min", stats["min"])
+        col6.metric("Max", stats["max"])
+        col7.metric("Skewness", stats["skewness"])
+        col8.metric("Kurtosis", stats["kurtosis"])
+
+        st.write(
+            f"IQR-based outlier count (Tukey fences): **{stats['n_outliers']}** observation(s)"
+        )
 
 
 def _show_univariate(filtered_df, numerical_variables, categorical_variables):
@@ -59,7 +77,7 @@ def _show_univariate(filtered_df, numerical_variables, categorical_variables):
             )
 
         st.plotly_chart(fig, use_container_width=True)
-        _descriptive_stats_callout(filtered_df[variable].dropna(), variable)
+        _descriptive_stats_panel(filtered_df[variable], variable)
         st.write(
             f"The histogram above shows the frequency distribution of **{variable}** "
             "across the filtered patient group. Adjust the bin count to reveal finer "
@@ -164,24 +182,14 @@ def _show_bivariate(filtered_df, numerical_variables, categorical_variables):
         )
         st.plotly_chart(fig, use_container_width=True)
 
-        correlation = filtered_df[x_variable].corr(filtered_df[y_variable])
+        r = pearson_r(filtered_df, x_variable, y_variable)
         c1, c2 = st.columns(2)
-        c1.metric("Pearson Correlation", f"{correlation:.3f}")
+        c1.metric("Pearson Correlation", f"{r:.3f}")
         c2.metric("Patients Plotted", f"{len(filtered_df):,}")
         st.write(
             f"This scatter plot shows the relationship between **{x_variable}** and "
-            f"**{y_variable}**. The Pearson correlation coefficient is "
-            f"**{correlation:.3f}**, indicating a "
-            + (
-                "strong"
-                if abs(correlation) >= 0.6
-                else "moderate"
-                if abs(correlation) >= 0.3
-                else "weak"
-            )
-            + " "
-            + ("positive" if correlation >= 0 else "negative")
-            + " linear association."
+            f"**{y_variable}**. The Pearson r is **{r:.3f}**, indicating a "
+            f"**{describe_correlation(r)}** linear association."
         )
 
     else:
@@ -332,30 +340,16 @@ def _show_multivariate(filtered_df, numerical_variables, categorical_variables):
             )
             st.plotly_chart(fig, use_container_width=True)
 
-            strongest = (
-                corr.where(
-                    pd.np.triu(pd.np.ones(corr.shape), k=1).astype(bool)
-                    if hasattr(pd, "np")
-                    else __import__("numpy")
-                    .triu(__import__("numpy").ones(corr.shape), k=1)
-                    .astype(bool)
-                )
-                .stack()
-                .abs()
-                .idxmax()
-            )
-            import numpy as np
-
-            mask = np.triu(np.ones(corr.shape), k=1).astype(bool)
-            pairs = corr.where(mask).stack()
-            if not pairs.empty:
-                strongest_pair = pairs.abs().idxmax()
-                strongest_val = pairs[strongest_pair]
-                st.write(
-                    f"The strongest pairwise correlation in the selection is between "
-                    f"**{strongest_pair[0]}** and **{strongest_pair[1]}** "
-                    f"(r = **{strongest_val:.2f}**)."
-                )
+            top_pairs = top_correlated_pairs(filtered_df, selected_cols, n=5)
+            with st.expander("Top correlated variable pairs"):
+                st.dataframe(top_pairs, use_container_width=True)
+                if not top_pairs.empty:
+                    best = top_pairs.iloc[0]
+                    st.write(
+                        f"The strongest pairwise correlation is between "
+                        f"**{best['Variable A']}** and **{best['Variable B']}** "
+                        f"(r = **{best['Pearson r']:.3f}**)."
+                    )
             st.write(
                 "Values near +1 indicate a strong positive relationship, near -1 a strong "
                 "negative relationship, and near 0 little to no linear association."
