@@ -3,13 +3,12 @@ from pathlib import Path
 
 import streamlit as st
 
-# Ensure streamlit folder is in python path
 STREAMLIT_DIR = Path(__file__).resolve().parent
 if str(STREAMLIT_DIR) not in sys.path:
     sys.path.insert(0, str(STREAMLIT_DIR))
 
 st.set_page_config(
-    page_title="BDG2 Building Energy Intelligence",
+    page_title="Bipashree Aryal - DAS7000",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -24,8 +23,4 @@ pages = [
 ]
 
 nav = st.navigation(pages)
-
-st.sidebar.markdown("## **Energy Intelligence**")
-st.sidebar.caption("Building Data Genome Project 2 | 1,636 Buildings | 19 Sites")
-
 nav.run()

@@ -4,7 +4,6 @@ import streamlit as st
 
 
 def inject_custom_styles():
-    """Inject subtle, modern CSS improvements for card styling and layouts."""
     st.markdown(
         """
         <style>
