@@ -2,6 +2,7 @@ import streamlit as st
 from utils.data_loader import get_variables, load_data
 from utils.exploration import show_exploration
 from utils.overview import show_overview
+from utils.quality_page import show_quality
 
 st.set_page_config(
     page_title="Bipashree Aryal - CMP7005", page_icon=":stethoscope:", layout="wide"
@@ -43,7 +44,10 @@ st.info(
 )
 st.sidebar.header("Hypertension Data")
 
-page = st.sidebar.radio("Select Section", ["Data Overview", "Interactive Exploration"])
+page = st.sidebar.radio(
+    "Select Section",
+    ["Data Overview", "Interactive Exploration", "Data Quality"],
+)
 
 st.sidebar.subheader("Filter Population")
 
@@ -112,3 +116,5 @@ if page == "Data Overview":
     show_overview(filtered_df)
 elif page == "Interactive Exploration":
     show_exploration(filtered_df, selected_numerical, selected_categorical)
+elif page == "Data Quality":
+    show_quality(filtered_df, selected_numerical, selected_categorical)
