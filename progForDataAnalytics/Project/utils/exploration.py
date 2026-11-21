@@ -1,6 +1,7 @@
+import numpy as np
 import pandas as pd
 import plotly.express as px
-import plotly.figure_factory as ff
+import plotly.graph_objects as go
 import streamlit as st
 from utils.stats import (
     describe_correlation,
@@ -8,6 +9,28 @@ from utils.stats import (
     summary_stats,
     top_correlated_pairs,
 )
+
+
+def _kde_line(series, n_points=300):
+    """
+    Compute a Gaussian KDE curve using only numpy.
+
+    Returns x and y arrays suitable for a Plotly line trace.
+    """
+    data = series.dropna().to_numpy(dtype=float)
+    n = len(data)
+    if n < 2:
+        return np.array([]), np.array([])
+
+    # Silverman's rule-of-thumb bandwidth
+    std = data.std(ddof=1)
+    bw = 1.06 * std * n ** (-1 / 5)
+
+    x = np.linspace(data.min(), data.max(), n_points)
+    # Vectorised Gaussian kernel: shape (n_points, n)
+    z = (x[:, None] - data[None, :]) / bw
+    y = np.exp(-0.5 * z**2).mean(axis=1) / (bw * np.sqrt(2 * np.pi))
+    return x, y
 
 
 def _descriptive_stats_panel(series, label):
@@ -48,19 +71,39 @@ def _show_univariate(filtered_df, numerical_variables, categorical_variables):
         )
         show_kde = col_opt2.checkbox("Overlay KDE curve", value=False)
 
+        series = filtered_df[variable].dropna()
+
         if show_kde:
-            valid = filtered_df[variable].dropna()
-            fig = ff.create_distplot(
-                [valid.tolist()],
-                group_labels=[variable],
-                bin_size=(valid.max() - valid.min()) / nbins if nbins else 1,
-                show_rug=False,
+            x_kde, y_kde = _kde_line(series)
+
+            # Histogram (count-based, converted to density for overlay)
+            fig = go.Figure()
+            fig.add_trace(
+                go.Histogram(
+                    x=series,
+                    nbinsx=nbins,
+                    histnorm="probability density",
+                    name=variable,
+                    marker_color="#636EFA",
+                    opacity=0.65,
+                )
             )
+            if len(x_kde) > 0:
+                fig.add_trace(
+                    go.Scatter(
+                        x=x_kde,
+                        y=y_kde,
+                        mode="lines",
+                        name="KDE",
+                        line=dict(color="#EF553B", width=2),
+                    )
+                )
             fig.update_layout(
                 title=f"Distribution of {variable} with KDE",
                 xaxis_title=variable,
                 yaxis_title="Density",
-                showlegend=False,
+                bargap=0.05,
+                legend_title_text="",
             )
         else:
             fig = px.histogram(
