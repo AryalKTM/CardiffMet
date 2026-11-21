@@ -18,6 +18,7 @@ lib/
 lib64/
 parts/
 sdist/
+skills/
 var/
 wheels/
 share/python-wheels/
