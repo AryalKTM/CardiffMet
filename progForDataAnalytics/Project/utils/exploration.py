@@ -33,6 +33,62 @@ def _kde_line(series, n_points=300):
     return x, y
 
 
+def _ols_line(x_vals, y_vals, n_points=200):
+    """Return (x, y) for an OLS trendline computed with numpy.polyfit."""
+    mask = ~(np.isnan(x_vals) | np.isnan(y_vals))
+    x_clean, y_clean = x_vals[mask], y_vals[mask]
+    if len(x_clean) < 2:
+        return np.array([]), np.array([])
+    coeffs = np.polyfit(x_clean, y_clean, 1)
+    x_line = np.linspace(x_clean.min(), x_clean.max(), n_points)
+    y_line = np.polyval(coeffs, x_line)
+    return x_line, y_line
+
+
+def _lowess_line(x_vals, y_vals, frac=0.3, n_points=200):
+    """
+    Pure-numpy LOWESS smoother (no statsmodels required).
+
+    Uses a tricube kernel with a fraction-based bandwidth.
+    """
+    mask = ~(np.isnan(x_vals) | np.isnan(y_vals))
+    x_clean, y_clean = x_vals[mask], y_vals[mask]
+    if len(x_clean) < 4:
+        return np.array([]), np.array([])
+
+    sort_idx = np.argsort(x_clean)
+    x_s, y_s = x_clean[sort_idx], y_clean[sort_idx]
+    n = len(x_s)
+    half_window = max(int(np.ceil(frac * n / 2)), 2)
+
+    smoothed = np.empty(n)
+    for i in range(n):
+        lo = max(0, i - half_window)
+        hi = min(n, i + half_window + 1)
+        x_w, y_w = x_s[lo:hi], y_s[lo:hi]
+        d = np.abs(x_w - x_s[i])
+        max_d = d.max() if d.max() > 0 else 1.0
+        u = d / max_d
+        weights = (1 - u**3) ** 3  # tricube
+        weights = np.maximum(weights, 0)
+        w_sum = weights.sum()
+        if w_sum == 0:
+            smoothed[i] = y_s[i]
+            continue
+        # Weighted linear fit
+        wx = (weights * x_w).sum() / w_sum
+        wy = (weights * y_w).sum() / w_sum
+        num = (weights * (x_w - wx) * (y_w - wy)).sum()
+        den = (weights * (x_w - wx) ** 2).sum()
+        slope = num / den if den != 0 else 0.0
+        smoothed[i] = wy + slope * (x_s[i] - wx)
+
+    # Interpolate to a fixed number of output points
+    x_out = np.linspace(x_s.min(), x_s.max(), n_points)
+    y_out = np.interp(x_out, x_s, smoothed)
+    return x_out, y_out
+
+
 def _descriptive_stats_panel(series, label):
     """Render a full descriptive statistics panel beneath a numerical chart."""
     stats = summary_stats(series.dropna())
@@ -76,7 +132,6 @@ def _show_univariate(filtered_df, numerical_variables, categorical_variables):
         if show_kde:
             x_kde, y_kde = _kde_line(series)
 
-            # Histogram (count-based, converted to density for overlay)
             fig = go.Figure()
             fig.add_trace(
                 go.Histogram(
@@ -203,18 +258,12 @@ def _show_bivariate(filtered_df, numerical_variables, categorical_variables):
             ["None", "Hypertension", "Gender", "Age_Group", "BMI_Group"],
         )
 
-        trendline_map = {
-            "None": None,
-            "OLS (linear)": "ols",
-            "LOWESS (smoothed)": "lowess",
-        }
-
+        # Build the base scatter using px (handles colour grouping cleanly)
         fig = px.scatter(
             filtered_df,
             x=x_variable,
             y=y_variable,
             color=colour_by if colour_by != "None" else None,
-            trendline=trendline_map[trendline],
             title=f"{x_variable} vs {y_variable}",
             opacity=0.6,
             color_discrete_sequence=px.colors.qualitative.Safe,
@@ -223,6 +272,30 @@ def _show_bivariate(filtered_df, numerical_variables, categorical_variables):
             xaxis_title=x_variable,
             yaxis_title=y_variable,
         )
+
+        # Add trendline manually — no statsmodels dependency
+        if trendline != "None":
+            x_vals = filtered_df[x_variable].to_numpy(dtype=float)
+            y_vals = filtered_df[y_variable].to_numpy(dtype=float)
+
+            if trendline == "OLS (linear)":
+                x_line, y_line = _ols_line(x_vals, y_vals)
+                line_name = "OLS"
+            else:
+                x_line, y_line = _lowess_line(x_vals, y_vals)
+                line_name = "LOWESS"
+
+            if len(x_line) > 0:
+                fig.add_trace(
+                    go.Scatter(
+                        x=x_line,
+                        y=y_line,
+                        mode="lines",
+                        name=line_name,
+                        line=dict(color="#000000", width=2, dash="dash"),
+                    )
+                )
+
         st.plotly_chart(fig, use_container_width=True)
 
         r = pearson_r(filtered_df, x_variable, y_variable)
