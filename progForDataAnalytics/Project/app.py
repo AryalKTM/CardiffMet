@@ -44,11 +44,6 @@ st.info(
 
 st.sidebar.header("ST20371880 - CMP7005 - PROJ-1")
 
-page = st.sidebar.radio(
-    "Select Section",
-    ["Data Overview", "Interactive Exploration"],
-)
-
 st.sidebar.subheader("Filter Population")
 
 # --- Age Range Slider (Dual Slider) ---
@@ -112,7 +107,12 @@ if filtered_df.empty:
     )
     st.stop()
 
-if page == "Data Overview":
+tab_overview, tab_exploration = st.tabs(
+    ["Data Overview", "Interactive Exploration"]
+)
+
+with tab_overview:
     show_overview(filtered_df)
-elif page == "Interactive Exploration":
+
+with tab_exploration:
     show_exploration(filtered_df, selected_numerical, selected_categorical)
