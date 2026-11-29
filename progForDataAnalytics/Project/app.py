@@ -42,7 +42,8 @@ st.info(
     "This app is for educational purposes only. It must not be used for clinical "
     "diagnosis or medical decision-making."
 )
-st.sidebar.header("Hypertension Data")
+
+st.sidebar.header("ST20371880 - CMP7005 - PROJ-1")
 
 page = st.sidebar.radio(
     "Select Section",
@@ -51,14 +52,14 @@ page = st.sidebar.radio(
 
 st.sidebar.subheader("Filter Population")
 
-# --- Age range ---
+# --- Age Range Slider (Dual Slider) ---
 min_age = int(df["Age"].min())
 max_age = int(df["Age"].max())
 age_range = st.sidebar.slider(
     "Age Range", min_value=min_age, max_value=max_age, value=(min_age, max_age)
 )
 
-# --- Gender ---
+# --- Gender Checkbox ---
 st.sidebar.write("**Gender**")
 include_female = st.sidebar.checkbox("Female", value=True)
 include_male = st.sidebar.checkbox("Male", value=True)
@@ -69,7 +70,7 @@ if include_female:
 if include_male:
     selected_genders.append("Male")
 
-# --- Hypertension status ---
+# --- Hypertension Status ---
 htn_options = df["Hypertension"].dropna().unique().tolist()
 selected_htn = st.sidebar.multiselect(
     "Hypertension Status",
@@ -85,7 +86,7 @@ selected_bp = st.sidebar.multiselect(
     default=bp_options,
 )
 
-# --- Smoking status ---
+# --- Smoking Status ---
 smoking_options = df["Smoking_Status"].dropna().unique().tolist()
 selected_smoking = st.sidebar.multiselect(
     "Smoking Status",
@@ -93,7 +94,7 @@ selected_smoking = st.sidebar.multiselect(
     default=smoking_options,
 )
 
-# --- Apply filters ---
+# --- Apply Filters Button ---
 filtered_df = df[
     (df["Age"] >= age_range[0])
     & (df["Age"] <= age_range[1])
