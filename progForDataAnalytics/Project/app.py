@@ -2,7 +2,6 @@ import streamlit as st
 from utils.data_loader import get_variables, load_data
 from utils.exploration import show_exploration
 from utils.overview import show_overview
-from utils.quality_page import show_quality
 
 st.set_page_config(
     page_title="Bipashree Aryal - CMP7005", page_icon=":stethoscope:", layout="wide"
@@ -42,23 +41,19 @@ st.info(
     "This app is for educational purposes only. It must not be used for clinical "
     "diagnosis or medical decision-making."
 )
-st.sidebar.header("Hypertension Data")
 
-page = st.sidebar.radio(
-    "Select Section",
-    ["Data Overview", "Interactive Exploration", "Data Quality"],
-)
+st.sidebar.header("ST20371880 - CMP7005 - PROJ-1")
 
 st.sidebar.subheader("Filter Population")
 
-# --- Age range ---
+# --- Age Range Slider (Dual Slider) ---
 min_age = int(df["Age"].min())
 max_age = int(df["Age"].max())
 age_range = st.sidebar.slider(
     "Age Range", min_value=min_age, max_value=max_age, value=(min_age, max_age)
 )
 
-# --- Gender ---
+# --- Gender Checkbox ---
 st.sidebar.write("**Gender**")
 include_female = st.sidebar.checkbox("Female", value=True)
 include_male = st.sidebar.checkbox("Male", value=True)
@@ -69,7 +64,7 @@ if include_female:
 if include_male:
     selected_genders.append("Male")
 
-# --- Hypertension status ---
+# --- Hypertension Status ---
 htn_options = df["Hypertension"].dropna().unique().tolist()
 selected_htn = st.sidebar.multiselect(
     "Hypertension Status",
@@ -85,7 +80,7 @@ selected_bp = st.sidebar.multiselect(
     default=bp_options,
 )
 
-# --- Smoking status ---
+# --- Smoking Status ---
 smoking_options = df["Smoking_Status"].dropna().unique().tolist()
 selected_smoking = st.sidebar.multiselect(
     "Smoking Status",
@@ -93,7 +88,7 @@ selected_smoking = st.sidebar.multiselect(
     default=smoking_options,
 )
 
-# --- Apply filters ---
+# --- Apply Filters Button ---
 filtered_df = df[
     (df["Age"] >= age_range[0])
     & (df["Age"] <= age_range[1])
@@ -112,9 +107,12 @@ if filtered_df.empty:
     )
     st.stop()
 
-if page == "Data Overview":
+tab_overview, tab_exploration = st.tabs(
+    ["Data Overview", "Interactive Exploration"]
+)
+
+with tab_overview:
     show_overview(filtered_df)
-elif page == "Interactive Exploration":
+
+with tab_exploration:
     show_exploration(filtered_df, selected_numerical, selected_categorical)
-elif page == "Data Quality":
-    show_quality(filtered_df, selected_numerical, selected_categorical)
