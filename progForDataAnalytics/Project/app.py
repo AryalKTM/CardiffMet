@@ -37,10 +37,19 @@ selected_categorical = [
     "BP_Category",
 ]
 
-st.info(
-    "This app is for educational purposes only. It must not be used for clinical "
-    "diagnosis or medical decision-making."
-)
+@st.dialog("Educational Notice")
+def show_educational_notice():
+    st.info(
+        "This app is for educational purposes only. It must not be used for clinical "
+        "diagnosis or medical decision-making."
+    )
+    if st.button("I Understand", type="primary"):
+        st.rerun()
+
+
+if "notice_shown" not in st.session_state:
+    st.session_state["notice_shown"] = True
+    show_educational_notice()
 
 st.sidebar.header("ST20371880 - CMP7005 - PROJ-1")
 
