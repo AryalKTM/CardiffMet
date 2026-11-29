@@ -69,9 +69,7 @@ def _sync_selected_question():
     qp_val = st.query_params.get("eda_q")
     if qp_val in _VALID_IDS:
         st.session_state["eda_question"] = qp_val
-    elif "eda_question" not in st.session_state:
-        st.session_state["eda_question"] = None
-    elif st.session_state["eda_question"] not in _VALID_IDS:
+    elif "eda_question" not in st.session_state or st.session_state["eda_question"] not in _VALID_IDS:
         st.session_state["eda_question"] = None
     return st.session_state["eda_question"]
 
@@ -166,18 +164,17 @@ def _render_landing(df):
         cols = st.columns(2)
         for col, question in zip(cols, EDA_QUESTIONS[row_start : row_start + 2]):
             label, value, detail = stats[question["id"]]
-            with col:
-                with st.container(border=True):
-                    st.caption(question["number"])
-                    st.markdown(f"#### {question['title']}")
-                    st.write(question["summary"])
-                    st.metric(label, value, detail, delta_color="off")
-                    if st.button(
-                        f"Open {question['number']} Analysis",
-                        key=f"eda_open_{question['id']}",
-                        width="stretch",
-                    ):
-                        _select_question(question["id"])
+            with col, st.container(border=True):
+                st.caption(question["number"])
+                st.markdown(f"#### {question['title']}")
+                st.write(question["summary"])
+                st.metric(label, value, detail, delta_color="off")
+                if st.button(
+                    f"Open {question['number']} Analysis",
+                    key=f"eda_open_{question['id']}",
+                    width="stretch",
+                ):
+                    _select_question(question["id"])
 
 
 def _render_question_page(df, question_id):
