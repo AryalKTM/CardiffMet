@@ -150,7 +150,7 @@ def _show_univariate(filtered_df, numerical_variables, categorical_variables):
                         y=y_kde,
                         mode="lines",
                         name="KDE",
-                        line=dict(color="#EF553B", width=2),
+                        line={"color": "#EF553B", "width": 2},
                     )
                 )
             fig.update_layout(
@@ -292,7 +292,7 @@ def _show_bivariate(filtered_df, numerical_variables, categorical_variables):
                         y=y_line,
                         mode="lines",
                         name=line_name,
-                        line=dict(color="#000000", width=2, dash="dash"),
+                        line={"color": "#000000", "width": 2, "dash": "dash"},
                     )
                 )
 

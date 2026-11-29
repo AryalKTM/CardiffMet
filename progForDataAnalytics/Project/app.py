@@ -4,7 +4,7 @@ from utils.exploration import show_exploration
 from utils.overview import show_overview
 
 st.set_page_config(
-    page_title="Bipashree Aryal - CMP7005", page_icon=":stethoscope:", layout="wide"
+    page_title="Bipashree Aryal - CMP7005",layout="wide"
 )
 
 df = load_data()
@@ -37,7 +37,7 @@ selected_categorical = [
     "BP_Category",
 ]
 
-@st.dialog("Educational Notice")
+@st.dialog("Notice")
 def show_educational_notice():
     st.info(
         "This app is for educational purposes only. It must not be used for clinical "
