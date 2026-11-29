@@ -1,10 +1,11 @@
 import streamlit as st
 from utils.data_loader import get_variables, load_data
+from utils.eda import show_eda
 from utils.exploration import show_exploration
 from utils.overview import show_overview
 
 st.set_page_config(
-    page_title="Bipashree Aryal - CMP7005", page_icon=":stethoscope:", layout="wide"
+    page_title="Bipashree Aryal - CMP7005",layout="wide"
 )
 
 df = load_data()
@@ -37,7 +38,7 @@ selected_categorical = [
     "BP_Category",
 ]
 
-@st.dialog("Educational Notice")
+@st.dialog("Notice")
 def show_educational_notice():
     st.info(
         "This app is for educational purposes only. It must not be used for clinical "
@@ -116,8 +117,8 @@ if filtered_df.empty:
     )
     st.stop()
 
-tab_overview, tab_exploration = st.tabs(
-    ["Data Overview", "Interactive Exploration"]
+tab_overview, tab_exploration, tab_eda = st.tabs(
+    ["Data Overview", "Interactive Exploration", "EDA"]
 )
 
 with tab_overview:
@@ -125,3 +126,6 @@ with tab_overview:
 
 with tab_exploration:
     show_exploration(filtered_df, selected_numerical, selected_categorical)
+
+with tab_eda:
+    show_eda(filtered_df)

@@ -11,28 +11,6 @@ from utils.stats import (
 )
 
 
-def _kde_line(series, n_points=300):
-    """
-    Compute a Gaussian KDE curve using only numpy.
-
-    Returns x and y arrays suitable for a Plotly line trace.
-    """
-    data = series.dropna().to_numpy(dtype=float)
-    n = len(data)
-    if n < 2:
-        return np.array([]), np.array([])
-
-    # Silverman's rule-of-thumb bandwidth
-    std = data.std(ddof=1)
-    bw = 1.06 * std * n ** (-1 / 5)
-
-    x = np.linspace(data.min(), data.max(), n_points)
-    # Vectorised Gaussian kernel: shape (n_points, n)
-    z = (x[:, None] - data[None, :]) / bw
-    y = np.exp(-0.5 * z**2).mean(axis=1) / (bw * np.sqrt(2 * np.pi))
-    return x, y
-
-
 def _ols_line(x_vals, y_vals, n_points=200):
     """Return (x, y) for an OLS trendline computed with numpy.polyfit."""
     mask = ~(np.isnan(x_vals) | np.isnan(y_vals))
@@ -121,65 +99,29 @@ def _show_univariate(filtered_df, numerical_variables, categorical_variables):
     if var_type == "Numerical Variable":
         variable = st.selectbox("Select Numerical Variable", numerical_variables)
 
-        col_opt1, col_opt2 = st.columns(2)
-        nbins = col_opt1.slider(
+        nbins = st.slider(
             "Number of bins", min_value=5, max_value=100, value=20, step=5
         )
-        show_kde = col_opt2.checkbox("Overlay KDE curve", value=False)
 
-        series = filtered_df[variable].dropna()
-
-        if show_kde:
-            x_kde, y_kde = _kde_line(series)
-
-            fig = go.Figure()
-            fig.add_trace(
-                go.Histogram(
-                    x=series,
-                    nbinsx=nbins,
-                    histnorm="probability density",
-                    name=variable,
-                    marker_color="#636EFA",
-                    opacity=0.65,
-                )
-            )
-            if len(x_kde) > 0:
-                fig.add_trace(
-                    go.Scatter(
-                        x=x_kde,
-                        y=y_kde,
-                        mode="lines",
-                        name="KDE",
-                        line=dict(color="#EF553B", width=2),
-                    )
-                )
-            fig.update_layout(
-                title=f"Distribution of {variable} with KDE",
-                xaxis_title=variable,
-                yaxis_title="Density",
-                bargap=0.05,
-                legend_title_text="",
-            )
-        else:
-            fig = px.histogram(
-                filtered_df,
-                x=variable,
-                nbins=nbins,
-                title=f"Distribution of {variable}",
-                color_discrete_sequence=["#636EFA"],
-            )
-            fig.update_layout(
-                xaxis_title=variable,
-                yaxis_title="Patient Count",
-                bargap=0.05,
-            )
+        fig = px.histogram(
+            filtered_df,
+            x=variable,
+            nbins=nbins,
+            title=f"Distribution of {variable}",
+            color_discrete_sequence=["#636EFA"],
+        )
+        fig.update_layout(
+            xaxis_title=variable,
+            yaxis_title="Patient Count",
+            bargap=0.05,
+        )
 
         st.plotly_chart(fig, use_container_width=True)
         _descriptive_stats_panel(filtered_df[variable], variable)
         st.write(
             f"The histogram above shows the frequency distribution of **{variable}** "
             "across the filtered patient group. Adjust the bin count to reveal finer "
-            "or coarser patterns. The KDE overlay adds a smoothed density estimate."
+            "or coarser patterns."
         )
 
     else:
@@ -292,7 +234,7 @@ def _show_bivariate(filtered_df, numerical_variables, categorical_variables):
                         y=y_line,
                         mode="lines",
                         name=line_name,
-                        line=dict(color="#000000", width=2, dash="dash"),
+                        line={"color": "#000000", "width": 2, "dash": "dash"},
                     )
                 )
 
