@@ -1,10 +1,3 @@
-"""
-Streamlit page: Data Quality Assessment.
-
-Renders completeness, duplicate, outlier, and cardinality reports
-for the currently filtered dataset.
-"""
-
 import plotly.express as px
 import streamlit as st
 from utils.quality import (

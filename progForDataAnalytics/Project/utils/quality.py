@@ -1,10 +1,3 @@
-"""
-Data quality assessment helpers for the hypertension dashboard.
-
-Functions here compute completeness, duplicate counts, outlier summaries,
-and cardinality reports that are presented on the Data Quality page.
-"""
-
 import pandas as pd
 from utils.stats import count_outliers
 

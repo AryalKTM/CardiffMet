@@ -1,10 +1,3 @@
-"""
-Reusable statistical helper functions for the hypertension dashboard.
-
-Each function accepts a pandas DataFrame (or Series) and returns either a
-plain Python value or a dict suitable for display in Streamlit metrics.
-"""
-
 import numpy as np
 
 
