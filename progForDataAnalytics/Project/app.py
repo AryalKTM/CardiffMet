@@ -1,5 +1,6 @@
 import streamlit as st
 from utils.data_loader import get_variables, load_data
+from utils.eda import show_eda
 from utils.exploration import show_exploration
 from utils.overview import show_overview
 
@@ -116,12 +117,27 @@ if filtered_df.empty:
     )
     st.stop()
 
-tab_overview, tab_exploration = st.tabs(
-    ["Data Overview", "Interactive Exploration"]
+if (
+    st.query_params.get("eda_q") in ("q1", "q2", "q3", "q4")
+    and "section" not in st.query_params
+    and "section" not in st.session_state
+):
+    st.session_state["section"] = "EDA"
+
+tab_overview, tab_exploration, tab_eda = st.tabs(
+    ["Data Overview", "Interactive Exploration", "EDA"],
+    key="section",
+    bind="query-params",
 )
 
 with tab_overview:
-    show_overview(filtered_df)
+    if tab_overview.open is not False:
+        show_overview(filtered_df)
 
 with tab_exploration:
-    show_exploration(filtered_df, selected_numerical, selected_categorical)
+    if tab_exploration.open is not False:
+        show_exploration(filtered_df, selected_numerical, selected_categorical)
+
+with tab_eda:
+    if tab_eda.open is not False:
+        show_eda(filtered_df)
