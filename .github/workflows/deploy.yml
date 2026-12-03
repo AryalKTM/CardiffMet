@@ -1,3 +1,4 @@
+
 name: Deploy to Oracle Cloud VM
 
 on:
@@ -18,8 +19,11 @@ jobs:
           host: ${{ secrets.ORACLE_VM_HOST }}
           username: ${{ secrets.ORACLE_VM_USER }}
           key: ${{ secrets.ORACLE_SSH_KEY }}
+          timeout: 60s
+          command_timeout: 30m
           script: |
             set -e
+
             echo "Navigating to repository directory..."
             cd ~/CardiffMet
 
@@ -28,6 +32,9 @@ jobs:
 
             echo "Building and deploying Docker containers..."
             docker compose up -d --build --remove-orphans
+
+            echo "Checking deployed containers..."
+            docker compose ps
 
             echo "Cleaning up dangling images..."
             docker image prune -f
