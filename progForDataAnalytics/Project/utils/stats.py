@@ -1,4 +1,61 @@
 import numpy as np
+import pandas as pd
+
+CATEGORY_ORDERS = {
+    "BP_Category": ["Normal", "Elevated", "Stage 1 Hypertension", "Stage 2 Hypertension"],
+    "Age_Group": ["18-39", "40-59", "60+"],
+    "BMI_Group": ["Underweight", "Healthy", "Overweight", "Obese"],
+    "Salt_Intake": ["Low", "Normal", "High", "Very High"],
+    "Physical_Activity": ["Sedentary", "Light", "Moderate", "Active"],
+    "Alcohol_Consumption": ["None", "Occasional", "Moderate", "Heavy"],
+    "Smoking_Status": ["Never", "Former", "Current"],
+    "Stress_Level": ["Low", "Moderate", "High", "Very High"],
+    "Family_History_HTN": ["No", "Yes"],
+    "Gender": ["Female", "Male"],
+    "Hypertension": ["No", "Yes"],
+}
+
+COLUMN_LABELS = {
+    "Age": "Age (years)",
+    "Gender": "Gender",
+    "BMI": "BMI (kg/m²)",
+    "Waist_Circumference_cm": "Waist Circumference (cm)",
+    "Salt_Intake": "Salt Intake",
+    "Physical_Activity": "Physical Activity",
+    "Alcohol_Consumption": "Alcohol Consumption",
+    "Smoking_Status": "Smoking Status",
+    "Stress_Level": "Stress Level",
+    "Sleep_Hours": "Sleep Hours",
+    "Family_History_HTN": "Family History of HTN",
+    "Creatinine_mg_dL": "Creatinine (mg/dL)",
+    "Fasting_Glucose_mg_dL": "Fasting Glucose (mg/dL)",
+    "Cholesterol_mg_dL": "Cholesterol (mg/dL)",
+    "Systolic_BP_mmHg": "Systolic BP (mmHg)",
+    "Diastolic_BP_mmHg": "Diastolic BP (mmHg)",
+    "Pulse_Pressure": "Pulse Pressure (mmHg)",
+    "Mean_Arterial_Pressure": "Mean Arterial Pressure (mmHg)",
+    "Age_Group": "Age Group",
+    "BMI_Group": "BMI Group",
+    "BP_Category": "Blood Pressure Category",
+    "Hypertension": "Hypertension",
+}
+
+
+def format_label(col):
+    """Return a clean readable name for a column."""
+    return COLUMN_LABELS.get(col, col.replace("_", " "))
+
+
+def get_category_order(col, values=None):
+    """Return logical category order for a column if known."""
+    if col in CATEGORY_ORDERS:
+        if values is None:
+            return CATEGORY_ORDERS[col]
+        present = set(values)
+        return [v for v in CATEGORY_ORDERS[col] if v in present]
+    if values is None:
+        return []
+    return sorted([v for v in set(values) if pd.notna(v)], key=str)
 
 
 def pearson_r(df, col_a, col_b):

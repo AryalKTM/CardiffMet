@@ -1,436 +1,308 @@
-import numpy as np
 import pandas as pd
 import plotly.express as px
-import plotly.graph_objects as go
 import streamlit as st
 from utils.stats import (
     describe_correlation,
-    pearson_r,
-    summary_stats,
+    format_label,
+    get_category_order,
     top_correlated_pairs,
 )
 
-
-def _ols_line(x_vals, y_vals, n_points=200):
-    """Return (x, y) for an OLS trendline computed with numpy.polyfit."""
-    mask = ~(np.isnan(x_vals) | np.isnan(y_vals))
-    x_clean, y_clean = x_vals[mask], y_vals[mask]
-    if len(x_clean) < 2:
-        return np.array([]), np.array([])
-    coeffs = np.polyfit(x_clean, y_clean, 1)
-    x_line = np.linspace(x_clean.min(), x_clean.max(), n_points)
-    y_line = np.polyval(coeffs, x_line)
-    return x_line, y_line
+HTN_COLORS = {"No": "#2a9d8f", "Yes": "#e76f51"}
+BP_COLUMNS = {
+    "Systolic_BP_mmHg",
+    "Diastolic_BP_mmHg",
+    "Pulse_Pressure",
+    "Mean_Arterial_Pressure",
+}
 
 
-def _lowess_line(x_vals, y_vals, frac=0.3, n_points=200):
-    """
-    Pure-numpy LOWESS smoother (no statsmodels required).
+def _show_risk_factor_rates(df, categorical_variables):
+    choices = [
+        c for c in categorical_variables
+        if c not in ("Hypertension", "BP_Category")
+    ]
+    default_idx = choices.index("Salt_Intake") if "Salt_Intake" in choices else 0
 
-    Uses a tricube kernel with a fraction-based bandwidth.
-    """
-    mask = ~(np.isnan(x_vals) | np.isnan(y_vals))
-    x_clean, y_clean = x_vals[mask], y_vals[mask]
-    if len(x_clean) < 4:
-        return np.array([]), np.array([])
-
-    sort_idx = np.argsort(x_clean)
-    x_s, y_s = x_clean[sort_idx], y_clean[sort_idx]
-    n = len(x_s)
-    half_window = max(int(np.ceil(frac * n / 2)), 2)
-
-    smoothed = np.empty(n)
-    for i in range(n):
-        lo = max(0, i - half_window)
-        hi = min(n, i + half_window + 1)
-        x_w, y_w = x_s[lo:hi], y_s[lo:hi]
-        d = np.abs(x_w - x_s[i])
-        max_d = d.max() if d.max() > 0 else 1.0
-        u = d / max_d
-        weights = (1 - u**3) ** 3  # tricube
-        weights = np.maximum(weights, 0)
-        w_sum = weights.sum()
-        if w_sum == 0:
-            smoothed[i] = y_s[i]
-            continue
-        # Weighted linear fit
-        wx = (weights * x_w).sum() / w_sum
-        wy = (weights * y_w).sum() / w_sum
-        num = (weights * (x_w - wx) * (y_w - wy)).sum()
-        den = (weights * (x_w - wx) ** 2).sum()
-        slope = num / den if den != 0 else 0.0
-        smoothed[i] = wy + slope * (x_s[i] - wx)
-
-    # Interpolate to a fixed number of output points
-    x_out = np.linspace(x_s.min(), x_s.max(), n_points)
-    y_out = np.interp(x_out, x_s, smoothed)
-    return x_out, y_out
-
-
-def _descriptive_stats_panel(series, label):
-    """Render a full descriptive statistics panel beneath a numerical chart."""
-    stats = summary_stats(series.dropna())
-
-    with st.expander(f"Descriptive statistics for {label}"):
-        col1, col2, col3, col4 = st.columns(4)
-        col1.metric("Mean", stats["mean"])
-        col2.metric("Median", stats["median"])
-        col3.metric("Std Dev", stats["std"])
-        col4.metric("IQR", stats["iqr"])
-
-        col5, col6, col7, col8 = st.columns(4)
-        col5.metric("Min", stats["min"])
-        col6.metric("Max", stats["max"])
-        col7.metric("Skewness", stats["skewness"])
-        col8.metric("Kurtosis", stats["kurtosis"])
-
-        st.write(
-            f"IQR-based outlier count (Tukey fences): **{stats['n_outliers']}** observation(s)"
-        )
-
-
-def _show_univariate(filtered_df, numerical_variables, categorical_variables):
-    st.subheader("Univariate Exploration")
-
-    var_type = st.radio(
-        "Select Variable Type", ["Numerical Variable", "Categorical Variable"]
+    col1, col2 = st.columns([2, 1])
+    factor = col1.selectbox(
+        "Select a Risk Factor",
+        choices,
+        index=default_idx,
+        format_func=format_label,
+        key="exp_factor",
+    )
+    view_mode = col2.radio(
+        "Show",
+        ["Hypertension Rate (%)", "Patient Counts"],
+        horizontal=True,
+        key="exp_rate_mode",
     )
 
-    if var_type == "Numerical Variable":
-        variable = st.selectbox("Select Numerical Variable", numerical_variables)
+    label = format_label(factor)
+    order = get_category_order(factor, df[factor].unique())
+    overall_rate = df["HTN"].mean() * 100
 
-        nbins = st.slider(
-            "Number of bins", min_value=5, max_value=100, value=20, step=5
-        )
+    summary = (
+        df.groupby(factor)
+        .agg(Patients=("HTN", "count"), HTN_Cases=("HTN", "sum"), Rate=("HTN", "mean"))
+        .reindex(order)
+        .dropna()
+        .reset_index()
+    )
+    summary["Hypertension Rate (%)"] = (summary["Rate"] * 100).round(1)
+    summary["Patients"] = summary["Patients"].astype(int)
+    summary["HTN_Cases"] = summary["HTN_Cases"].astype(int)
 
-        fig = px.histogram(
-            filtered_df,
-            x=variable,
-            nbins=nbins,
-            title=f"Distribution of {variable}",
-            color_discrete_sequence=["#636EFA"],
+    if view_mode == "Hypertension Rate (%)":
+        fig = px.bar(
+            summary,
+            x=factor,
+            y="Hypertension Rate (%)",
+            text="Hypertension Rate (%)",
+            hover_data=["Patients", "HTN_Cases"],
+            color="Hypertension Rate (%)",
+            color_continuous_scale="OrRd",
+            title=f"Hypertension Rate by {label}",
         )
+        fig.add_hline(
+            y=overall_rate,
+            line_dash="dash",
+            line_color="#264653",
+            annotation_text=f"Overall: {overall_rate:.1f}%",
+        )
+        fig.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
         fig.update_layout(
-            xaxis_title=variable,
-            yaxis_title="Patient Count",
-            bargap=0.05,
+            coloraxis_showscale=False,
+            xaxis_title=label,
+            yaxis_title="Hypertension Rate (%)",
+            yaxis_range=[0, 100],
         )
-
-        st.plotly_chart(fig, use_container_width=True)
-        _descriptive_stats_panel(filtered_df[variable], variable)
-        st.write(
-            f"The histogram above shows the frequency distribution of **{variable}** "
-            "across the filtered patient group. Adjust the bin count to reveal finer "
-            "or coarser patterns."
-        )
-
     else:
-        variable = st.selectbox("Select Categorical Variable", categorical_variables)
-
-        chart_type = st.radio(
-            "Chart type",
-            ["Bar chart", "Pie chart"],
-            horizontal=True,
+        counts = (
+            df.groupby([factor, "Hypertension"])
+            .size()
+            .reset_index(name="Patients")
         )
+        fig = px.bar(
+            counts,
+            x=factor,
+            y="Patients",
+            color="Hypertension",
+            barmode="group",
+            category_orders={factor: order, "Hypertension": ["No", "Yes"]},
+            color_discrete_map=HTN_COLORS,
+            title=f"Patient Counts by {label} and Hypertension Status",
+        )
+        fig.update_layout(xaxis_title=label, yaxis_title="Number of Patients")
 
-        counts = filtered_df[variable].value_counts().reset_index()
-        counts.columns = [variable, "Count"]
+    st.plotly_chart(fig, use_container_width=True)
 
-        if chart_type == "Bar chart":
-            fig = px.bar(
-                counts,
-                x=variable,
-                y="Count",
-                title=f"Distribution of {variable}",
-                color=variable,
-                color_discrete_sequence=px.colors.qualitative.Safe,
-                text="Count",
-            )
-            fig.update_traces(textposition="outside")
-            fig.update_layout(showlegend=False, yaxis_title="Patient Count")
-        else:
-            fig = px.pie(
-                counts,
-                names=variable,
-                values="Count",
-                title=f"Distribution of {variable}",
-                color_discrete_sequence=px.colors.qualitative.Safe,
-            )
-            fig.update_traces(textinfo="percent+label")
-
-        st.plotly_chart(fig, use_container_width=True)
-        total_cats = counts["Count"].sum()
+    if not summary.empty:
+        highest = summary.sort_values("Hypertension Rate (%)", ascending=False).iloc[0]
+        lowest = summary.sort_values("Hypertension Rate (%)", ascending=True).iloc[0]
         st.write(
-            f"**{variable}** has **{len(counts)}** distinct categories across "
-            f"**{total_cats:,}** patients in the filtered group."
-        )
-        st.write(
-            f"This chart displays the count of patients in each **{variable}** category. "
-            "Switch to a pie chart for a proportional view."
+            f"In this group, **{highest[factor]}** has the highest rate "
+            f"(**{highest['Hypertension Rate (%)']:.1f}%**, n={highest['Patients']:,}) and "
+            f"**{lowest[factor]}** has the lowest (**{lowest['Hypertension Rate (%)']:.1f}%**, "
+            f"n={lowest['Patients']:,})."
         )
 
+    with st.expander("View Data Table"):
+        table = summary[[factor, "Patients", "HTN_Cases", "Hypertension Rate (%)"]].rename(
+            columns={factor: label, "HTN_Cases": "HTN Cases"}
+        )
+        st.dataframe(table, use_container_width=True, hide_index=True)
 
-def _show_bivariate(filtered_df, numerical_variables, categorical_variables):
-    st.subheader("Bivariate Exploration")
 
-    bivariate_type = st.radio(
-        "Select Bivariate Comparison",
-        [
-            "Numerical vs Numerical",
-            "Population Group vs Hypertension Outcome",
-        ],
+def _show_clinical_measurements(df, numerical_variables):
+    default_idx = numerical_variables.index("BMI") if "BMI" in numerical_variables else 0
+    col_name = st.selectbox(
+        "Select Measurement or Blood Test",
+        numerical_variables,
+        index=default_idx,
+        format_func=format_label,
+        key="exp_num_col",
+    )
+    label = format_label(col_name)
+
+    fig = px.box(
+        df,
+        x="Hypertension",
+        y=col_name,
+        color="Hypertension",
+        category_orders={"Hypertension": ["No", "Yes"]},
+        color_discrete_map=HTN_COLORS,
+        title=f"{label}: Patients With vs Without Hypertension",
+    )
+    fig.update_layout(showlegend=False, xaxis_title="Hypertension Status", yaxis_title=label)
+    st.plotly_chart(fig, use_container_width=True)
+
+    stats_table = (
+        df.groupby("Hypertension")[col_name]
+        .agg(Patients="count", Median="median", Mean="mean", Min="min", Max="max")
+        .reindex(["No", "Yes"])
+        .round(2)
+        .reset_index()
+    )
+    st.dataframe(stats_table, use_container_width=True, hide_index=True)
+
+    if col_name in BP_COLUMNS:
+        st.caption(
+            "Note: Blood pressure values directly define hypertension, so this reflects the "
+            "clinical cut-offs rather than an independent risk factor."
+        )
+
+
+def _show_compare_two_factors(df, numerical_variables, categorical_variables):
+    compare_type = st.radio(
+        "Comparison Type",
+        ["Two Patient Groups (e.g. Salt × Activity)", "Numeric Correlations"],
+        horizontal=True,
+        key="exp_two_type",
     )
 
-    if bivariate_type == "Numerical vs Numerical":
-        col1, col2 = st.columns(2)
-        x_variable = col1.selectbox("Select X Variable", numerical_variables, index=0)
-        y_variable = col2.selectbox(
-            "Select Y Variable",
-            numerical_variables,
-            index=1 if len(numerical_variables) > 1 else 0,
+    if compare_type == "Two Patient Groups (e.g. Salt × Activity)":
+        cat_choices = [
+            c for c in categorical_variables
+            if c not in ("Hypertension", "BP_Category")
+        ]
+        c1, c2, c3 = st.columns([2, 2, 1])
+        factor_x = c1.selectbox(
+            "Main Factor (X-axis)",
+            cat_choices,
+            index=cat_choices.index("Salt_Intake") if "Salt_Intake" in cat_choices else 0,
+            format_func=format_label,
+            key="exp_fx",
         )
-
-        col3, col4 = st.columns(2)
-        trendline = col3.selectbox(
-            "Trendline",
-            ["None", "OLS (linear)", "LOWESS (smoothed)"],
+        group_options = [c for c in cat_choices if c != factor_x]
+        default_grp = (
+            group_options.index("Physical_Activity")
+            if "Physical_Activity" in group_options
+            else 0
         )
-        colour_by = col4.selectbox(
-            "Colour by",
-            ["None", "Hypertension", "Gender", "Age_Group", "BMI_Group"],
+        factor_color = c2.selectbox(
+            "Split / Group By",
+            group_options,
+            index=default_grp,
+            format_func=format_label,
+            key="exp_fc",
         )
+        chart_style = c3.radio("Chart", ["Grouped Bars", "Heatmap"], key="exp_two_style")
 
-        # Build the base scatter using px (handles colour grouping cleanly)
-        fig = px.scatter(
-            filtered_df,
-            x=x_variable,
-            y=y_variable,
-            color=colour_by if colour_by != "None" else None,
-            title=f"{x_variable} vs {y_variable}",
-            opacity=0.6,
-            color_discrete_sequence=px.colors.qualitative.Safe,
+        order_x = get_category_order(factor_x, df[factor_x].unique())
+        order_c = get_category_order(factor_color, df[factor_color].unique())
+
+        grouped = (
+            df.groupby([factor_x, factor_color])
+            .agg(Rate=("HTN", "mean"), Patients=("HTN", "count"))
+            .reset_index()
         )
-        fig.update_layout(
-            xaxis_title=x_variable,
-            yaxis_title=y_variable,
-        )
+        grouped["Hypertension Rate (%)"] = (grouped["Rate"] * 100).round(1)
 
-        # Add trendline manually — no statsmodels dependency
-        if trendline != "None":
-            x_vals = filtered_df[x_variable].to_numpy(dtype=float)
-            y_vals = filtered_df[y_variable].to_numpy(dtype=float)
-
-            if trendline == "OLS (linear)":
-                x_line, y_line = _ols_line(x_vals, y_vals)
-                line_name = "OLS"
-            else:
-                x_line, y_line = _lowess_line(x_vals, y_vals)
-                line_name = "LOWESS"
-
-            if len(x_line) > 0:
-                fig.add_trace(
-                    go.Scatter(
-                        x=x_line,
-                        y=y_line,
-                        mode="lines",
-                        name=line_name,
-                        line={"color": "#000000", "width": 2, "dash": "dash"},
-                    )
-                )
-
-        st.plotly_chart(fig, use_container_width=True)
-
-        r = pearson_r(filtered_df, x_variable, y_variable)
-        c1, c2 = st.columns(2)
-        c1.metric("Pearson Correlation", f"{r:.3f}")
-        c2.metric("Patients Plotted", f"{len(filtered_df):,}")
-        st.write(
-            f"This scatter plot shows the relationship between **{x_variable}** and "
-            f"**{y_variable}**. The Pearson r is **{r:.3f}**, indicating a "
-            f"**{describe_correlation(r)}** linear association."
-        )
-
-    else:
-        category = st.selectbox("Select Categorical Variable", categorical_variables)
-
-        display_mode = st.radio(
-            "Display mode",
-            ["Percentage with hypertension", "Raw counts by outcome"],
-            horizontal=True,
-        )
-
-        if display_mode == "Percentage with hypertension":
-            percentage_table = (
-                pd.crosstab(
-                    filtered_df[category],
-                    filtered_df["Hypertension"],
-                    normalize="index",
-                )
-                * 100
-            )
-            percentage_df = percentage_table.reset_index()
-
-            if "Yes" not in percentage_df.columns:
-                percentage_df["Yes"] = 0.0
-
+        if chart_style == "Grouped Bars":
             fig = px.bar(
-                percentage_df,
-                x=category,
-                y="Yes",
-                title=f"Hypertension Percentage by {category}",
-                color="Yes",
-                color_continuous_scale="Reds",
-                text="Yes",
+                grouped,
+                x=factor_x,
+                y="Hypertension Rate (%)",
+                color=factor_color,
+                barmode="group",
+                text="Hypertension Rate (%)",
+                hover_data=["Patients"],
+                category_orders={factor_x: order_x, factor_color: order_c},
+                color_discrete_sequence=px.colors.qualitative.Set2,
+                title=f"Hypertension Rate by {format_label(factor_x)} and {format_label(factor_color)}",
             )
             fig.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
             fig.update_layout(
-                yaxis_title="Hypertension (%)",
-                coloraxis_showscale=False,
+                xaxis_title=format_label(factor_x),
+                yaxis_title="Hypertension Rate (%)",
+                yaxis_range=[0, 100],
+                legend_title_text=format_label(factor_color),
             )
         else:
-            grouped = (
-                filtered_df.groupby([category, "Hypertension"])
-                .size()
-                .reset_index(name="Count")
+            pivot = (
+                grouped.pivot(index=factor_color, columns=factor_x, values="Hypertension Rate (%)")
+                .reindex(index=order_c, columns=order_x)
             )
-            fig = px.bar(
-                grouped,
-                x=category,
-                y="Count",
-                color="Hypertension",
-                barmode="group",
-                title=f"Patient Count by {category} and Hypertension Status",
-                color_discrete_map={"Yes": "#EF553B", "No": "#636EFA"},
-            )
-            fig.update_layout(legend_title_text="Hypertension")
-
-        st.plotly_chart(fig, use_container_width=True)
-        st.write(
-            f"This chart compares hypertension outcomes across **{category}** groups. "
-            "Switch between percentage and raw count modes to adjust the perspective."
-        )
-
-
-def _show_multivariate(filtered_df, numerical_variables, categorical_variables):
-    st.subheader("Multivariate Exploration")
-
-    multi_type = st.radio(
-        "Select Multivariate View",
-        ["Scatter with colour and size", "Correlation heatmap"],
-    )
-
-    if multi_type == "Scatter with colour and size":
-        col1, col2 = st.columns(2)
-        x_variable = col1.selectbox(
-            "Select X Variable",
-            numerical_variables,
-            index=0,
-            key="mv_x",
-        )
-        y_variable = col2.selectbox(
-            "Select Y Variable",
-            numerical_variables,
-            index=1 if len(numerical_variables) > 1 else 0,
-            key="mv_y",
-        )
-
-        col3, col4 = st.columns(2)
-        colour_by = col3.selectbox(
-            "Colour by",
-            ["Hypertension", "Gender", "Age_Group", "BMI_Group"],
-            key="mv_colour",
-        )
-        size_by_options = ["None"] + numerical_variables
-        size_by = col4.selectbox(
-            "Size by",
-            size_by_options,
-            key="mv_size",
-        )
-
-        fig = px.scatter(
-            filtered_df,
-            x=x_variable,
-            y=y_variable,
-            color=colour_by,
-            size=size_by if size_by != "None" else None,
-            title=f"{x_variable} vs {y_variable} coloured by {colour_by}",
-            opacity=0.65,
-            color_discrete_sequence=px.colors.qualitative.Safe,
-        )
-        fig.update_layout(
-            xaxis_title=x_variable,
-            yaxis_title=y_variable,
-        )
-        st.plotly_chart(fig, use_container_width=True)
-        st.write(
-            f"Each point represents one patient, coloured by **{colour_by}**"
-            + (f" and sized by **{size_by}**" if size_by != "None" else "")
-            + f". This reveals how {x_variable} and {y_variable} interact "
-            "across different patient subgroups."
-        )
-
-    else:
-        selected_cols = st.multiselect(
-            "Select variables for correlation heatmap",
-            numerical_variables,
-            default=numerical_variables[:6]
-            if len(numerical_variables) >= 6
-            else numerical_variables,
-        )
-
-        if len(selected_cols) < 2:
-            st.info("Please select at least two variables to compute correlations.")
-        else:
-            corr = filtered_df[selected_cols].corr().round(2)
             fig = px.imshow(
-                corr,
-                text_auto=True,
-                aspect="auto",
-                color_continuous_scale="RdBu_r",
-                zmin=-1,
-                zmax=1,
-                title="Pearson Correlation Heatmap",
+                pivot,
+                text_auto=".1f",
+                color_continuous_scale="OrRd",
+                zmin=0,
+                zmax=80,
+                title=f"Hypertension Rate (%) — {format_label(factor_x)} vs {format_label(factor_color)}",
             )
             fig.update_layout(
-                xaxis_title="",
-                yaxis_title="",
-                coloraxis_colorbar_title="r",
+                xaxis_title=format_label(factor_x),
+                yaxis_title=format_label(factor_color),
+                coloraxis_colorbar_title="Rate (%)",
             )
-            st.plotly_chart(fig, use_container_width=True)
 
-            top_pairs = top_correlated_pairs(filtered_df, selected_cols, n=5)
-            with st.expander("Top correlated variable pairs"):
-                st.dataframe(top_pairs, use_container_width=True)
-                if not top_pairs.empty:
-                    best = top_pairs.iloc[0]
-                    st.write(
-                        f"The strongest pairwise correlation is between "
-                        f"**{best['Variable A']}** and **{best['Variable B']}** "
-                        f"(r = **{best['Pearson r']:.3f}**)."
-                    )
+        st.plotly_chart(fig, use_container_width=True)
+
+        small_groups = grouped[grouped["Patients"] < 30]
+        if not small_groups.empty:
+            st.caption(
+                f"Note: {len(small_groups)} subgroup(s) have fewer than 30 patients — "
+                "hover over bars to check group sizes."
+            )
+
+    else:
+        non_bp_nums = [c for c in numerical_variables if c not in BP_COLUMNS]
+        selected_cols = st.multiselect(
+            "Select Numeric Measurements",
+            numerical_variables,
+            default=non_bp_nums,
+            format_func=format_label,
+            key="exp_corr_select",
+        )
+        if len(selected_cols) < 2:
+            st.info("Select at least two numeric columns to view correlations.")
+            return
+
+        corr = df[selected_cols].corr().round(2)
+        corr.index = [format_label(c) for c in corr.index]
+        corr.columns = [format_label(c) for c in corr.columns]
+
+        fig = px.imshow(
+            corr,
+            text_auto=True,
+            color_continuous_scale="RdBu_r",
+            zmin=-1,
+            zmax=1,
+            title="Correlation Between Numeric Measurements (Pearson r)",
+        )
+        fig.update_layout(coloraxis_colorbar_title="r")
+        st.plotly_chart(fig, use_container_width=True)
+
+        top_pairs = top_correlated_pairs(df, selected_cols, n=5)
+        if not top_pairs.empty:
+            best = top_pairs.iloc[0]
+            r_val = best["Pearson r"]
             st.write(
-                "Values near +1 indicate a strong positive relationship, near -1 a strong "
-                "negative relationship, and near 0 little to no linear association."
+                f"Strongest link in this selection: **{format_label(best['Variable A'])}** and "
+                f"**{format_label(best['Variable B'])}** (r = **{r_val:.2f}**, "
+                f"{describe_correlation(r_val)})."
             )
 
 
 def show_exploration(filtered_df, numerical_variables, categorical_variables):
-    st.subheader("Interactive Exploration")
+    """Render Section 2: Explore Patterns."""
+    st.subheader("Explore Hypertension Patterns")
+    st.write("Choose a view below to examine risk factors, clinical measurements, or two-factor comparisons.")
 
-    analysis_type = st.radio(
-        "Choose Analysis Type",
-        [
-            "Univariate",
-            "Bivariate",
-            "Multivariate",
-        ],
+    mode = st.radio(
+        "What would you like to explore?",
+        ["Risk Factor Rates", "Clinical Measurements", "Compare Two Factors"],
+        horizontal=True,
+        key="exp_mode",
     )
 
-    st.write("")
-
-    if analysis_type == "Univariate":
-        _show_univariate(filtered_df, numerical_variables, categorical_variables)
-    elif analysis_type == "Bivariate":
-        _show_bivariate(filtered_df, numerical_variables, categorical_variables)
-    elif analysis_type == "Multivariate":
-        _show_multivariate(filtered_df, numerical_variables, categorical_variables)
+    st.markdown("---")
+    if mode == "Risk Factor Rates":
+        _show_risk_factor_rates(filtered_df, categorical_variables)
+    elif mode == "Clinical Measurements":
+        _show_clinical_measurements(filtered_df, numerical_variables)
+    else:
+        _show_compare_two_factors(filtered_df, numerical_variables, categorical_variables)
