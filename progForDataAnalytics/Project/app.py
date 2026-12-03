@@ -3,13 +3,40 @@ from utils.data_loader import get_variables, load_data
 from utils.eda import show_eda
 from utils.exploration import show_exploration
 from utils.overview import show_overview
+from utils.stats import get_category_order
 
 st.set_page_config(
-    page_title="Bipashree Aryal - CMP7005",layout="wide"
+    page_title="Hypertension Risk Analytics - CMP7005",
+    layout="wide",
+)
+
+# Small custom CSS for clean spacing and modern cards
+st.markdown(
+    """
+    <style>
+    .block-container {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+    [data-testid="stMetric"] {
+        background-color: rgba(128, 128, 128, 0.06);
+        border: 1px solid rgba(128, 128, 128, 0.2);
+        border-radius: 10px;
+        padding: 12px 16px;
+    }
+    button[data-baseweb="tab"] {
+        font-weight: 600;
+        padding: 8px 16px;
+    }
+    [data-testid="stExpander"] {
+        border-radius: 10px;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
 )
 
 df = load_data()
-
 categorical_variables, numerical_variables = get_variables(df)
 
 selected_numerical = [
@@ -38,11 +65,12 @@ selected_categorical = [
     "BP_Category",
 ]
 
-@st.dialog("Notice")
+
+@st.dialog("Educational Notice")
 def show_educational_notice():
     st.info(
-        "This app is for educational purposes only. It must not be used for clinical "
-        "diagnosis or medical decision-making."
+        "This app is only for educational use and shall not be used for "
+        "clinical or diagnostic reasons."
     )
     if st.button("I Understand", type="primary"):
         st.rerun()
@@ -52,79 +80,63 @@ if "notice_shown" not in st.session_state:
     st.session_state["notice_shown"] = True
     show_educational_notice()
 
-st.sidebar.header("ST20371880 - CMP7005 - PROJ-1")
+st.sidebar.header("Filter Patients")
+st.sidebar.caption("CMP7005 PRAC1 | ST20371880")
 
-st.sidebar.subheader("Filter Population")
-
-# --- Age Range Slider (Dual Slider) ---
 min_age = int(df["Age"].min())
 max_age = int(df["Age"].max())
 age_range = st.sidebar.slider(
     "Age Range", min_value=min_age, max_value=max_age, value=(min_age, max_age)
 )
 
-# --- Gender Checkbox ---
-st.sidebar.write("**Gender**")
-include_female = st.sidebar.checkbox("Female", value=True)
-include_male = st.sidebar.checkbox("Male", value=True)
-
-selected_genders = []
-if include_female:
-    selected_genders.append("Female")
-if include_male:
-    selected_genders.append("Male")
-
-# --- Hypertension Status ---
-htn_options = df["Hypertension"].dropna().unique().tolist()
-selected_htn = st.sidebar.multiselect(
-    "Hypertension Status",
-    options=htn_options,
-    default=htn_options,
+gender_options = get_category_order("Gender", df["Gender"].dropna().unique())
+selected_genders = st.sidebar.multiselect(
+    "Gender",
+    options=gender_options,
+    default=gender_options,
 )
 
-# --- BP Category ---
-bp_options = df["BP_Category"].dropna().unique().tolist()
+bp_options = get_category_order("BP_Category", df["BP_Category"].dropna().unique())
 selected_bp = st.sidebar.multiselect(
     "Blood Pressure Category",
     options=bp_options,
     default=bp_options,
 )
 
-# --- Smoking Status ---
-smoking_options = df["Smoking_Status"].dropna().unique().tolist()
+smoking_options = get_category_order("Smoking_Status", df["Smoking_Status"].dropna().unique())
 selected_smoking = st.sidebar.multiselect(
     "Smoking Status",
     options=smoking_options,
     default=smoking_options,
 )
 
-# --- Apply Filters Button ---
 filtered_df = df[
     (df["Age"] >= age_range[0])
     & (df["Age"] <= age_range[1])
     & (df["Gender"].isin(selected_genders))
-    & (df["Hypertension"].isin(selected_htn))
     & (df["BP_Category"].isin(selected_bp))
     & (df["Smoking_Status"].isin(selected_smoking))
 ]
 
 st.sidebar.markdown("---")
-st.sidebar.write(f"**Matching patients:** {len(filtered_df):,} of {len(df):,}")
+st.sidebar.metric("Matching Patients", f"{len(filtered_df):,} / {len(df):,}")
 
 if filtered_df.empty:
-    st.warning(
-        "No patients match these filters. Please adjust the filters in the sidebar."
-    )
+    st.warning("No patients match these filters. Please adjust the sidebar filters.")
     st.stop()
 
-tab_overview, tab_exploration, tab_eda = st.tabs(
-    ["Data Overview", "Interactive Exploration", "EDA"]
+st.title("Hypertension Risk Analytics")
+st.info(
+    "This app is only for educational use and shall not be used for "
+    "clinical or diagnostic reasons."
 )
+
+tab_overview, tab_explore, tab_eda = st.tabs(["Data Overview", "Explore Patterns", "EDA"])
 
 with tab_overview:
     show_overview(filtered_df)
 
-with tab_exploration:
+with tab_explore:
     show_exploration(filtered_df, selected_numerical, selected_categorical)
 
 with tab_eda:
