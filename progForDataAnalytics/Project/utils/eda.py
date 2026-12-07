@@ -1,5 +1,6 @@
 import streamlit as st
 from utils.eda_q1 import show_q1_page
+from utils.eda_q2 import show_q2_page
 
 EDA_QUESTIONS = [
     {
@@ -116,6 +117,8 @@ def _render_question_page(df, question_id):
     st.info(question["summary"])
     if question_id == "q1":
         show_q1_page(df)
+    elif question_id == "q2":
+        show_q2_page(df)
     else:
         st.write(
             "Dedicated analysis content for this question will be rendered here "
