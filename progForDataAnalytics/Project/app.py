@@ -65,21 +65,6 @@ selected_categorical = [
     "BP_Category",
 ]
 
-
-@st.dialog("Educational Notice")
-def show_educational_notice():
-    st.info(
-        "This app is only for educational use and shall not be used for "
-        "clinical or diagnostic reasons."
-    )
-    if st.button("I Understand", type="primary"):
-        st.rerun()
-
-
-if "notice_shown" not in st.session_state:
-    st.session_state["notice_shown"] = True
-    show_educational_notice()
-
 st.sidebar.header("Filter Patients")
 st.sidebar.caption("CMP7005 PRAC1 | ST20371880")
 
