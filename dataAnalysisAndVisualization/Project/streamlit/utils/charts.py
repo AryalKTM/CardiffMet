@@ -17,20 +17,25 @@ PLOTLY_CONFIG = {"responsive": True, "displayModeBar": False}
 
 def apply_theme(fig: go.Figure, height: int = 400, title: str | None = None) -> go.Figure:
     """Apply standard clean styling across all dashboard charts."""
-    fig.update_layout(
-        template="plotly_white",
-        height=height,
-        title={"text": title, "font": {"size": 14, "color": "#1e293b"}} if title else None,
-        margin={"l": 40, "r": 30, "t": 50, "b": 40},
-        font={"family": "sans-serif", "size": 12},
-        legend={
+    layout_kwargs: dict = {
+        "template": "plotly_white",
+        "height": height,
+        "margin": {"l": 40, "r": 30, "t": 50, "b": 40},
+        "font": {"family": "sans-serif", "size": 12},
+        "legend": {
             "orientation": "h",
             "yanchor": "bottom",
             "y": -0.25,
             "xanchor": "center",
             "x": 0.5,
         },
-    )
+    }
+    existing_title = fig.layout.title.text if fig.layout.title else None
+    resolved_title = title if title is not None else existing_title
+    if resolved_title:
+        layout_kwargs["title"] = {"text": resolved_title, "font": {"size": 14, "color": "#1e293b"}}
+
+    fig.update_layout(**layout_kwargs)
     return fig
 
 
@@ -387,11 +392,17 @@ def weather_timeseries_line(
     var_label: str | None = None,
 ) -> go.Figure:
     """Clean line chart for a meteorological variable over time."""
+    site_label = "All Sites" if site == "All Sites" else f"Site: {site}"
+    if site == "All Sites" or ("site_id" in df.columns and df["site_id"].nunique() > 1):
+        plot_df = df.groupby("timestamp", as_index=False)[var_col].mean()
+    else:
+        plot_df = df
+
     fig = px.line(
-        df,
+        plot_df,
         x="timestamp",
         y=var_col,
-        title=f"{var_label or var_col} Timeline — Site: {site}",
+        title=f"{var_label or var_col} Timeline — {site_label}",
         color_discrete_sequence=["#2b8cbe"],
     )
     fig.update_layout(xaxis_title="Timeline", yaxis_title=var_label or var_col)
@@ -413,7 +424,12 @@ def weather_month_hour_heatmap(p_table: pd.DataFrame, site: str) -> go.Figure:
 
 def weather_correlation_heatmap(weather: pd.DataFrame, site: str) -> go.Figure:
     """Correlation matrix across atmospheric observation variables."""
-    site_w = weather[weather["site_id"] == site] if "site_id" in weather.columns else weather
+    site_label = "All Sites" if site == "All Sites" else f"Site: {site}"
+    site_w = (
+        weather[weather["site_id"] == site]
+        if ("site_id" in weather.columns and site != "All Sites")
+        else weather
+    )
     numeric_w = site_w.select_dtypes(include="number")
     corr = numeric_w.corr()
 
@@ -423,7 +439,7 @@ def weather_correlation_heatmap(weather: pd.DataFrame, site: str) -> go.Figure:
         color_continuous_scale="RdBu_r",
         zmin=-1,
         zmax=1,
-        title=f"Atmospheric Variable Correlations — Site: {site}",
+        title=f"Atmospheric Variable Correlations — {site_label}",
     )
     return apply_theme(fig, height=420)
 
@@ -434,13 +450,14 @@ def energy_vs_temperature_scatter(
     site: str,
 ) -> go.Figure:
     """Clean scatter plot of daily consumption against outdoor temperature."""
+    site_label = "All Sites" if site == "All Sites" else f"Site: {site}"
     fig = px.scatter(
         df_daily,
         x="temperature",
         y="consumption",
         color_discrete_sequence=[PALETTE[3]],
         opacity=0.55,
-        title=f"{meter_name.capitalize()} vs Outdoor Temperature — Site: {site}",
+        title=f"{meter_name.capitalize()} vs Outdoor Temperature — {site_label}",
         labels={
             "temperature": "Daily Avg Temperature (°C)",
             "consumption": f"Daily {meter_name.capitalize()} Total",

@@ -36,11 +36,15 @@ WEATHER_VARS = [
 ]
 
 # --- Sidebar Site Selector ---
-selected_site = st.sidebar.selectbox("Select Campus Site:", sites, index=0)
-site_weather = weather[weather["site_id"] == selected_site].sort_values("timestamp")
+selected_site = st.sidebar.selectbox("Select Campus Site:", ["All Sites"] + sites, index=0)
+if selected_site == "All Sites":
+    site_weather = weather.sort_values("timestamp")
+else:
+    site_weather = weather[weather["site_id"] == selected_site].sort_values("timestamp")
 
 if site_weather.empty:
-    st.warning(f"No weather observations recorded for site **{selected_site}**.")
+    scope_msg = "all sites" if selected_site == "All Sites" else f"site **{selected_site}**"
+    st.warning(f"No weather observations recorded for {scope_msg}.")
     st.stop()
 
 # --- Section 1: Climate KPIs ---
@@ -141,6 +145,7 @@ with st.spinner("Aligning daily energy with weather..."):
                 )
             )
         else:
-            st.info(f"Insufficient overlapping time-series data between {energy_meter_choice} and weather for site {selected_site}.")
+            scope_msg = "all sites" if selected_site == "All Sites" else f"site {selected_site}"
+            st.info(f"Insufficient overlapping time-series data between {energy_meter_choice} and weather for {scope_msg}.")
     except Exception as e:  # noqa: BLE001
         st.warning(f"Could not correlate {energy_meter_choice} with weather: {e}")
