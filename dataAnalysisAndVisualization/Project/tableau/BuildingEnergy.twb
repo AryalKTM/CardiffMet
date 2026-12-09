@@ -1,0 +1,2515 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<!-- build 20242.24.0613.0835 -->
+<workbook original-version='18.1' source-build='2024.2.0 (20242.24.0613.0835)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='Buildings' inline='true' name='federated.buildings' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='buildings.csv' name='textscan.buildings'>
+            <connection class='textscan' directory='Data/tableau_data' filename='buildings.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.buildings' name='buildings.csv' table='[buildings#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_GB' separator=','>
+            <column datatype='string' name='building_id' ordinal='0' />
+            <column datatype='string' name='site_id' ordinal='1' />
+            <column datatype='string' name='primaryspaceusage' ordinal='2' />
+            <column datatype='string' name='sub_primaryspaceusage' ordinal='3' />
+            <column datatype='real' name='sqm' ordinal='4' />
+            <column datatype='real' name='lat' ordinal='5' />
+            <column datatype='real' name='lng' ordinal='6' />
+            <column datatype='string' name='timezone' ordinal='7' />
+            <column datatype='real' name='yearbuilt' ordinal='8' />
+            <column datatype='real' name='numberoffloors' ordinal='9' />
+            <column datatype='integer' name='n_meters' ordinal='10' />
+            <column datatype='real' name='elec_annual_kwh' ordinal='11' />
+            <column datatype='real' name='elec_completeness' ordinal='12' />
+            <column datatype='real' name='elec_eui' ordinal='13' />
+            <column datatype='real' name='elec_eui_rank' ordinal='14' />
+            <column datatype='string' name='elec_top15' ordinal='15' />
+            <column datatype='string' name='eui_band' ordinal='16' />
+            <column datatype='string' name='usage_group' ordinal='17' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[buildings.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>building_id</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[building_id]</local-name>
+            <parent-name>[buildings.csv]</parent-name>
+            <remote-alias>building_id</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[buildings_csv_4CDE1233D2005EF181223535483E4491]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>site_id</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[site_id]</local-name>
+            <parent-name>[buildings.csv]</parent-name>
+            <remote-alias>site_id</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[buildings_csv_4CDE1233D2005EF181223535483E4491]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>primaryspaceusage</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[primaryspaceusage]</local-name>
+            <parent-name>[buildings.csv]</parent-name>
+            <remote-alias>primaryspaceusage</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[buildings_csv_4CDE1233D2005EF181223535483E4491]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sub_primaryspaceusage</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[sub_primaryspaceusage]</local-name>
+            <parent-name>[buildings.csv]</parent-name>
+            <remote-alias>sub_primaryspaceusage</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[buildings_csv_4CDE1233D2005EF181223535483E4491]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sqm</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[sqm]</local-name>
+            <parent-name>[buildings.csv]</parent-name>
+            <remote-alias>sqm</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[buildings_csv_4CDE1233D2005EF181223535483E4491]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>lat</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[lat]</local-name>
+            <parent-name>[buildings.csv]</parent-name>
+            <remote-alias>lat</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[buildings_csv_4CDE1233D2005EF181223535483E4491]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>lng</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[lng]</local-name>
+            <parent-name>[buildings.csv]</parent-name>
+            <remote-alias>lng</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[buildings_csv_4CDE1233D2005EF181223535483E4491]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>timezone</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[timezone]</local-name>
+            <parent-name>[buildings.csv]</parent-name>
+            <remote-alias>timezone</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[buildings_csv_4CDE1233D2005EF181223535483E4491]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>yearbuilt</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[yearbuilt]</local-name>
+            <parent-name>[buildings.csv]</parent-name>
+            <remote-alias>yearbuilt</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[buildings_csv_4CDE1233D2005EF181223535483E4491]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>numberoffloors</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[numberoffloors]</local-name>
+            <parent-name>[buildings.csv]</parent-name>
+            <remote-alias>numberoffloors</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[buildings_csv_4CDE1233D2005EF181223535483E4491]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>n_meters</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[n_meters]</local-name>
+            <parent-name>[buildings.csv]</parent-name>
+            <remote-alias>n_meters</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[buildings_csv_4CDE1233D2005EF181223535483E4491]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>elec_annual_kwh</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[elec_annual_kwh]</local-name>
+            <parent-name>[buildings.csv]</parent-name>
+            <remote-alias>elec_annual_kwh</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[buildings_csv_4CDE1233D2005EF181223535483E4491]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>elec_completeness</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[elec_completeness]</local-name>
+            <parent-name>[buildings.csv]</parent-name>
+            <remote-alias>elec_completeness</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[buildings_csv_4CDE1233D2005EF181223535483E4491]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>elec_eui</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[elec_eui]</local-name>
+            <parent-name>[buildings.csv]</parent-name>
+            <remote-alias>elec_eui</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[buildings_csv_4CDE1233D2005EF181223535483E4491]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>elec_eui_rank</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[elec_eui_rank]</local-name>
+            <parent-name>[buildings.csv]</parent-name>
+            <remote-alias>elec_eui_rank</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[buildings_csv_4CDE1233D2005EF181223535483E4491]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>elec_top15</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[elec_top15]</local-name>
+            <parent-name>[buildings.csv]</parent-name>
+            <remote-alias>elec_top15</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[buildings_csv_4CDE1233D2005EF181223535483E4491]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>eui_band</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[eui_band]</local-name>
+            <parent-name>[buildings.csv]</parent-name>
+            <remote-alias>eui_band</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[buildings_csv_4CDE1233D2005EF181223535483E4491]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>usage_group</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[usage_group]</local-name>
+            <parent-name>[buildings.csv]</parent-name>
+            <remote-alias>usage_group</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[buildings_csv_4CDE1233D2005EF181223535483E4491]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Building' datatype='string' name='[building_id]' role='dimension' type='nominal' />
+      <column caption='Site' datatype='string' name='[site_id]' role='dimension' type='nominal' />
+      <column caption='Space Usage' datatype='string' name='[primaryspaceusage]' role='dimension' type='nominal' />
+      <column caption='Sub Usage' datatype='string' name='[sub_primaryspaceusage]' role='dimension' type='nominal' />
+      <column caption='Floor Area (m²)' datatype='real' default-format='n#,##0' name='[sqm]' role='measure' type='quantitative' />
+      <column caption='Latitude' datatype='real' name='[lat]' role='measure' semantic-role='[Geographical].[Latitude]' type='quantitative' />
+      <column caption='Longitude' datatype='real' name='[lng]' role='measure' semantic-role='[Geographical].[Longitude]' type='quantitative' />
+      <column caption='Timezone' datatype='string' name='[timezone]' role='dimension' type='nominal' />
+      <column caption='Year Built' datatype='real' default-format='n0' name='[yearbuilt]' role='dimension' type='ordinal' />
+      <column caption='Floors' datatype='real' name='[numberoffloors]' role='measure' type='quantitative' />
+      <column caption='Meters Installed' datatype='integer' name='[n_meters]' role='measure' type='quantitative' />
+      <column caption='Electricity (kWh/yr)' datatype='real' default-format='n#,##0' name='[elec_annual_kwh]' role='measure' type='quantitative' />
+      <column caption='Electricity Completeness' datatype='real' default-format='p0.0%' name='[elec_completeness]' role='measure' type='quantitative' />
+      <column caption='Electricity Intensity (kWh/m²/yr)' datatype='real' default-format='n#,##0' name='[elec_eui]' role='measure' type='quantitative' />
+      <column caption='Intensity Rank' datatype='real' default-format='n0' name='[elec_eui_rank]' role='dimension' type='ordinal' />
+      <column caption='Top 15 Intensity' datatype='string' name='[elec_top15]' role='dimension' type='nominal' />
+      <column caption='Intensity Band' datatype='string' name='[eui_band]' role='dimension' type='nominal' />
+      <column caption='Usage Group' datatype='string' name='[usage_group]' role='dimension' type='nominal' />
+      <column caption='Floor Area (million m²)' datatype='real' default-format='n#,##0.00' name='[Calculation_FloorAreaM]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([sqm]) / 1000000' />
+      </column>
+      <column caption='Electricity (GWh/yr)' datatype='real' default-format='n#,##0' name='[Calculation_ElecGWh]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([elec_annual_kwh]) / 1000000' />
+      </column>
+      <column caption='buildings.csv' datatype='table' name='[__tableau_internal_object_id__].[buildings_csv_4CDE1233D2005EF181223535483E4491]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United Kingdom&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='buildings.csv' id='buildings_csv_4CDE1233D2005EF181223535483E4491'>
+            <properties context=''>
+              <relation connection='textscan.buildings' name='buildings.csv' table='[buildings#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_GB' separator=','>
+                  <column datatype='string' name='building_id' ordinal='0' />
+                  <column datatype='string' name='site_id' ordinal='1' />
+                  <column datatype='string' name='primaryspaceusage' ordinal='2' />
+                  <column datatype='string' name='sub_primaryspaceusage' ordinal='3' />
+                  <column datatype='real' name='sqm' ordinal='4' />
+                  <column datatype='real' name='lat' ordinal='5' />
+                  <column datatype='real' name='lng' ordinal='6' />
+                  <column datatype='string' name='timezone' ordinal='7' />
+                  <column datatype='real' name='yearbuilt' ordinal='8' />
+                  <column datatype='real' name='numberoffloors' ordinal='9' />
+                  <column datatype='integer' name='n_meters' ordinal='10' />
+                  <column datatype='real' name='elec_annual_kwh' ordinal='11' />
+                  <column datatype='real' name='elec_completeness' ordinal='12' />
+                  <column datatype='real' name='elec_eui' ordinal='13' />
+                  <column datatype='real' name='elec_eui_rank' ordinal='14' />
+                  <column datatype='string' name='elec_top15' ordinal='15' />
+                  <column datatype='string' name='eui_band' ordinal='16' />
+                  <column datatype='string' name='usage_group' ordinal='17' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='Building Meters' inline='true' name='federated.building_meters' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='building_meters.csv' name='textscan.building_meters'>
+            <connection class='textscan' directory='Data/tableau_data' filename='building_meters.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.building_meters' name='building_meters.csv' table='[building_meters#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_GB' separator=','>
+            <column datatype='string' name='building_id' ordinal='0' />
+            <column datatype='string' name='meter' ordinal='1' />
+            <column datatype='real' name='completeness' ordinal='2' />
+            <column datatype='real' name='avg_hourly_reading' ordinal='3' />
+            <column datatype='real' name='annual_consumption' ordinal='4' />
+            <column datatype='string' name='site_id' ordinal='5' />
+            <column datatype='string' name='primaryspaceusage' ordinal='6' />
+            <column datatype='real' name='sqm' ordinal='7' />
+            <column datatype='real' name='intensity_per_sqm' ordinal='8' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[building_meters.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>building_id</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[building_id]</local-name>
+            <parent-name>[building_meters.csv]</parent-name>
+            <remote-alias>building_id</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[building_meters_csv_684BDDEEA56A56DF8DCF8159F7D3D2DB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>meter</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[meter]</local-name>
+            <parent-name>[building_meters.csv]</parent-name>
+            <remote-alias>meter</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[building_meters_csv_684BDDEEA56A56DF8DCF8159F7D3D2DB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>completeness</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[completeness]</local-name>
+            <parent-name>[building_meters.csv]</parent-name>
+            <remote-alias>completeness</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[building_meters_csv_684BDDEEA56A56DF8DCF8159F7D3D2DB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_hourly_reading</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_hourly_reading]</local-name>
+            <parent-name>[building_meters.csv]</parent-name>
+            <remote-alias>avg_hourly_reading</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[building_meters_csv_684BDDEEA56A56DF8DCF8159F7D3D2DB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_consumption</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[annual_consumption]</local-name>
+            <parent-name>[building_meters.csv]</parent-name>
+            <remote-alias>annual_consumption</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[building_meters_csv_684BDDEEA56A56DF8DCF8159F7D3D2DB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>site_id</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[site_id]</local-name>
+            <parent-name>[building_meters.csv]</parent-name>
+            <remote-alias>site_id</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[building_meters_csv_684BDDEEA56A56DF8DCF8159F7D3D2DB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>primaryspaceusage</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[primaryspaceusage]</local-name>
+            <parent-name>[building_meters.csv]</parent-name>
+            <remote-alias>primaryspaceusage</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[building_meters_csv_684BDDEEA56A56DF8DCF8159F7D3D2DB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sqm</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[sqm]</local-name>
+            <parent-name>[building_meters.csv]</parent-name>
+            <remote-alias>sqm</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[building_meters_csv_684BDDEEA56A56DF8DCF8159F7D3D2DB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>intensity_per_sqm</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[intensity_per_sqm]</local-name>
+            <parent-name>[building_meters.csv]</parent-name>
+            <remote-alias>intensity_per_sqm</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[building_meters_csv_684BDDEEA56A56DF8DCF8159F7D3D2DB]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Building' datatype='string' name='[building_id]' role='dimension' type='nominal' />
+      <column caption='Meter' datatype='string' name='[meter]' role='dimension' type='nominal' />
+      <column caption='Data Completeness' datatype='real' default-format='p0%' name='[completeness]' role='measure' type='quantitative' />
+      <column caption='Avg Hourly Reading' datatype='real' default-format='n#,##0.0' name='[avg_hourly_reading]' role='measure' type='quantitative' />
+      <column caption='Annualised Consumption' datatype='real' default-format='n#,##0' name='[annual_consumption]' role='measure' type='quantitative' />
+      <column caption='Site' datatype='string' name='[site_id]' role='dimension' type='nominal' />
+      <column caption='Space Usage' datatype='string' name='[primaryspaceusage]' role='dimension' type='nominal' />
+      <column caption='Floor Area (m²)' datatype='real' default-format='n#,##0' name='[sqm]' role='measure' type='quantitative' />
+      <column caption='Intensity per m²' datatype='real' default-format='n#,##0.0' name='[intensity_per_sqm]' role='measure' type='quantitative' />
+      <column caption='building_meters.csv' datatype='table' name='[__tableau_internal_object_id__].[building_meters_csv_684BDDEEA56A56DF8DCF8159F7D3D2DB]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United Kingdom&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='building_meters.csv' id='building_meters_csv_684BDDEEA56A56DF8DCF8159F7D3D2DB'>
+            <properties context=''>
+              <relation connection='textscan.building_meters' name='building_meters.csv' table='[building_meters#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_GB' separator=','>
+                  <column datatype='string' name='building_id' ordinal='0' />
+                  <column datatype='string' name='meter' ordinal='1' />
+                  <column datatype='real' name='completeness' ordinal='2' />
+                  <column datatype='real' name='avg_hourly_reading' ordinal='3' />
+                  <column datatype='real' name='annual_consumption' ordinal='4' />
+                  <column datatype='string' name='site_id' ordinal='5' />
+                  <column datatype='string' name='primaryspaceusage' ordinal='6' />
+                  <column datatype='real' name='sqm' ordinal='7' />
+                  <column datatype='real' name='intensity_per_sqm' ordinal='8' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='Site Daily' inline='true' name='federated.site_daily' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='site_daily.csv' name='textscan.site_daily'>
+            <connection class='textscan' directory='Data/tableau_data' filename='site_daily.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.site_daily' name='site_daily.csv' table='[site_daily#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_GB' separator=','>
+            <column datatype='date' name='date' ordinal='0' />
+            <column datatype='string' name='site_id' ordinal='1' />
+            <column datatype='string' name='meter' ordinal='2' />
+            <column datatype='real' name='avg_hourly_per_building' ordinal='3' />
+            <column datatype='integer' name='buildings_reporting' ordinal='4' />
+            <column datatype='real' name='seasonal_index' ordinal='5' />
+            <column datatype='real' name='avg_temp_c' ordinal='6' />
+            <column datatype='real' name='min_temp_c' ordinal='7' />
+            <column datatype='real' name='max_temp_c' ordinal='8' />
+            <column datatype='real' name='precip_mm' ordinal='9' />
+            <column datatype='real' name='temp_bin_c' ordinal='10' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[site_daily.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>date</remote-name>
+            <remote-type>133</remote-type>
+            <local-name>[date]</local-name>
+            <parent-name>[site_daily.csv]</parent-name>
+            <remote-alias>date</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[site_daily_csv_E4EDD7C7BBC85DD9B5C39EBBF9DA7C7F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>site_id</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[site_id]</local-name>
+            <parent-name>[site_daily.csv]</parent-name>
+            <remote-alias>site_id</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[site_daily_csv_E4EDD7C7BBC85DD9B5C39EBBF9DA7C7F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>meter</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[meter]</local-name>
+            <parent-name>[site_daily.csv]</parent-name>
+            <remote-alias>meter</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[site_daily_csv_E4EDD7C7BBC85DD9B5C39EBBF9DA7C7F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_hourly_per_building</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_hourly_per_building]</local-name>
+            <parent-name>[site_daily.csv]</parent-name>
+            <remote-alias>avg_hourly_per_building</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[site_daily_csv_E4EDD7C7BBC85DD9B5C39EBBF9DA7C7F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>buildings_reporting</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[buildings_reporting]</local-name>
+            <parent-name>[site_daily.csv]</parent-name>
+            <remote-alias>buildings_reporting</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[site_daily_csv_E4EDD7C7BBC85DD9B5C39EBBF9DA7C7F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>seasonal_index</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[seasonal_index]</local-name>
+            <parent-name>[site_daily.csv]</parent-name>
+            <remote-alias>seasonal_index</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[site_daily_csv_E4EDD7C7BBC85DD9B5C39EBBF9DA7C7F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_temp_c</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_temp_c]</local-name>
+            <parent-name>[site_daily.csv]</parent-name>
+            <remote-alias>avg_temp_c</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[site_daily_csv_E4EDD7C7BBC85DD9B5C39EBBF9DA7C7F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>min_temp_c</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[min_temp_c]</local-name>
+            <parent-name>[site_daily.csv]</parent-name>
+            <remote-alias>min_temp_c</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[site_daily_csv_E4EDD7C7BBC85DD9B5C39EBBF9DA7C7F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>max_temp_c</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[max_temp_c]</local-name>
+            <parent-name>[site_daily.csv]</parent-name>
+            <remote-alias>max_temp_c</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[site_daily_csv_E4EDD7C7BBC85DD9B5C39EBBF9DA7C7F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>precip_mm</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[precip_mm]</local-name>
+            <parent-name>[site_daily.csv]</parent-name>
+            <remote-alias>precip_mm</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[site_daily_csv_E4EDD7C7BBC85DD9B5C39EBBF9DA7C7F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>temp_bin_c</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[temp_bin_c]</local-name>
+            <parent-name>[site_daily.csv]</parent-name>
+            <remote-alias>temp_bin_c</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[site_daily_csv_E4EDD7C7BBC85DD9B5C39EBBF9DA7C7F]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Date' datatype='date' name='[date]' role='dimension' type='ordinal' />
+      <column caption='Site' datatype='string' name='[site_id]' role='dimension' type='nominal' />
+      <column caption='Meter' datatype='string' name='[meter]' role='dimension' type='nominal' />
+      <column caption='Avg Hourly Reading per Building' datatype='real' default-format='n#,##0.0' name='[avg_hourly_per_building]' role='measure' type='quantitative' />
+      <column caption='Buildings Reporting' datatype='integer' name='[buildings_reporting]' role='measure' type='quantitative' />
+      <column caption='Seasonal Index (1 = site average)' datatype='real' default-format='n0.00' name='[seasonal_index]' role='measure' type='quantitative' />
+      <column caption='Avg Temperature (°C)' datatype='real' default-format='n0.0' name='[avg_temp_c]' role='measure' type='quantitative' />
+      <column caption='Min Temperature (°C)' datatype='real' default-format='n0.0' name='[min_temp_c]' role='measure' type='quantitative' />
+      <column caption='Max Temperature (°C)' datatype='real' default-format='n0.0' name='[max_temp_c]' role='measure' type='quantitative' />
+      <column caption='Precipitation (mm)' datatype='real' default-format='n0.0' name='[precip_mm]' role='measure' type='quantitative' />
+      <column caption='Daily Mean Temperature (°C, 2° bins)' datatype='real' default-format='n0' name='[temp_bin_c]' role='dimension' type='quantitative' />
+      <column caption='site_daily.csv' datatype='table' name='[__tableau_internal_object_id__].[site_daily_csv_E4EDD7C7BBC85DD9B5C39EBBF9DA7C7F]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United Kingdom&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='site_daily.csv' id='site_daily_csv_E4EDD7C7BBC85DD9B5C39EBBF9DA7C7F'>
+            <properties context=''>
+              <relation connection='textscan.site_daily' name='site_daily.csv' table='[site_daily#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_GB' separator=','>
+                  <column datatype='date' name='date' ordinal='0' />
+                  <column datatype='string' name='site_id' ordinal='1' />
+                  <column datatype='string' name='meter' ordinal='2' />
+                  <column datatype='real' name='avg_hourly_per_building' ordinal='3' />
+                  <column datatype='integer' name='buildings_reporting' ordinal='4' />
+                  <column datatype='real' name='seasonal_index' ordinal='5' />
+                  <column datatype='real' name='avg_temp_c' ordinal='6' />
+                  <column datatype='real' name='min_temp_c' ordinal='7' />
+                  <column datatype='real' name='max_temp_c' ordinal='8' />
+                  <column datatype='real' name='precip_mm' ordinal='9' />
+                  <column datatype='real' name='temp_bin_c' ordinal='10' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='Load Profile' inline='true' name='federated.load_profile' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='load_profile.csv' name='textscan.load_profile'>
+            <connection class='textscan' directory='Data/tableau_data' filename='load_profile.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.load_profile' name='load_profile.csv' table='[load_profile#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_GB' separator=','>
+            <column datatype='string' name='meter' ordinal='0' />
+            <column datatype='string' name='primaryspaceusage' ordinal='1' />
+            <column datatype='integer' name='weekday_num' ordinal='2' />
+            <column datatype='string' name='weekday' ordinal='3' />
+            <column datatype='string' name='is_weekend' ordinal='4' />
+            <column datatype='integer' name='hour' ordinal='5' />
+            <column datatype='real' name='load_index' ordinal='6' />
+            <column datatype='integer' name='n_buildings' ordinal='7' />
+            <column datatype='real' name='load_index_x_n' ordinal='8' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[load_profile.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>meter</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[meter]</local-name>
+            <parent-name>[load_profile.csv]</parent-name>
+            <remote-alias>meter</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[load_profile_csv_EAD7C735D9725AADB31F39A121D81C48]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>primaryspaceusage</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[primaryspaceusage]</local-name>
+            <parent-name>[load_profile.csv]</parent-name>
+            <remote-alias>primaryspaceusage</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[load_profile_csv_EAD7C735D9725AADB31F39A121D81C48]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>weekday_num</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[weekday_num]</local-name>
+            <parent-name>[load_profile.csv]</parent-name>
+            <remote-alias>weekday_num</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[load_profile_csv_EAD7C735D9725AADB31F39A121D81C48]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>weekday</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[weekday]</local-name>
+            <parent-name>[load_profile.csv]</parent-name>
+            <remote-alias>weekday</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[load_profile_csv_EAD7C735D9725AADB31F39A121D81C48]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>is_weekend</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[is_weekend]</local-name>
+            <parent-name>[load_profile.csv]</parent-name>
+            <remote-alias>is_weekend</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[load_profile_csv_EAD7C735D9725AADB31F39A121D81C48]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>hour</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[hour]</local-name>
+            <parent-name>[load_profile.csv]</parent-name>
+            <remote-alias>hour</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[load_profile_csv_EAD7C735D9725AADB31F39A121D81C48]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>load_index</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[load_index]</local-name>
+            <parent-name>[load_profile.csv]</parent-name>
+            <remote-alias>load_index</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[load_profile_csv_EAD7C735D9725AADB31F39A121D81C48]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>n_buildings</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[n_buildings]</local-name>
+            <parent-name>[load_profile.csv]</parent-name>
+            <remote-alias>n_buildings</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[load_profile_csv_EAD7C735D9725AADB31F39A121D81C48]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>load_index_x_n</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[load_index_x_n]</local-name>
+            <parent-name>[load_profile.csv]</parent-name>
+            <remote-alias>load_index_x_n</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <object-id>[load_profile_csv_EAD7C735D9725AADB31F39A121D81C48]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Meter' datatype='string' name='[meter]' role='dimension' type='nominal' />
+      <column caption='Space Usage' datatype='string' name='[primaryspaceusage]' role='dimension' type='nominal' />
+      <column caption='Weekday Number' datatype='integer' name='[weekday_num]' role='measure' type='quantitative' />
+      <column caption='Weekday' datatype='string' name='[weekday]' role='dimension' type='nominal' />
+      <column caption='Day Type' datatype='string' name='[is_weekend]' role='dimension' type='nominal' />
+      <column caption='Hour of Day' datatype='integer' name='[hour]' role='dimension' type='ordinal' />
+      <column caption='Load Index (unweighted)' datatype='real' default-format='n0.00' name='[load_index]' role='measure' type='quantitative' />
+      <column caption='Buildings' datatype='integer' name='[n_buildings]' role='measure' type='quantitative' />
+      <column caption='Load Index x Buildings' datatype='real' name='[load_index_x_n]' role='measure' type='quantitative' />
+      <column caption='Load Index (1 = building average)' datatype='real' default-format='n0.00' name='[Calculation_LoadIndex]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([load_index_x_n]) / SUM([n_buildings])' />
+      </column>
+      <column caption='load_profile.csv' datatype='table' name='[__tableau_internal_object_id__].[load_profile_csv_EAD7C735D9725AADB31F39A121D81C48]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United Kingdom&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='load_profile.csv' id='load_profile_csv_EAD7C735D9725AADB31F39A121D81C48'>
+            <properties context=''>
+              <relation connection='textscan.load_profile' name='load_profile.csv' table='[load_profile#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_GB' separator=','>
+                  <column datatype='string' name='meter' ordinal='0' />
+                  <column datatype='string' name='primaryspaceusage' ordinal='1' />
+                  <column datatype='integer' name='weekday_num' ordinal='2' />
+                  <column datatype='string' name='weekday' ordinal='3' />
+                  <column datatype='string' name='is_weekend' ordinal='4' />
+                  <column datatype='integer' name='hour' ordinal='5' />
+                  <column datatype='real' name='load_index' ordinal='6' />
+                  <column datatype='integer' name='n_buildings' ordinal='7' />
+                  <column datatype='real' name='load_index_x_n' ordinal='8' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <mapsources>
+    <mapsource name='Tableau' />
+  </mapsources>
+  <actions>
+    <action caption='Filter by usage (overview)' name='[Action1]'>
+      <activation auto-clear='true' type='on-select' />
+      <source dashboard='1 Portfolio Overview' type='sheet' worksheet='Floor Area by Usage' />
+      <command command='tsc:tsl-filter'>
+        <param name='exclude' value='Floor Area by Usage' />
+        <param name='field-captions' value='Space Usage' />
+        <param name='target' value='1 Portfolio Overview' />
+      </command>
+    </action>
+    <action caption='Filter heatmap by usage' name='[Action2]'>
+      <activation auto-clear='true' type='on-select' />
+      <source dashboard='2 When Energy Is Used' type='sheet' worksheet='Daily Load Shape' />
+      <command command='tsc:tsl-filter'>
+        <param name='exclude' value='Daily Load Shape' />
+        <param name='field-captions' value='Space Usage' />
+        <param name='target' value='2 When Energy Is Used' />
+      </command>
+    </action>
+    <action caption='Filter top 15 by usage group' name='[Action3]'>
+      <activation auto-clear='true' type='on-select' />
+      <source dashboard='3 What Drives Consumption' type='sheet' worksheet='Intensity by Usage' />
+      <command command='tsc:tsl-filter'>
+        <param name='exclude' value='Intensity by Usage' />
+        <param name='field-captions' value='Usage Group' />
+        <param name='target' value='3 What Drives Consumption' />
+      </command>
+    </action>
+  </actions>
+  <worksheets>
+    <worksheet name='KPI Buildings'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='12'>Buildings</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Buildings' name='federated.buildings' />
+          </datasources>
+          <datasource-dependencies datasource='federated.buildings'>
+            <column caption='Building' datatype='string' name='[building_id]' role='dimension' type='nominal' />
+            <column-instance column='[building_id]' derivation='CountD' name='[ctd:building_id:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.buildings].[ctd:building_id:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor='#1f3b57' fontsize='26' bold='true'>&lt;[federated.buildings].[ctd:building_id:qk]&gt;</run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#555555' fontsize='10'>Buildings</run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#888888' fontsize='8'>in the cleaned metadata</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='text-align' value='center' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{78CD3DE6-627C-4171-AAFD-FF25F3911A73}' />
+    </worksheet>
+    <worksheet name='KPI Sites'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='12'>Sites</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Buildings' name='federated.buildings' />
+          </datasources>
+          <datasource-dependencies datasource='federated.buildings'>
+            <column caption='Site' datatype='string' name='[site_id]' role='dimension' type='nominal' />
+            <column-instance column='[site_id]' derivation='CountD' name='[ctd:site_id:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.buildings].[ctd:site_id:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor='#1f3b57' fontsize='26' bold='true'>&lt;[federated.buildings].[ctd:site_id:qk]&gt;</run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#555555' fontsize='10'>Sites</run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#888888' fontsize='8'>North America &amp; Europe</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='text-align' value='center' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{A393ED15-E665-4414-B024-B61D45A8AB3F}' />
+    </worksheet>
+    <worksheet name='KPI Floor Area'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='12'>Million m² floor area</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Buildings' name='federated.buildings' />
+          </datasources>
+          <datasource-dependencies datasource='federated.buildings'>
+            <column caption='Floor Area (m²)' datatype='real' default-format='n#,##0' name='[sqm]' role='measure' type='quantitative' />
+            <column caption='Floor Area (million m²)' datatype='real' default-format='n#,##0.00' name='[Calculation_FloorAreaM]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([sqm]) / 1000000' />
+            </column>
+            <column-instance column='[Calculation_FloorAreaM]' derivation='User' name='[usr:Calculation_FloorAreaM:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.buildings].[usr:Calculation_FloorAreaM:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor='#1f3b57' fontsize='26' bold='true'>&lt;[federated.buildings].[usr:Calculation_FloorAreaM:qk]&gt;</run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#555555' fontsize='10'>Million m² floor area</run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#888888' fontsize='8'>gross floor area</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='text-align' value='center' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{96B95CCD-357D-41B7-9E6A-E54ED91E28C6}' />
+    </worksheet>
+    <worksheet name='KPI Electricity'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='12'>GWh electricity / year</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Buildings' name='federated.buildings' />
+          </datasources>
+          <datasource-dependencies datasource='federated.buildings'>
+            <column caption='Electricity (kWh/yr)' datatype='real' default-format='n#,##0' name='[elec_annual_kwh]' role='measure' type='quantitative' />
+            <column caption='Electricity (GWh/yr)' datatype='real' default-format='n#,##0' name='[Calculation_ElecGWh]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([elec_annual_kwh]) / 1000000' />
+            </column>
+            <column-instance column='[Calculation_ElecGWh]' derivation='User' name='[usr:Calculation_ElecGWh:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.buildings].[usr:Calculation_ElecGWh:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor='#1f3b57' fontsize='26' bold='true'>&lt;[federated.buildings].[usr:Calculation_ElecGWh:qk]&gt;</run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#555555' fontsize='10'>GWh electricity / year</run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#888888' fontsize='8'>annualised from 2016-17</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='text-align' value='center' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{2368CE2D-155E-429E-91B3-E5F8AC1F189E}' />
+    </worksheet>
+    <worksheet name='Site Map'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='12'>Where the buildings are: sites sized by building count, coloured by avg electricity intensity</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Buildings' name='federated.buildings' />
+          </datasources>
+          <mapsources>
+            <mapsource name='Tableau' />
+          </mapsources>
+          <datasource-dependencies datasource='federated.buildings'>
+            <column caption='Latitude' datatype='real' name='[lat]' role='measure' semantic-role='[Geographical].[Latitude]' type='quantitative' />
+            <column caption='Longitude' datatype='real' name='[lng]' role='measure' semantic-role='[Geographical].[Longitude]' type='quantitative' />
+            <column caption='Site' datatype='string' name='[site_id]' role='dimension' type='nominal' />
+            <column caption='Building' datatype='string' name='[building_id]' role='dimension' type='nominal' />
+            <column caption='Electricity Intensity (kWh/m²/yr)' datatype='real' default-format='n#,##0' name='[elec_eui]' role='measure' type='quantitative' />
+            <column-instance column='[lat]' derivation='Avg' name='[avg:lat:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[lng]' derivation='Avg' name='[avg:lng:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[site_id]' derivation='None' name='[none:site_id:nk]' pivot='key' type='nominal' />
+            <column-instance column='[building_id]' derivation='CountD' name='[ctd:building_id:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[elec_eui]' derivation='Avg' name='[avg:elec_eui:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <encodings>
+              <lod column='[federated.buildings].[none:site_id:nk]' />
+              <size column='[federated.buildings].[ctd:building_id:qk]' />
+              <color column='[federated.buildings].[avg:elec_eui:qk]' />
+              <text column='[federated.buildings].[none:site_id:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.buildings].[avg:lat:qk]</rows>
+        <cols>[federated.buildings].[avg:lng:qk]</cols>
+      </table>
+      <simple-id uuid='{BC99D6FF-AD35-40D6-97B1-EBE12646916E}' />
+    </worksheet>
+    <worksheet name='Floor Area by Usage'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='12'>Floor area by space usage (size) and avg electricity intensity (colour)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Buildings' name='federated.buildings' />
+          </datasources>
+          <datasource-dependencies datasource='federated.buildings'>
+            <column caption='Floor Area (m²)' datatype='real' default-format='n#,##0' name='[sqm]' role='measure' type='quantitative' />
+            <column caption='Electricity Intensity (kWh/m²/yr)' datatype='real' default-format='n#,##0' name='[elec_eui]' role='measure' type='quantitative' />
+            <column caption='Space Usage' datatype='string' name='[primaryspaceusage]' role='dimension' type='nominal' />
+            <column caption='Building' datatype='string' name='[building_id]' role='dimension' type='nominal' />
+            <column-instance column='[sqm]' derivation='Sum' name='[sum:sqm:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[elec_eui]' derivation='Avg' name='[avg:elec_eui:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[primaryspaceusage]' derivation='None' name='[none:primaryspaceusage:nk]' pivot='key' type='nominal' />
+            <column-instance column='[building_id]' derivation='CountD' name='[ctd:building_id:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Square' />
+            <encodings>
+              <size column='[federated.buildings].[sum:sqm:qk]' />
+              <color column='[federated.buildings].[avg:elec_eui:qk]' />
+              <text column='[federated.buildings].[none:primaryspaceusage:nk]' />
+              <text column='[federated.buildings].[ctd:building_id:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{0CBFD812-99F1-4B49-8423-5550323F2162}' />
+    </worksheet>
+    <worksheet name='Seasonal Pattern'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='12'>Seasonality by meter: monthly consumption relative to each site's average (1.0)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Site Daily' name='federated.site_daily' />
+          </datasources>
+          <datasource-dependencies datasource='federated.site_daily'>
+            <column caption='Meter' datatype='string' name='[meter]' role='dimension' type='nominal' />
+            <column caption='Seasonal Index (1 = site average)' datatype='real' default-format='n0.00' name='[seasonal_index]' role='measure' type='quantitative' />
+            <column caption='Date' datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column-instance column='[meter]' derivation='None' name='[none:meter:nk]' pivot='key' type='nominal' />
+            <column-instance column='[seasonal_index]' derivation='Avg' name='[avg:seasonal_index:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[date]' derivation='Month-Trunc' name='[tmn:date:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.site_daily].[none:meter:nk]'>
+            <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:meter:nk]' member='&quot;Electricity&quot;' />
+              <groupfilter function='member' level='[none:meter:nk]' member='&quot;Chilled water&quot;' />
+              <groupfilter function='member' level='[none:meter:nk]' member='&quot;Hot water&quot;' />
+              <groupfilter function='member' level='[none:meter:nk]' member='&quot;Steam&quot;' />
+              <groupfilter function='member' level='[none:meter:nk]' member='&quot;Gas&quot;' />
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.site_daily].[none:meter:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Area' />
+            <encodings>
+              <color column='[federated.site_daily].[none:meter:nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([federated.site_daily].[none:meter:nk] / [federated.site_daily].[avg:seasonal_index:qk])</rows>
+        <cols>[federated.site_daily].[tmn:date:qk]</cols>
+      </table>
+      <simple-id uuid='{33267E3D-4718-4A09-B096-530F1933E7E5}' />
+    </worksheet>
+    <worksheet name='Weekly Load Heatmap'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='12'>Electricity load by weekday and hour (1.0 = building's average hour)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Load Profile' name='federated.load_profile' />
+          </datasources>
+          <datasource-dependencies datasource='federated.load_profile'>
+            <column caption='Weekday' datatype='string' name='[weekday]' role='dimension' type='nominal' />
+            <column caption='Hour of Day' datatype='integer' name='[hour]' role='dimension' type='ordinal' />
+            <column caption='Load Index x Buildings' datatype='real' name='[load_index_x_n]' role='measure' type='quantitative' />
+            <column caption='Buildings' datatype='integer' name='[n_buildings]' role='measure' type='quantitative' />
+            <column caption='Load Index (1 = building average)' datatype='real' default-format='n0.00' name='[Calculation_LoadIndex]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([load_index_x_n]) / SUM([n_buildings])' />
+            </column>
+            <column caption='Meter' datatype='string' name='[meter]' role='dimension' type='nominal' />
+            <column caption='Weekday Number' datatype='integer' name='[weekday_num]' role='measure' type='quantitative' />
+            <column-instance column='[weekday]' derivation='None' name='[none:weekday:nk]' pivot='key' type='nominal' />
+            <column-instance column='[hour]' derivation='None' name='[none:hour:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Calculation_LoadIndex]' derivation='User' name='[usr:Calculation_LoadIndex:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[meter]' derivation='None' name='[none:meter:nk]' pivot='key' type='nominal' />
+            <column-instance column='[weekday_num]' derivation='Avg' name='[avg:weekday_num:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.load_profile].[none:meter:nk]'>
+            <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:meter:nk]' member='&quot;Electricity&quot;' />
+            </groupfilter>
+          </filter>
+          <sort class='computed' column='[federated.load_profile].[none:weekday:nk]' direction='ASC' using='[federated.load_profile].[avg:weekday_num:qk]' />
+          <slices>
+            <column>[federated.load_profile].[none:meter:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Square' />
+            <encodings>
+              <color column='[federated.load_profile].[usr:Calculation_LoadIndex:qk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.load_profile].[none:weekday:nk]</rows>
+        <cols>[federated.load_profile].[none:hour:ok]</cols>
+      </table>
+      <simple-id uuid='{0E321869-B9C4-4F77-9DD7-048A90E4323C}' />
+    </worksheet>
+    <worksheet name='Daily Load Shape'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='12'>Average daily electricity load shape by space usage: weekdays vs weekends</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Load Profile' name='federated.load_profile' />
+          </datasources>
+          <datasource-dependencies datasource='federated.load_profile'>
+            <column caption='Load Index x Buildings' datatype='real' name='[load_index_x_n]' role='measure' type='quantitative' />
+            <column caption='Buildings' datatype='integer' name='[n_buildings]' role='measure' type='quantitative' />
+            <column caption='Load Index (1 = building average)' datatype='real' default-format='n0.00' name='[Calculation_LoadIndex]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([load_index_x_n]) / SUM([n_buildings])' />
+            </column>
+            <column caption='Day Type' datatype='string' name='[is_weekend]' role='dimension' type='nominal' />
+            <column caption='Hour of Day' datatype='integer' name='[hour]' role='dimension' type='ordinal' />
+            <column caption='Space Usage' datatype='string' name='[primaryspaceusage]' role='dimension' type='nominal' />
+            <column caption='Meter' datatype='string' name='[meter]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_LoadIndex]' derivation='User' name='[usr:Calculation_LoadIndex:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[is_weekend]' derivation='None' name='[none:is_weekend:nk]' pivot='key' type='nominal' />
+            <column-instance column='[hour]' derivation='None' name='[none:hour:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[primaryspaceusage]' derivation='None' name='[none:primaryspaceusage:nk]' pivot='key' type='nominal' />
+            <column-instance column='[meter]' derivation='None' name='[none:meter:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.load_profile].[none:meter:nk]'>
+            <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:meter:nk]' member='&quot;Electricity&quot;' />
+            </groupfilter>
+          </filter>
+          <filter class='categorical' column='[federated.load_profile].[none:primaryspaceusage:nk]'>
+            <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:primaryspaceusage:nk]' member='&quot;Education&quot;' />
+              <groupfilter function='member' level='[none:primaryspaceusage:nk]' member='&quot;Office&quot;' />
+              <groupfilter function='member' level='[none:primaryspaceusage:nk]' member='&quot;Entertainment/public assembly&quot;' />
+              <groupfilter function='member' level='[none:primaryspaceusage:nk]' member='&quot;Lodging/residential&quot;' />
+              <groupfilter function='member' level='[none:primaryspaceusage:nk]' member='&quot;Public services&quot;' />
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.load_profile].[none:meter:nk]</column>
+            <column>[federated.load_profile].[none:primaryspaceusage:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[federated.load_profile].[none:primaryspaceusage:nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.load_profile].[usr:Calculation_LoadIndex:qk]</rows>
+        <cols>([federated.load_profile].[none:is_weekend:nk] / [federated.load_profile].[none:hour:qk])</cols>
+      </table>
+      <simple-id uuid='{E38B8EBA-027D-473A-9850-F451357A8A00}' />
+    </worksheet>
+    <worksheet name='Temperature Response'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='12'>Weather sensitivity: relative daily consumption vs outdoor temperature</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Site Daily' name='federated.site_daily' />
+          </datasources>
+          <datasource-dependencies datasource='federated.site_daily'>
+            <column caption='Seasonal Index (1 = site average)' datatype='real' default-format='n0.00' name='[seasonal_index]' role='measure' type='quantitative' />
+            <column caption='Daily Mean Temperature (°C, 2° bins)' datatype='real' default-format='n0' name='[temp_bin_c]' role='dimension' type='quantitative' />
+            <column caption='Meter' datatype='string' name='[meter]' role='dimension' type='nominal' />
+            <column caption='Date' datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column-instance column='[seasonal_index]' derivation='Avg' name='[avg:seasonal_index:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[temp_bin_c]' derivation='None' name='[none:temp_bin_c:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[meter]' derivation='None' name='[none:meter:nk]' pivot='key' type='nominal' />
+            <column-instance column='[date]' derivation='Count' name='[cnt:date:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.site_daily].[none:meter:nk]'>
+            <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:meter:nk]' member='&quot;Electricity&quot;' />
+              <groupfilter function='member' level='[none:meter:nk]' member='&quot;Chilled water&quot;' />
+              <groupfilter function='member' level='[none:meter:nk]' member='&quot;Hot water&quot;' />
+              <groupfilter function='member' level='[none:meter:nk]' member='&quot;Steam&quot;' />
+              <groupfilter function='member' level='[none:meter:nk]' member='&quot;Gas&quot;' />
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.site_daily].[none:meter:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <encodings>
+              <color column='[federated.site_daily].[none:meter:nk]' />
+              <size column='[federated.site_daily].[cnt:date:qk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.site_daily].[avg:seasonal_index:qk]</rows>
+        <cols>[federated.site_daily].[none:temp_bin_c:qk]</cols>
+      </table>
+      <simple-id uuid='{46504B17-09B2-41CD-AFAC-B268AE185CC3}' />
+    </worksheet>
+    <worksheet name='Intensity by Usage'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='12'>Electricity intensity (kWh/m²/yr) per building, by space usage</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Buildings' name='federated.buildings' />
+          </datasources>
+          <datasource-dependencies datasource='federated.buildings'>
+            <column caption='Usage Group' datatype='string' name='[usage_group]' role='dimension' type='nominal' />
+            <column caption='Electricity Intensity (kWh/m²/yr)' datatype='real' default-format='n#,##0' name='[elec_eui]' role='measure' type='quantitative' />
+            <column caption='Building' datatype='string' name='[building_id]' role='dimension' type='nominal' />
+            <column caption='Intensity Band' datatype='string' name='[eui_band]' role='dimension' type='nominal' />
+            <column-instance column='[usage_group]' derivation='None' name='[none:usage_group:nk]' pivot='key' type='nominal' />
+            <column-instance column='[elec_eui]' derivation='Sum' name='[sum:elec_eui:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[building_id]' derivation='None' name='[none:building_id:nk]' pivot='key' type='nominal' />
+            <column-instance column='[eui_band]' derivation='None' name='[none:eui_band:nk]' pivot='key' type='nominal' />
+            <column-instance column='[elec_eui]' derivation='Avg' name='[avg:elec_eui:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.buildings].[none:eui_band:nk]'>
+            <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:eui_band:nk]' member='&quot;Typical (&lt;=1,000)&quot;' />
+            </groupfilter>
+          </filter>
+          <sort class='computed' column='[federated.buildings].[none:usage_group:nk]' direction='DESC' using='[federated.buildings].[avg:elec_eui:qk]' />
+          <slices>
+            <column>[federated.buildings].[none:eui_band:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <encodings>
+              <lod column='[federated.buildings].[none:building_id:nk]' />
+            </encodings>
+            <reference-line axis-column='[federated.buildings].[sum:elec_eui:qk]' boxplot-mark-exclusion='false' boxplot-whisker-type='standard' enable-instant-analytics='true' formula='median' id='refline0' label-type='automatic' scope='per-cell' symmetric='false' value-column='[federated.buildings].[sum:elec_eui:qk]' z-order='1' />
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-transparency' value='110' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.buildings].[none:usage_group:nk]</rows>
+        <cols>[federated.buildings].[sum:elec_eui:qk]</cols>
+      </table>
+      <simple-id uuid='{4AB58708-0550-4477-8768-6B2BE02ED766}' />
+    </worksheet>
+    <worksheet name='Top 15 Intensive Buildings'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='12'>15 most electricity-intensive buildings (check for metering anomalies)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Buildings' name='federated.buildings' />
+          </datasources>
+          <datasource-dependencies datasource='federated.buildings'>
+            <column caption='Building' datatype='string' name='[building_id]' role='dimension' type='nominal' />
+            <column caption='Electricity Intensity (kWh/m²/yr)' datatype='real' default-format='n#,##0' name='[elec_eui]' role='measure' type='quantitative' />
+            <column caption='Space Usage' datatype='string' name='[primaryspaceusage]' role='dimension' type='nominal' />
+            <column caption='Top 15 Intensity' datatype='string' name='[elec_top15]' role='dimension' type='nominal' />
+            <column-instance column='[building_id]' derivation='None' name='[none:building_id:nk]' pivot='key' type='nominal' />
+            <column-instance column='[elec_eui]' derivation='Sum' name='[sum:elec_eui:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[primaryspaceusage]' derivation='None' name='[none:primaryspaceusage:nk]' pivot='key' type='nominal' />
+            <column-instance column='[elec_top15]' derivation='None' name='[none:elec_top15:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.buildings].[none:elec_top15:nk]'>
+            <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:elec_top15:nk]' member='&quot;Yes&quot;' />
+            </groupfilter>
+          </filter>
+          <sort class='computed' column='[federated.buildings].[none:building_id:nk]' direction='DESC' using='[federated.buildings].[sum:elec_eui:qk]' />
+          <slices>
+            <column>[federated.buildings].[none:elec_top15:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.buildings].[none:primaryspaceusage:nk]' />
+              <text column='[federated.buildings].[sum:elec_eui:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.buildings].[none:building_id:nk]</rows>
+        <cols>[federated.buildings].[sum:elec_eui:qk]</cols>
+      </table>
+      <simple-id uuid='{A7F6CEBF-1072-423A-8652-9CBAF809748E}' />
+    </worksheet>
+    <worksheet name='Data Completeness'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='12'>Share of hourly readings present after cleaning, by site and meter</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Building Meters' name='federated.building_meters' />
+          </datasources>
+          <datasource-dependencies datasource='federated.building_meters'>
+            <column caption='Site' datatype='string' name='[site_id]' role='dimension' type='nominal' />
+            <column caption='Meter' datatype='string' name='[meter]' role='dimension' type='nominal' />
+            <column caption='Data Completeness' datatype='real' default-format='p0%' name='[completeness]' role='measure' type='quantitative' />
+            <column-instance column='[site_id]' derivation='None' name='[none:site_id:nk]' pivot='key' type='nominal' />
+            <column-instance column='[meter]' derivation='None' name='[none:meter:nk]' pivot='key' type='nominal' />
+            <column-instance column='[completeness]' derivation='Avg' name='[avg:completeness:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Square' />
+            <encodings>
+              <color column='[federated.building_meters].[avg:completeness:qk]' />
+              <text column='[federated.building_meters].[avg:completeness:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.building_meters].[none:site_id:nk]</rows>
+        <cols>[federated.building_meters].[none:meter:nk]</cols>
+      </table>
+      <simple-id uuid='{C9C6CD51-11F5-48BD-A6C6-AFA5471BDA39}' />
+    </worksheet>
+    <worksheet name='Meter Coverage'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='12'>Number of buildings with each meter type</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Building Meters' name='federated.building_meters' />
+          </datasources>
+          <datasource-dependencies datasource='federated.building_meters'>
+            <column caption='Meter' datatype='string' name='[meter]' role='dimension' type='nominal' />
+            <column caption='Building' datatype='string' name='[building_id]' role='dimension' type='nominal' />
+            <column-instance column='[meter]' derivation='None' name='[none:meter:nk]' pivot='key' type='nominal' />
+            <column-instance column='[building_id]' derivation='CountD' name='[ctd:building_id:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <sort class='computed' column='[federated.building_meters].[none:meter:nk]' direction='DESC' using='[federated.building_meters].[ctd:building_id:qk]' />
+          <aggregation value='true' />
+        </view>
+        <style></style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <text column='[federated.building_meters].[ctd:building_id:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.building_meters].[none:meter:nk]</rows>
+        <cols>[federated.building_meters].[ctd:building_id:qk]</cols>
+      </table>
+      <simple-id uuid='{8DB817AD-CCE3-4875-8ABB-BBE28EBE61F6}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard enable-sort-zone-taborder='true' name='1 Portfolio Overview'>
+      <style />
+      <size maxheight='860' maxwidth='1300' minheight='860' minwidth='1300' />
+      <datasources />
+      <zones>
+        <zone h='100000' id='101' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='100000' id='102' w='100000' x='0' y='0' param='vert' type-v2='layout-flow'>
+            <zone h='9000' id='103' w='100000' x='0' y='0' type-v2='text'>
+              <formatted-text>
+                <run bold='true' fontcolor='#1f3b57' fontsize='18'>Building Data Genome 2: Portfolio Overview</run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#555555' fontsize='10'>1,636 buildings across 19 sites, hourly meter data for 2016-2017. Click a usage in the treemap to filter the KPIs and the map.</run>
+              </formatted-text>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+            <zone h='15000' id='104' w='100000' x='0' y='9000' param='horz' type-v2='layout-flow'>
+              <zone h='15000' id='105' w='25000' x='0' y='9000' name='KPI Buildings' show-title='true'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='15000' id='106' w='25000' x='25000' y='9000' name='KPI Sites' show-title='true'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='15000' id='107' w='25000' x='50000' y='9000' name='KPI Floor Area' show-title='true'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='15000' id='108' w='25000' x='75000' y='9000' name='KPI Electricity' show-title='true'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone h='76000' id='109' w='100000' x='0' y='24000' param='horz' type-v2='layout-flow'>
+              <zone h='76000' id='110' w='55000' x='0' y='24000' param='vert' type-v2='layout-flow'>
+                <zone h='63333' id='111' w='55000' x='0' y='24000' name='Site Map' show-title='true'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='12667' id='112' w='55000' x='0' y='87333' param='horz' type-v2='layout-flow'>
+                  <zone h='12667' id='113' w='27500' x='0' y='87333' name='Site Map' param='[federated.buildings].[avg:elec_eui:qk]' type-v2='color'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                    </zone-style>
+                  </zone>
+                  <zone h='12667' id='114' w='27500' x='27500' y='87333' name='Site Map' param='[federated.buildings].[ctd:building_id:qk]' type-v2='size'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                    </zone-style>
+                  </zone>
+                </zone>
+              </zone>
+              <zone h='76000' id='115' w='45000' x='55000' y='24000' param='vert' type-v2='layout-flow'>
+                <zone h='63333' id='116' w='45000' x='55000' y='24000' name='Floor Area by Usage' show-title='true'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='12667' id='117' w='45000' x='55000' y='87333' name='Floor Area by Usage' param='[federated.buildings].[avg:elec_eui:qk]' type-v2='color'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid='{BEDBCDC4-4C02-4EB4-9E52-EAB43EBCD101}' />
+    </dashboard>
+    <dashboard enable-sort-zone-taborder='true' name='2 When Energy Is Used'>
+      <style />
+      <size maxheight='860' maxwidth='1300' minheight='860' minwidth='1300' />
+      <datasources />
+      <zones>
+        <zone h='100000' id='118' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='100000' id='119' w='100000' x='0' y='0' param='vert' type-v2='layout-flow'>
+            <zone h='9000' id='120' w='100000' x='0' y='0' type-v2='text'>
+              <formatted-text>
+                <run bold='true' fontcolor='#1f3b57' fontsize='18'>When is energy used?</run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#555555' fontsize='10'>Seasonal and daily rhythms. Values are relative (1.0 = typical), so meters with different units can be compared. Click a usage line to update the heatmap.</run>
+              </formatted-text>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+            <zone h='44000' id='121' w='100000' x='0' y='9000' param='horz' type-v2='layout-flow'>
+              <zone h='44000' id='122' w='100000' x='0' y='9000' name='Seasonal Pattern' show-title='true'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone h='47000' id='123' w='100000' x='0' y='53000' param='horz' type-v2='layout-flow'>
+              <zone h='47000' id='124' w='50000' x='0' y='53000' param='vert' type-v2='layout-flow'>
+                <zone h='38455' id='125' w='50000' x='0' y='53000' name='Weekly Load Heatmap' show-title='true'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='8545' id='126' w='50000' x='0' y='91455' name='Weekly Load Heatmap' param='[federated.load_profile].[usr:Calculation_LoadIndex:qk]' type-v2='color'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone h='47000' id='127' w='50000' x='50000' y='53000' param='vert' type-v2='layout-flow'>
+                <zone h='38455' id='128' w='50000' x='50000' y='53000' name='Daily Load Shape' show-title='true'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='8545' id='129' w='50000' x='50000' y='91455' name='Daily Load Shape' param='[federated.load_profile].[none:primaryspaceusage:nk]' type-v2='color'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid='{AE13F8B5-7FDA-4A83-9565-3AC01111BBAB}' />
+    </dashboard>
+    <dashboard enable-sort-zone-taborder='true' name='3 What Drives Consumption'>
+      <style />
+      <size maxheight='860' maxwidth='1300' minheight='860' minwidth='1300' />
+      <datasources />
+      <zones>
+        <zone h='100000' id='130' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='100000' id='131' w='100000' x='0' y='0' param='vert' type-v2='layout-flow'>
+            <zone h='9000' id='132' w='100000' x='0' y='0' type-v2='text'>
+              <formatted-text>
+                <run bold='true' fontcolor='#1f3b57' fontsize='18'>What drives consumption?</run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#555555' fontsize='10'>Weather drives heating and cooling meters; building use drives electricity intensity. Click a usage group in the box plot to filter the top-15 list.</run>
+              </formatted-text>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+            <zone h='52000' id='133' w='100000' x='0' y='9000' param='horz' type-v2='layout-flow'>
+              <zone h='52000' id='134' w='50000' x='0' y='9000' param='vert' type-v2='layout-flow'>
+                <zone h='43333' id='135' w='50000' x='0' y='9000' name='Temperature Response' show-title='true'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='8667' id='136' w='50000' x='0' y='52333' name='Temperature Response' param='[federated.site_daily].[none:meter:nk]' type-v2='color'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone h='52000' id='137' w='50000' x='50000' y='9000' name='Intensity by Usage' show-title='true'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone h='39000' id='138' w='100000' x='0' y='61000' param='horz' type-v2='layout-flow'>
+              <zone h='39000' id='139' w='75000' x='0' y='61000' name='Top 15 Intensive Buildings' show-title='true'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='39000' id='140' w='25000' x='75000' y='61000' name='Top 15 Intensive Buildings' param='[federated.buildings].[none:primaryspaceusage:nk]' type-v2='color'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid='{0EE9CA86-14CB-4996-A515-191681DF9F00}' />
+    </dashboard>
+    <dashboard enable-sort-zone-taborder='true' name='4 Data Coverage'>
+      <style />
+      <size maxheight='860' maxwidth='1300' minheight='860' minwidth='1300' />
+      <datasources />
+      <zones>
+        <zone h='100000' id='141' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='100000' id='142' w='100000' x='0' y='0' param='vert' type-v2='layout-flow'>
+            <zone h='9000' id='143' w='100000' x='0' y='0' type-v2='text'>
+              <formatted-text>
+                <run bold='true' fontcolor='#1f3b57' fontsize='18'>Data coverage and quality</run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#555555' fontsize='10'>Not every building has every meter, and some readings were removed during cleaning. Read the other dashboards with these gaps in mind.</run>
+              </formatted-text>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+            <zone h='91000' id='144' w='100000' x='0' y='9000' param='horz' type-v2='layout-flow'>
+              <zone h='91000' id='145' w='60000' x='0' y='9000' param='vert' type-v2='layout-flow'>
+                <zone h='75833' id='146' w='60000' x='0' y='9000' name='Data Completeness' show-title='true'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='15167' id='147' w='60000' x='0' y='84833' name='Data Completeness' param='[federated.building_meters].[avg:completeness:qk]' type-v2='color'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone h='91000' id='148' w='40000' x='60000' y='9000' param='vert' type-v2='layout-flow'>
+                <zone h='49636' id='149' w='40000' x='60000' y='9000' name='Meter Coverage' show-title='true'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='41364' id='150' w='40000' x='60000' y='58636' type-v2='text'>
+                  <formatted-text>
+                    <run bold='true' fontsize='11' fontcolor='#1f3b57'>Notes</run>
+                    <run>Æ&#10;</run>
+                    <run fontcolor='#555555' fontsize='10'>- Electricity is the only meter present at almost every building.</run>
+                    <run>Æ&#10;</run>
+                    <run fontcolor='#555555' fontsize='10'>- Steam, hot water and chilled water units differ between sites, so absolute totals are not compared across meters. Seasonal and load indices are used instead.</run>
+                    <run>Æ&#10;</run>
+                    <run fontcolor='#555555' fontsize='10'>- Intensity uses annualised electricity / floor area, only for buildings with &gt;= 100 m² and &gt;= 50% data completeness.</run>
+                    <run>Æ&#10;</run>
+                    <run fontcolor='#555555' fontsize='10'>- Site Wolf's longitude was sign-corrected (+6.26 to -6.26, Dublin) for the map. 5 anonymised sites have no coordinates.</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid='{48F654DB-F67E-428F-A974-7AC364D7638E}' />
+    </dashboard>
+    <dashboard name='Building Energy Story' type='storyboard'>
+      <style />
+      <size maxheight='1040' maxwidth='1316' minheight='1040' minwidth='1316' />
+      <datasources />
+      <zones>
+        <zone h='100000' id='155' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='100000' id='154' param='vert' removable='false' type-v2='layout-flow' w='100000' x='0' y='0'>
+            <zone h='4000' id='151' type-v2='title' w='100000' x='0' y='0' />
+            <zone h='12000' id='152' is-fixed='true' paired-zone-id='153' removable='false' type-v2='flipboard-nav' w='100000' x='0' y='4000' />
+            <zone h='84000' id='153' paired-zone-id='152' removable='false' type-v2='flipboard' w='100000' x='0' y='16000'>
+              <flipboard active-id='1' nav-type='caption' show-nav-arrows='true'>
+                <story-points>
+                  <story-point caption='1. The portfolio: 1,636 buildings, mostly education and offices' captured-sheet='1 Portfolio Overview' id='1' />
+                  <story-point caption='2. Rhythms: heating meters peak in winter, cooling in summer, electricity follows occupancy' captured-sheet='2 When Energy Is Used' id='2' />
+                  <story-point caption='3. Drivers: temperature for thermal loads, usage type for electricity intensity' captured-sheet='3 What Drives Consumption' id='3' />
+                  <story-point caption='4. Caveats: coverage and completeness differ by site and meter' captured-sheet='4 Data Coverage' id='4' />
+                </story-points>
+              </flipboard>
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid='{45D5CCC8-F824-47F0-9FBB-8760D3C949D8}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' hidden='true' name='KPI Buildings'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{3BD03F86-9B05-4A29-8AE7-23DD54FFCD39}' />
+    </window>
+    <window class='worksheet' hidden='true' name='KPI Sites'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{09D878B7-5655-49AB-987D-4D00000996DF}' />
+    </window>
+    <window class='worksheet' hidden='true' name='KPI Floor Area'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{8B02CF84-4193-4CC1-8F0B-A28D87201BE4}' />
+    </window>
+    <window class='worksheet' hidden='true' name='KPI Electricity'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{47E3885C-98E5-40B4-AC68-8ADAE50C2FDA}' />
+    </window>
+    <window class='worksheet' hidden='true' name='Site Map'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{92EDB490-0843-4611-A52B-140C1E263B1A}' />
+    </window>
+    <window class='worksheet' hidden='true' name='Floor Area by Usage'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{55750DC9-AF6B-406C-9444-6C92FD1F8AB3}' />
+    </window>
+    <window class='worksheet' hidden='true' name='Seasonal Pattern'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{DED38B9D-85D7-4AD1-AD59-BD4095E3A2B1}' />
+    </window>
+    <window class='worksheet' hidden='true' name='Weekly Load Heatmap'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{CF228FEF-3DC7-457C-9F9D-FEBD5623F6A8}' />
+    </window>
+    <window class='worksheet' hidden='true' name='Daily Load Shape'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{D8F36189-C845-417C-AE69-FE207F0F3E02}' />
+    </window>
+    <window class='worksheet' hidden='true' name='Temperature Response'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{AE714E52-F5A7-4663-8C42-7BF3CC40B784}' />
+    </window>
+    <window class='worksheet' hidden='true' name='Intensity by Usage'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{3953B621-F55D-4FF5-B6C5-975EEF5B1D0E}' />
+    </window>
+    <window class='worksheet' hidden='true' name='Top 15 Intensive Buildings'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{FD4810B6-35FF-47FB-88AC-3CADC9359D7A}' />
+    </window>
+    <window class='worksheet' hidden='true' name='Data Completeness'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{AE0B4BF0-557A-4F10-877F-1CA1183EE927}' />
+    </window>
+    <window class='worksheet' hidden='true' name='Meter Coverage'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{7AD97CEF-1A2E-4F69-A7D9-BF6227A08623}' />
+    </window>
+    <window class='dashboard' name='1 Portfolio Overview'>
+      <viewpoints>
+        <viewpoint name='KPI Buildings' />
+        <viewpoint name='KPI Sites' />
+        <viewpoint name='KPI Floor Area' />
+        <viewpoint name='KPI Electricity' />
+        <viewpoint name='Site Map' />
+        <viewpoint name='Floor Area by Usage' />
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{5D1AC51B-B392-405F-9393-64BCB5D17A65}' />
+    </window>
+    <window class='dashboard' name='2 When Energy Is Used'>
+      <viewpoints>
+        <viewpoint name='Seasonal Pattern' />
+        <viewpoint name='Weekly Load Heatmap' />
+        <viewpoint name='Daily Load Shape' />
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{4EBE0CA0-4550-4F06-A169-C016BF2B7976}' />
+    </window>
+    <window class='dashboard' name='3 What Drives Consumption'>
+      <viewpoints>
+        <viewpoint name='Temperature Response' />
+        <viewpoint name='Intensity by Usage' />
+        <viewpoint name='Top 15 Intensive Buildings' />
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{5E5907BF-4EAC-48CA-9225-7D8A61D2BAE3}' />
+    </window>
+    <window class='dashboard' name='4 Data Coverage'>
+      <viewpoints>
+        <viewpoint name='Data Completeness' />
+        <viewpoint name='Meter Coverage' />
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{BC6F7E98-E2CB-427A-9927-D244054EF0FE}' />
+    </window>
+    <window class='dashboard' maximized='true' name='Building Energy Story'>
+      <viewpoints />
+      <active id='-1' />
+      <simple-id uuid='{C9605F46-D3BB-4947-B8F2-B3281813F750}' />
+    </window>
+  </windows>
+</workbook>
