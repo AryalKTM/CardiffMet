@@ -1,3 +1,4 @@
+import pandas as pd
 import streamlit as st
 from utils.charts import (
     diurnal_profile_chart,
@@ -9,6 +10,7 @@ from utils.data_loader import (
     METER_TYPES,
     get_sites,
     load_metadata,
+    load_meter,
     load_site_meter,
 )
 from utils.metrics import (
@@ -30,31 +32,41 @@ sites = get_sites(meta)
 # --- Sidebar Filters ---
 st.sidebar.markdown("### Meter Filters")
 selected_meter = st.sidebar.selectbox("Meter Utility:", METER_TYPES, index=0, format_func=lambda x: x.capitalize())
-selected_site = st.sidebar.selectbox("Campus Site:", sites, index=0)
+selected_site = st.sidebar.selectbox("Campus Site:", ["All Sites"] + sites, index=0)
 
-# Load site-specific meter data (lightweight column filtering)
-with st.spinner(f"Loading {selected_meter.capitalize()} records for {selected_site}..."):
-    df_full = load_site_meter(selected_meter, selected_site)
+# Load site-specific or portfolio-wide meter data
+spinner_scope = "all sites" if selected_site == "All Sites" else selected_site
+with st.spinner(f"Loading {selected_meter.capitalize()} records for {spinner_scope}..."):
+    if selected_site == "All Sites":
+        df_full = load_meter(selected_meter)
+    else:
+        df_full = load_site_meter(selected_meter, selected_site)
 
 site_buildings = list(df_full.columns)
 if not site_buildings:
-    st.warning(f"No {selected_meter.capitalize()} meter records available for site **{selected_site}**.")
+    scope_msg = "all sites" if selected_site == "All Sites" else f"site **{selected_site}**"
+    st.warning(f"No {selected_meter.capitalize()} meter records available for {scope_msg}.")
     st.stop()
 
-st.sidebar.markdown(f"**{len(site_buildings)}** buildings available at this site.")
+availability_msg = "across all sites" if selected_site == "All Sites" else "at this site"
+st.sidebar.markdown(f"**{len(site_buildings)}** buildings available {availability_msg}.")
 
 # Building multi-selector
-default_selection = site_buildings[: min(3, len(site_buildings))]
+building_options = ["All Buildings"] + site_buildings
 selected_buildings = st.sidebar.multiselect(
     "Select Buildings to Inspect:",
-    options=site_buildings,
-    default=default_selection,
+    options=building_options,
+    default=["All Buildings"],
     max_selections=10,
 )
 
 if not selected_buildings:
     st.info("Please select at least one building from the sidebar to visualize.")
     st.stop()
+
+use_all_buildings = "All Buildings" in selected_buildings
+inspected_buildings = site_buildings if use_all_buildings else selected_buildings
+extra_buildings = [b for b in selected_buildings if b != "All Buildings"] if use_all_buildings else []
 
 # Date range picker
 min_date = df_full.index.min().date()
@@ -81,12 +93,12 @@ else:
     df_slice = df_full
 
 # --- Section 1: Operational KPIs Row ---
-subset = df_slice[selected_buildings]
-agg_series = subset.mean(axis=1) if len(selected_buildings) > 1 else subset[selected_buildings[0]]
+subset = df_slice[inspected_buildings]
+agg_series = subset.mean(axis=1) if len(inspected_buildings) > 1 else subset[inspected_buildings[0]]
 stats = compute_series_stats(agg_series)
 
 k1, k2, k3, k4, k5 = st.columns(5)
-k1.metric("Inspected Buildings", len(selected_buildings))
+k1.metric("Inspected Buildings", len(inspected_buildings))
 k2.metric("Total Consumption", f"{stats['total']:,.0f}")
 k3.metric("Peak Demand", f"{stats['peak']:,.1f}")
 k4.metric("Average Load", f"{stats['mean']:,.1f}")
@@ -105,15 +117,32 @@ freq_map = {
 }
 target_freq = freq_map[resample_freq]
 
-if target_freq:
-    plot_df = subset.resample(target_freq).sum()
+if use_all_buildings:
+    mean_hourly = subset.mean(axis=1)
+    total_hourly = subset.sum(axis=1)
+    agg_plot_series = mean_hourly.resample(target_freq).sum() if target_freq else mean_hourly
+    total_plot_series = total_hourly.resample(target_freq).sum() if target_freq else total_hourly
+
+    chart_df = agg_plot_series.to_frame(name="All Buildings (Mean)")
+    for extra_b in extra_buildings:
+        chart_df[extra_b] = subset[extra_b].resample(target_freq).sum() if target_freq else subset[extra_b]
+    chart_columns = list(chart_df.columns)
+    export_df = pd.DataFrame(
+        {
+            "All Buildings (Mean)": agg_plot_series,
+            "All Buildings (Total)": total_plot_series,
+        },
+        index=chart_df.index,
+    )
 else:
-    plot_df = subset
+    chart_df = subset.resample(target_freq).sum() if target_freq else subset
+    chart_columns = inspected_buildings
+    export_df = chart_df
 
 st.plotly_chart(
     timeseries_line(
-        plot_df,
-        columns=selected_buildings,
+        chart_df,
+        columns=chart_columns,
         title=f"{selected_meter.capitalize()} Trajectory ({resample_freq}) — {selected_site}",
         y_label=f"{selected_meter.capitalize()} Reading",
     )
@@ -127,7 +156,7 @@ st.markdown("### Daily and Weekly Operating Rhythms")
 col_diurnal, col_weekday = st.columns(2)
 
 with col_diurnal:
-    profile_data = compute_diurnal_profile(subset, selected_buildings)
+    profile_data = compute_diurnal_profile(subset, inspected_buildings)
     st.plotly_chart(
         diurnal_profile_chart(
             profile_data,
@@ -136,7 +165,7 @@ with col_diurnal:
     )
 
 with col_weekday:
-    s_weekday, s_weekend = compute_weekday_weekend_profile(subset, selected_buildings)
+    s_weekday, s_weekend = compute_weekday_weekend_profile(subset, inspected_buildings)
     st.plotly_chart(
         weekday_vs_weekend_chart(
             s_weekday,
@@ -149,7 +178,7 @@ st.divider()
 
 # --- Section 4: Operational Intensity Heatmap ---
 st.markdown("### Operational Intensity Heatmap")
-heatmap_matrix = compute_heatmap_matrix(subset, selected_buildings)
+heatmap_matrix = compute_heatmap_matrix(subset, inspected_buildings)
 st.plotly_chart(
     hour_dow_heatmap(
         heatmap_matrix,
@@ -161,11 +190,11 @@ st.divider()
 
 # --- Section 5: Tabular Data Export ---
 with st.expander("View and Export Tabular Data"):
-    st.dataframe(plot_df.tail(100))
-    csv_bytes = plot_df.to_csv().encode("utf-8")
+    st.dataframe(export_df.tail(100))
+    csv_bytes = export_df.to_csv().encode("utf-8")
     st.download_button(
         label="Download Filtered Time-Series (CSV)",
         data=csv_bytes,
-        file_name=f"{selected_site}_{selected_meter}_export.csv",
+        file_name=f"{selected_site.lower().replace(' ', '_')}_{selected_meter}_export.csv",
         mime="text/csv",
     )

@@ -39,6 +39,31 @@ def _get_base_dir(cleaned: bool = True) -> Path:
             return raw_path
         return BASE_DATA_DIR
 
+
+def _resolve_meter_path(meter_type: str, cleaned: bool = True) -> Path:
+    """Resolve path to a meter CSV file."""
+    base_dir = _get_base_dir(cleaned)
+    file_path = base_dir / "meters" / f"{meter_type}.csv"
+    if not file_path.exists():
+        file_path = BASE_DATA_DIR / "meters" / f"{meter_type}.csv"
+    return file_path
+
+
+def _read_meter_columns(file_path: Path, target_cols: list[str]) -> pd.DataFrame:
+    """Read selected meter columns with timestamp index and float32 optimization."""
+    if len(target_cols) <= 1:
+        return pd.DataFrame()
+    df = pd.read_csv(
+        file_path,
+        usecols=target_cols,
+        parse_dates=["timestamp"],
+        index_col="timestamp",
+    )
+    for col in df.select_dtypes(include="float64").columns:
+        df[col] = df[col].astype(np.float32)
+    return df
+
+
 @st.cache_data(show_spinner=False)
 def load_metadata(cleaned: bool = True) -> pd.DataFrame:
     """Load building metadata table."""
@@ -122,28 +147,33 @@ def load_site_meter(
     cleaned: bool = True,
 ) -> pd.DataFrame:
     """Load hourly time-series readings only for buildings belonging to a specific site."""
-    base_dir = _get_base_dir(cleaned)
-    file_path = base_dir / "meters" / f"{meter_type}.csv"
+    if site == "All Sites":
+        return load_meter(meter_type, cleaned=cleaned)
+
+    file_path = _resolve_meter_path(meter_type, cleaned)
     if not file_path.exists():
-        file_path = BASE_DATA_DIR / "meters" / f"{meter_type}.csv"
-    if not file_path.exists():
-        raise FileNotFoundError(f"Meter file '{meter_type}.csv' not found in {base_dir}")
+        raise FileNotFoundError(f"Meter file '{meter_type}.csv' not found in {_get_base_dir(cleaned)}")
 
     header_cols = list(pd.read_csv(file_path, nrows=0).columns)
     site_prefix = f"{site}_"
     target_cols = ["timestamp"] + [c for c in header_cols if c.startswith(site_prefix)]
-    if len(target_cols) <= 1:
+    return _read_meter_columns(file_path, target_cols)
+
+@st.cache_data(show_spinner=False, max_entries=5)
+def load_meter_buildings(
+    meter_type: str,
+    building_ids: tuple[str, ...],
+    cleaned: bool = True,
+) -> pd.DataFrame:
+    """Load hourly time-series readings for an explicit list of building IDs."""
+    file_path = _resolve_meter_path(meter_type, cleaned)
+    if not file_path.exists():
         return pd.DataFrame()
 
-    df = pd.read_csv(
-        file_path,
-        usecols=target_cols,
-        parse_dates=["timestamp"],
-        index_col="timestamp",
-    )
-    for col in df.select_dtypes(include="float64").columns:
-        df[col] = df[col].astype(np.float32)
-    return df
+    header_cols = set(pd.read_csv(file_path, nrows=0).columns)
+    target_cols = ["timestamp"] + [b for b in building_ids if b in header_cols]
+    return _read_meter_columns(file_path, target_cols)
+
 
 @st.cache_data(show_spinner=False)
 def load_all_meter_totals(cleaned: bool = True) -> dict[str, float]:
@@ -200,6 +230,8 @@ def get_buildings_for_site(meta: pd.DataFrame, site: str) -> pd.DataFrame:
 
 def get_meter_columns_for_site(df_meter: pd.DataFrame, site: str) -> list[str]:
     """Extract columns from meter DataFrame that belong to a specific site."""
+    if not site or site == "All Sites":
+        return list(df_meter.columns)
     prefix = f"{site}_"
     return [col for col in df_meter.columns if col.startswith(prefix)]
 
