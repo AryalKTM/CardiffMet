@@ -2,6 +2,7 @@ import streamlit as st
 from utils.eda_q1 import show_q1_page
 from utils.eda_q2 import show_q2_page
 from utils.eda_q3 import show_q3_page
+from utils.eda_q4 import show_q4_page
 
 EDA_QUESTIONS = [
     {
@@ -122,11 +123,8 @@ def _render_question_page(df, question_id):
         show_q2_page(df)
     elif question_id == "q3":
         show_q3_page(df)
-    else:
-        st.write(
-            "Dedicated analysis content for this question will be rendered here "
-            f"(cohort size: {len(df):,} participants)."
-        )
+    elif question_id == "q4":
+        show_q4_page(df)
 
 
 def show_eda(df):
