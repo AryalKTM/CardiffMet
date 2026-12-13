@@ -1,5 +1,6 @@
+import itertools
+
 import numpy as np
-import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 from plotly.subplots import make_subplots
@@ -240,7 +241,7 @@ def show_q1_page(df):
             color=PALETTE_PRIMARY,
         )
         fig_main.update_xaxes(type="category")
-        st.plotly_chart(fig_main, use_container_width=True)
+        st.plotly_chart(fig_main)
         render_summary_table(
             risk_summary,
             ["risk_count"],
@@ -249,7 +250,7 @@ def show_q1_page(df):
     else:
         age_summary = summarize_rates(eda_df, ["Age_Group", "risk_count"])
         fig_age = _make_faceted_age_plot(age_summary)
-        st.plotly_chart(fig_age, use_container_width=True)
+        st.plotly_chart(fig_age)
         render_summary_table(
             age_summary,
             ["Age_Group", "risk_count"],
@@ -258,7 +259,7 @@ def show_q1_page(df):
 
     st.markdown("---")
     fig_combo, combo_table = _make_combination_heatmap(eda_df)
-    st.plotly_chart(fig_combo, use_container_width=True)
+    st.plotly_chart(fig_combo)
     render_summary_table(
         combo_table,
         ["heavy_alcohol", "current_smoker", "unhealthy_bmi", "risk_count"],
@@ -286,7 +287,7 @@ def show_q1_page(df):
                 f"{'overlap' if overlap else 'do not overlap'})."
             )
         rates_seq = risk_summary.sort_values("risk_count")["rate_pct"].tolist()
-        is_monotonic = all(b >= a for a, b in zip(rates_seq, rates_seq[1:]))
+        is_monotonic = all(b >= a for a, b in itertools.pairwise(rates_seq))
         bullets.append(
             f"Across risk counts 0 to {int(rmax['risk_count'])}, the trend is "
             f"{'monotonically increasing' if is_monotonic else 'non-monotonic'}, "

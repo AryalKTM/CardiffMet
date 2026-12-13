@@ -284,15 +284,15 @@ def show_q4_page(df):
 
     # Main grouped bar chart
     fig_bar = _make_grouped_bar_chart(q4_non_empty)
-    st.plotly_chart(fig_bar, use_container_width=True)
+    st.plotly_chart(fig_bar)
 
     # Interaction plot
     fig_inter = _make_interaction_plot(q4_non_empty)
-    st.plotly_chart(fig_inter, use_container_width=True)
+    st.plotly_chart(fig_inter)
 
     # 2x2 heatmap
     fig_heat = _make_2x2_heatmap(q4_non_empty)
-    st.plotly_chart(fig_heat, use_container_width=True)
+    st.plotly_chart(fig_heat)
 
     if not hi_act.empty:
         ha = hi_act.iloc[0]

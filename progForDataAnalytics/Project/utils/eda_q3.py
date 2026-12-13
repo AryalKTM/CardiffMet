@@ -341,7 +341,7 @@ def show_q3_page(df):
         connect_line=True,
         color=PALETTE_PRIMARY,
     )
-    st.plotly_chart(fig_p1, use_container_width=True)
+    st.plotly_chart(fig_p1)
     render_summary_table(
         sleep_summary,
         ["sleep_category"],
@@ -351,7 +351,7 @@ def show_q3_page(df):
     st.markdown("---")
     # Plot 2: 1-hour binned rates + LOWESS
     fig_p2, hourly_summary = _make_hourly_lowess_plot(eda_df)
-    st.plotly_chart(fig_p2, use_container_width=True)
+    st.plotly_chart(fig_p2)
     with st.expander("1-Hour Sleep Bin Summary Table"):
         render_summary_table(
             hourly_summary,
@@ -362,7 +362,7 @@ def show_q3_page(df):
     st.markdown("---")
     # Plot 3: Forest plot of risk ratios
     fig_p3, rr_df = _make_rr_forest_plot(sleep_summary)
-    st.plotly_chart(fig_p3, use_container_width=True)
+    st.plotly_chart(fig_p3)
     if not rr_df.empty:
         display_rr = rr_df.copy()
         display_rr["Risk Ratio"] = display_rr["Risk Ratio"].round(2)
@@ -372,7 +372,7 @@ def show_q3_page(df):
         ]
         st.dataframe(
             display_rr[["Sleep Category", "n", "Rate (%)", "Risk Ratio", "95% CI"]],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -380,7 +380,7 @@ def show_q3_page(df):
     # Plot 4: Age_Group faceted plot
     age_sleep_summary = summarize_rates(eda_df, ["Age_Group", "sleep_category"])
     fig_p4 = _make_age_faceted_sleep_plot(age_sleep_summary)
-    st.plotly_chart(fig_p4, use_container_width=True)
+    st.plotly_chart(fig_p4)
     render_summary_table(
         age_sleep_summary,
         ["Age_Group", "sleep_category"],

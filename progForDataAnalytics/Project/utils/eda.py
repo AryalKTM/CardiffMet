@@ -175,7 +175,7 @@ def _render_landing(df):
                     if st.button(
                         f"Open {question['number']} Analysis",
                         key=f"eda_open_{question['id']}",
-                        use_container_width=True,
+                        width="stretch",
                     ):
                         _select_question(question["id"])
 

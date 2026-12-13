@@ -4,7 +4,7 @@ Streamlit application for exploring lifestyle, anthropometric, sleep, and physic
 
 ## Application Structure
 
-- `app.py`: Entry point configuring page layout, startup educational disclaimer dialog, sidebar population filters, and top-level `st.tabs` (`Data Overview`, `Interactive Exploration`, `EDA`) bound to URL query parameters.
+- `app.py`: Entry point configuring page layout, startup educational disclaimer dialog, sidebar population filters, and top-level `st.tabs` (`Data Overview`, `Interactive Exploration`, `EDA`).
 - `utils/data_loader.py` & `utils/cleaning.py`: Cached data loading and preprocessing.
 - `utils/overview.py`: Dataset KPIs, preview, schema summary, and baseline charts.
 - `utils/exploration.py` & `utils/stats.py`: Univariate, bivariate, and multivariate interactive charts and summary statistics.
@@ -12,7 +12,7 @@ Streamlit application for exploring lifestyle, anthropometric, sleep, and physic
 
 ## EDA Tab & Navigation
 
-The **EDA** tab opens a 2x2 grid of clickable question cards (`Q1`–`Q4`), each displaying the question title, summary, and live headline statistic computed from the active cohort. Selecting a card routes to that question's dedicated page using `st.session_state` and URL query parameters (`?section=EDA&eda_q=q1`..`q4`) so the selected view persists across browser reloads. Each question page includes **Back to EDA overview** controls at the top and bottom.
+The **EDA** tab opens a 2x2 grid of clickable question cards (`Q1`–`Q4`), each displaying the question title, summary, and live headline statistic computed from the active cohort. Selecting a card routes to that question's dedicated page using `st.session_state` and URL query parameters (`?eda_q=q1`..`q4`) so the selected question persists across browser reloads. Each question page includes **Back to EDA overview** controls at the top and bottom.
 
 ## Data Validation & Variable Definitions
 

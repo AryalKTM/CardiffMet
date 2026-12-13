@@ -70,7 +70,7 @@ def validate_outcome(df):
             raise ValueError(f"Unexpected values in HTN: {bad_vals}")
         htn_numeric = htn_numeric.astype(int)
 
-    if htn_from_label is not None and htn_numeric is not None:
+    if htn_from_label is not None and htn_numeric is not None:  # noqa: SIM102
         if not (htn_from_label == htn_numeric).all():
             mismatches = int((htn_from_label != htn_numeric).sum())
             raise ValueError(
@@ -408,7 +408,7 @@ def render_summary_table(summary_df, group_cols, title="Summary Table"):
     st.markdown(f"#### {title}")
     st.dataframe(
         format_rate_table(summary_df, group_cols),
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
     if not summary_df.empty and not summary_df["reliable"].all():

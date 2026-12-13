@@ -305,7 +305,7 @@ def show_q2_page(df):
     m4.metric("Waist VIF", f"{waist_vif:.2f}" if not np.isnan(waist_vif) else "N/A")
 
     fig_joint = _make_hex_joint_plot(work_df)
-    st.plotly_chart(fig_joint, use_container_width=True)
+    st.plotly_chart(fig_joint)
     st.caption(
         "Joint distribution is displayed as aggregated 2D hexagonal density bins "
         "by Gender with OLS regression lines (no individual participant rows plotted)."
@@ -313,7 +313,7 @@ def show_q2_page(df):
 
     st.markdown("---")
     fig_heat, heat_summary = _make_bmi_waist_heatmap(work_df)
-    st.plotly_chart(fig_heat, use_container_width=True)
+    st.plotly_chart(fig_heat)
     render_summary_table(
         heat_summary,
         ["BMI_Group", "Waist_Tertile"],
@@ -322,16 +322,16 @@ def show_q2_page(df):
 
     st.markdown("---")
     fig_corr, _ = _make_corr_heatmap(work_df)
-    st.plotly_chart(fig_corr, use_container_width=True)
+    st.plotly_chart(fig_corr)
 
     with st.expander("Variance Inflation Factors (continuous non-outcome variables)"):
-        st.dataframe(vif_df, use_container_width=True, hide_index=True)
+        st.dataframe(vif_df, width="stretch", hide_index=True)
 
     # Dynamic interpretation logic
     bullets = [
-        f"BMI and Waist Circumference show a strong linear and monotonic relationship "
+        (f"BMI and Waist Circumference show a strong linear and monotonic relationship "
         f"(Pearson r = **{overall_r:.3f}**, Spearman rho = **{overall_rho:.3f}**; "
-        f"multivariable VIF = **{bmi_vif:.2f}** for BMI and **{waist_vif:.2f}** for Waist)."
+        f"multivariable VIF = **{bmi_vif:.2f}** for BMI and **{waist_vif:.2f}** for Waist).")
     ]
 
     within_diffs = []
