@@ -17,20 +17,20 @@ from utils.metrics import compute_portfolio_kpis
 from utils.ui import render_page_header
 
 render_page_header(
-    title="Portfolio Overview",
-    subtitle="Global summary and architectural distribution of the 1,636 buildings across 19 campus and municipal sites.",
+    title="Overview",
+    subtitle="A summary of all 1,636 buildings in the dataset across 19 sites: where they are, what they are used for, and how much each meter type recorded in 2016 and 2017.",
 )
 
 # Load metadata
 meta = load_metadata()
 kpis = compute_portfolio_kpis(meta)
 
-# --- Section 1: Portfolio KPIs ---
+# --- Section 1: Headline numbers ---
 k1, k2, k3, k4, k5 = st.columns(5)
 k1.metric("Total Buildings", f"{kpis['total_buildings']:,}")
-k2.metric("Campuses / Sites", f"{kpis['total_sites']}")
-k3.metric("Gross Floor Area", f"{kpis['total_area_sqm'] / 1e6:.2f}M m²")
-k4.metric("Monitored Utilities", f"{len(METER_TYPES)}")
+k2.metric("Sites", f"{kpis['total_sites']}")
+k3.metric("Total Floor Area", f"{kpis['total_area_sqm'] / 1e6:.2f}M m²")
+k4.metric("Meter Types", f"{len(METER_TYPES)}")
 k5.metric(
     "Median Year Built",
     f"{kpis['median_year']:.0f}" if pd.notna(kpis["median_year"]) else "N/A",
@@ -38,14 +38,14 @@ k5.metric(
 
 st.divider()
 
-# --- Section 2: Geographic Portfolio Map ---
-st.markdown("### Geographic Distribution")
+# --- Section 2: Map ---
+st.markdown("### Where the Buildings Are")
 col_map_opt, _ = st.columns([1, 2])
 with col_map_opt:
     map_color_choice = st.radio(
-        "Color Markers By:",
+        "Colour points by:",
         options=["site_id", "primaryspaceusage"],
-        format_func=lambda x: "Campus Site" if x == "site_id" else "Space Usage Category",
+        format_func=lambda x: "Site" if x == "site_id" else "Building type",
         horizontal=True,
     )
 
@@ -53,8 +53,8 @@ st.plotly_chart(site_map(meta, color_by=map_color_choice))
 
 st.divider()
 
-# --- Section 3: Portfolio Usage & Building Distribution ---
-st.markdown("### Portfolio Composition and Architectural Characteristics")
+# --- Section 3: Building types, size, age and height ---
+st.markdown("### Building Types, Size, Age and Height")
 col_usage, col_sqm = st.columns(2)
 
 with col_usage:
@@ -67,7 +67,7 @@ with col_sqm:
             distribution_histogram(
                 meta,
                 "sqm",
-                title="Gross Floor Area Distribution (m²)",
+                title="Floor Area of Buildings (m²)",
                 nbins=35,
                 color_idx=1,
                 x_label="Floor Area (m²)",
@@ -81,7 +81,7 @@ with col_year:
             distribution_histogram(
                 meta,
                 "yearbuilt",
-                title="Construction Era Distribution (Year Built)",
+                title="Year Buildings Were Built",
                 nbins=30,
                 color_idx=2,
                 x_label="Year Built",
@@ -94,7 +94,7 @@ with col_floors:
             distribution_histogram(
                 meta,
                 "numberoffloors",
-                title="Building Height Distribution (Floors)",
+                title="Number of Floors per Building",
                 nbins=20,
                 color_idx=3,
                 x_label="Number of Floors",
@@ -103,23 +103,27 @@ with col_floors:
 
 st.divider()
 
-# --- Section 4: Total Energy Footprint Summary ---
-st.markdown("### Global Utility Consumption Breakdown")
+# --- Section 4: Totals by meter type ---
+st.markdown("### Total Readings by Meter Type")
+st.caption(
+    "Each meter type measures something different (for example, water is not energy), "
+    "so the totals show the scale of each one but cannot be compared directly."
+)
 
-with st.spinner("Aggregating multi-utility totals across portfolio..."):
+with st.spinner("Adding up the totals for each meter type..."):
     meter_totals = load_all_meter_totals()
 
 col_chart, col_table = st.columns([3, 2])
 
 with col_chart:
     totals_df = (
-        pd.DataFrame([{"Utility": k.capitalize(), "Total Consumption": v} for k, v in meter_totals.items()])
+        pd.DataFrame([{"Meter Type": k.capitalize(), "Total Consumption": v} for k, v in meter_totals.items()])
         .sort_values("Total Consumption", ascending=True)
     )
     st.plotly_chart(utility_totals_bar(totals_df))
 
 with col_table:
-    st.markdown("#### Utility Portfolio Summary")
+    st.markdown("#### Summary by Meter Type")
     building_counts = load_meter_building_counts()
     table_rows = []
     for m in METER_TYPES:
@@ -131,8 +135,8 @@ with col_table:
             except Exception:  # noqa: BLE001
                 col_count = 0
         table_rows.append({
-            "Utility": m.capitalize(),
-            "Buildings Equipped": col_count,
-            "Total Recorded": f"{meter_totals.get(m, 0):,.0f}",
+            "Meter Type": m.capitalize(),
+            "Buildings with Meter": col_count,
+            "Total Reading": f"{meter_totals.get(m, 0):,.0f}",
         })
     st.dataframe(pd.DataFrame(table_rows), hide_index=True)

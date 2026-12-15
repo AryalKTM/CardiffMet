@@ -22,25 +22,25 @@ from utils.metrics import (
 from utils.ui import render_page_header
 
 render_page_header(
-    title="Energy Analytics & Benchmarking",
-    subtitle="Macro-level comparative analysis across campus sites, utility services, and facility usage categories.",
+    title="Energy Use and Trends",
+    subtitle="Compare use between sites, individual buildings and building types, and see how it changes across the months and seasons.",
 )
 
 meta = load_metadata()
 all_sites = get_sites(meta)
 
-# --- Global Filter Bar ---
+# --- Filters ---
 c_filter1, c_filter2 = st.columns(2)
 with c_filter1:
     selected_utility = st.selectbox(
-        "Select Utility to Analyze:",
+        "Meter type:",
         options=METER_TYPES,
         index=0,
         format_func=lambda x: x.capitalize(),
     )
 with c_filter2:
     selected_site_filter = st.selectbox(
-        "Filter by Campus / Site:",
+        "Site:",
         options=["All Sites"] + all_sites,
         index=0,
     )
@@ -48,26 +48,27 @@ with c_filter2:
 st.divider()
 
 # Load the chosen meter dataset
-with st.spinner(f"Loading {selected_utility.capitalize()} time-series..."):
+with st.spinner(f"Loading {selected_utility.capitalize()} readings..."):
     df_meter = load_meter(selected_utility)
 
-# --- Section 1: Site-Level Utility Distribution ---
-st.markdown("### Campus-Level Aggregate Consumption")
+# --- Section 1: Totals by site ---
+st.markdown("### Total Use by Site")
+st.caption("Sites with more buildings usually have higher totals, so this shows the size of each site as well as how much it uses.")
 
 site_totals_df = compute_site_totals(df_meter, all_sites)
 
 if not site_totals_df.empty:
     st.plotly_chart(site_consumption_bar(site_totals_df, selected_utility))
 else:
-    st.info("No recorded readings for the selected utility across sites.")
+    st.info("No readings for this meter type at any site.")
 
 st.divider()
 
-# --- Section 2: Top Consuming Buildings ---
-st.markdown("### Top Energy Consumers Leaderboard")
+# --- Section 2: Top buildings ---
+st.markdown("### Buildings That Use the Most")
 col_top_opts, _ = st.columns([1, 2])
 with col_top_opts:
-    top_n = st.slider("Number of Top Consumers:", min_value=5, max_value=30, value=15, step=5)
+    top_n = st.slider("Number of buildings to show:", min_value=5, max_value=30, value=15, step=5)
 
 top_df = compute_top_consumers(df_meter, site=selected_site_filter, n=top_n)
 
@@ -77,24 +78,37 @@ if not top_df.empty:
         st.plotly_chart(
             top_consumers_bar(
                 top_df,
-                title=f"Top {top_n} Consuming Buildings — {selected_utility.capitalize()} ({selected_site_filter})",
+                title=f"Top {top_n} Buildings by {selected_utility.capitalize()} Use ({selected_site_filter})",
             )
         )
     with t2:
-        st.markdown("#### Cumulative Share")
+        st.markdown("#### Share of Total")
         top_share = top_df["share_pct"].sum()
-        st.metric(f"Top {top_n} Share of Total", f"{top_share:.1f}%")
+        st.metric(
+            f"Top {top_n} Buildings' Share",
+            f"{top_share:.1f}%",
+            help="The share of the total use that comes from these buildings.",
+        )
         highest_bld = top_df.iloc[0]["building"]
         highest_val = top_df.iloc[0]["total_consumption"]
-        st.metric("Highest Consumer", highest_bld, f"{highest_val:,.0f}")
-        st.dataframe(top_df[["building", "total_consumption"]].head(10), hide_index=True)
+        st.metric("Highest User", highest_bld, f"{highest_val:,.0f}")
+        st.dataframe(
+            top_df[["building", "total_consumption"]]
+            .head(10)
+            .rename(columns={"building": "Building", "total_consumption": "Total Use"}),
+            hide_index=True,
+        )
 else:
-    st.warning("No buildings found matching current filter.")
+    st.warning("No buildings match this filter.")
 
 st.divider()
 
-# --- Section 3: Consumption by Facility Space Usage ---
-st.markdown("### Consumption Variance by Space Usage")
+# --- Section 3: Use by building type ---
+st.markdown("### Use by Building Type")
+st.caption(
+    "Each box shows the middle half of the buildings in that group, and the line inside it is the median. "
+    "Dots are buildings that are much higher or lower than the rest. Building size is not taken into account."
+)
 
 building_sums = df_meter.sum()
 usage_rows = []
@@ -118,18 +132,19 @@ if not usage_df.empty:
             usage_df,
             x_col="primaryspaceusage",
             y_col="total_consumption",
-            title=f"{selected_utility.capitalize()} Consumption Spread by Space Usage ({selected_site_filter})",
-            x_label="Primary Space Usage Category",
-            y_label="Total Consumption",
+            title=f"Total {selected_utility.capitalize()} Use per Building, by Building Type ({selected_site_filter})",
+            x_label="Building Type",
+            y_label="Total Use per Building",
         )
     )
 else:
-    st.info("No matching space usage records available.")
+    st.info("No building type information for these buildings.")
 
 st.divider()
 
-# --- Section 4: Macro Monthly Energy Dynamics ---
-st.markdown("### Monthly Trajectory & Seasonality")
+# --- Section 4: Monthly and seasonal patterns ---
+st.markdown("### Monthly and Seasonal Patterns")
+st.caption("Seasons are for the northern hemisphere, where all of the sites are.")
 
 if selected_site_filter != "All Sites":
     site_meter_cols = get_meter_columns_for_site(df_meter, selected_site_filter)
@@ -146,7 +161,7 @@ with col_trend_chart:
     st.plotly_chart(
         monthly_trend_chart(
             monthly_total,
-            title=f"Monthly Total Trajectory — {selected_utility.capitalize()} ({selected_site_filter})",
+            title=f"Monthly Total {selected_utility.capitalize()} Use ({selected_site_filter})",
         )
     )
 

@@ -74,7 +74,7 @@ def site_map(meta: pd.DataFrame, color_by: str = "site_id") -> go.Figure:
         color_discrete_sequence=PALETTE,
         zoom=2.2,
         map_style="open-street-map",
-        title="Global Building Portfolio Map (Sized by Gross Floor Area)",
+        title="Building Locations (point size shows floor area)",
     )
     fig.update_layout(height=520, margin={"l": 0, "r": 0, "t": 40, "b": 0})
     return fig
@@ -83,16 +83,16 @@ def site_map(meta: pd.DataFrame, color_by: str = "site_id") -> go.Figure:
 def space_usage_bar(meta: pd.DataFrame) -> go.Figure:
     """Simple clean horizontal bar chart showing building counts by space usage."""
     usage_counts = meta["primaryspaceusage"].value_counts().reset_index()
-    usage_counts.columns = ["Space Usage", "Count"]
+    usage_counts.columns = ["Building Type", "Count"]
     usage_counts = usage_counts.sort_values("Count", ascending=True)
 
     fig = px.bar(
         usage_counts,
         x="Count",
-        y="Space Usage",
+        y="Building Type",
         orientation="h",
         color_discrete_sequence=[PALETTE[0]],
-        title="Building Count by Primary Space Usage",
+        title="Number of Buildings by Building Type",
         text="Count",
     )
     fig.update_traces(textposition="outside")
@@ -119,7 +119,7 @@ def distribution_histogram(
     )
     fig.update_layout(
         xaxis_title=x_label or column.capitalize(),
-        yaxis_title="Building Count",
+        yaxis_title="Number of Buildings",
         bargap=0.08,
     )
     return apply_theme(fig, height=340)
@@ -130,16 +130,16 @@ def utility_totals_bar(totals_df: pd.DataFrame) -> go.Figure:
     sorted_df = totals_df.sort_values("Total Consumption", ascending=True)
     fig = px.bar(
         sorted_df,
-        y="Utility",
+        y="Meter Type",
         x="Total Consumption",
         orientation="h",
         color="Total Consumption",
         color_continuous_scale="Blues",
-        title="Aggregate Energy & Resource Consumption by Meter Type (2016–2017)",
+        title="Total Reading by Meter Type (2016–2017)",
     )
     fig.update_layout(
         yaxis_title="",
-        xaxis_title="Total Recorded Reading (kWh / kBtu / gal)",
+        xaxis_title="Total reading (units differ by meter type)",
         coloraxis_showscale=False,
     )
     return apply_theme(fig, height=360)
@@ -153,7 +153,7 @@ def site_consumption_bar(site_totals_df: pd.DataFrame, utility_name: str) -> go.
     """Campus-level cumulative energy comparison bar chart."""
     if site_totals_df.empty or "Site" not in site_totals_df.columns:
         fig = go.Figure()
-        fig.add_annotation(text="No recorded readings for the selected utility across sites.", showarrow=False)
+        fig.add_annotation(text="No readings for this meter type at any site.", showarrow=False)
         return apply_theme(fig, height=380)
 
     fig = px.bar(
@@ -163,21 +163,21 @@ def site_consumption_bar(site_totals_df: pd.DataFrame, utility_name: str) -> go.
         color="Total Consumption",
         color_continuous_scale="Teal",
         hover_data={"Buildings Count": True},
-        title=f"Total {utility_name.capitalize()} Consumption by Campus Site (2016–2017)",
+        title=f"Total {utility_name.capitalize()} Use by Site (2016–2017)",
     )
     fig.update_layout(
-        xaxis_title="Campus Site",
-        yaxis_title="Cumulative Consumption",
+        xaxis_title="Site",
+        yaxis_title="Total Use",
         coloraxis_showscale=False,
     )
     return apply_theme(fig, height=380)
 
 
-def top_consumers_bar(top_df: pd.DataFrame, title: str = "Top Consuming Buildings") -> go.Figure:
+def top_consumers_bar(top_df: pd.DataFrame, title: str = "Buildings That Use the Most") -> go.Figure:
     """Clean ranked horizontal bar chart of the highest consuming facilities."""
     if top_df.empty or "building" not in top_df.columns:
         fig = go.Figure()
-        fig.add_annotation(text="No building consumption records available.", showarrow=False)
+        fig.add_annotation(text="No building readings available.", showarrow=False)
         return apply_theme(fig, height=360)
 
     sorted_df = top_df.sort_values("total_consumption", ascending=True)
@@ -188,12 +188,13 @@ def top_consumers_bar(top_df: pd.DataFrame, title: str = "Top Consuming Building
         orientation="h",
         color="total_consumption",
         color_continuous_scale="Reds",
-        hover_data={"share_pct": ":.2f%"},
+        hover_data={"share_pct": ":.2f"},
+        labels={"building": "Building", "total_consumption": "Total Use", "share_pct": "Share of Total (%)"},
         title=title,
     )
     fig.update_layout(
         yaxis_title="",
-        xaxis_title="Total Cumulative Consumption",
+        xaxis_title="Total Use (2016–2017)",
         coloraxis_showscale=False,
     )
     return apply_theme(fig, height=max(360, len(top_df) * 25))
@@ -227,7 +228,7 @@ def box_by_group(
 
 def monthly_trend_chart(
     monthly_df: pd.DataFrame,
-    title: str = "Monthly Energy Trajectory",
+    title: str = "Monthly Total",
 ) -> go.Figure:
     """Clean monthly trend line with markers showing consumption progression."""
     fig = go.Figure()
@@ -245,7 +246,7 @@ def monthly_trend_chart(
     fig.update_layout(
         title=title,
         xaxis_title="Month",
-        yaxis_title="Monthly Consumption",
+        yaxis_title="Monthly Total",
     )
     return apply_theme(fig, height=380)
 
@@ -263,9 +264,9 @@ def seasonal_bar_chart(season_df: pd.DataFrame, utility_name: str) -> go.Figure:
             "Summer": "#f46d43",
             "Autumn": "#fdae61",
         },
-        title=f"Seasonal Mean Consumption ({utility_name.capitalize()})",
+        title=f"Average Monthly {utility_name.capitalize()} Use by Season",
     )
-    fig.update_layout(showlegend=False, yaxis_title="Average Consumption", xaxis_title="")
+    fig.update_layout(showlegend=False, yaxis_title="Average Monthly Total", xaxis_title="")
     return apply_theme(fig, height=380)
 
 
@@ -276,8 +277,8 @@ def seasonal_bar_chart(season_df: pd.DataFrame, utility_name: str) -> go.Figure:
 def timeseries_line(
     df: pd.DataFrame,
     columns: list[str],
-    title: str = "Meter Consumption Over Time",
-    y_label: str = "Reading (kWh / kBtu)",
+    title: str = "Meter Readings Over Time",
+    y_label: str = "Reading",
 ) -> go.Figure:
     """Simple clean interactive time-series line chart (no clunky range slider)."""
     fig = go.Figure()
@@ -294,7 +295,7 @@ def timeseries_line(
         )
     fig.update_layout(
         title=title,
-        xaxis_title="Timeline",
+        xaxis_title="Date",
         yaxis_title=y_label,
     )
     return apply_theme(fig, height=420)
@@ -302,7 +303,7 @@ def timeseries_line(
 
 def diurnal_profile_chart(
     profile_df: pd.DataFrame,
-    title: str = "24-Hour Diurnal Load Profile",
+    title: str = "Average Use Through the Day",
 ) -> go.Figure:
     """Clean 24-hour diurnal profile curve with hourly markers."""
     fig = go.Figure()
@@ -311,7 +312,7 @@ def diurnal_profile_chart(
             x=profile_df.index,
             y=profile_df["mean"],
             mode="lines+markers",
-            name="Mean Load",
+            name="Average",
             line={"color": PALETTE[0], "width": 2.5},
             marker={"size": 6},
         )
@@ -328,7 +329,7 @@ def diurnal_profile_chart(
 def weekday_vs_weekend_chart(
     s_weekday: pd.Series,
     s_weekend: pd.Series,
-    title: str = "Weekday vs Weekend Load Comparison",
+    title: str = "Weekday vs Weekend",
 ) -> go.Figure:
     """Clean comparative load profile contrasting operational days vs weekends."""
     fig = go.Figure()
@@ -363,14 +364,14 @@ def weekday_vs_weekend_chart(
 
 def hour_dow_heatmap(
     pivot_df: pd.DataFrame,
-    title: str = "Consumption Heatmap (Hour of Day × Day of Week)",
+    title: str = "Average Use by Hour and Day of the Week",
 ) -> go.Figure:
     """2D Heatmap visualizing weekly operational rhythms."""
     fig = px.imshow(
         pivot_df,
         aspect="auto",
         color_continuous_scale=HEATMAP_COLORSCALE,
-        labels={"x": "Hour of Day", "y": "Day of Week", "color": "Avg Reading"},
+        labels={"x": "Hour of Day", "y": "Day of Week", "color": "Average Reading"},
         title=title,
     )
     fig.update_layout(
@@ -402,10 +403,10 @@ def weather_timeseries_line(
         plot_df,
         x="timestamp",
         y=var_col,
-        title=f"{var_label or var_col} Timeline — {site_label}",
+        title=f"{var_label or var_col} Over Time — {site_label}",
         color_discrete_sequence=["#2b8cbe"],
     )
-    fig.update_layout(xaxis_title="Timeline", yaxis_title=var_label or var_col)
+    fig.update_layout(xaxis_title="Date", yaxis_title=var_label or var_col)
     return apply_theme(fig, height=360)
 
 
@@ -415,8 +416,8 @@ def weather_month_hour_heatmap(p_table: pd.DataFrame, site: str) -> go.Figure:
         p_table,
         aspect="auto",
         color_continuous_scale="RdBu_r",
-        labels={"x": "Hour of Day", "y": "Month", "color": "Temp (°C)"},
-        title=f"Outdoor Air Temperature (Month × Hour) — {site}",
+        labels={"x": "Hour of Day", "y": "Month", "color": "Temperature (°C)"},
+        title=f"Average Outdoor Temperature by Month and Hour — {site}",
     )
     fig.update_layout(height=380, xaxis={"dtick": 2})
     return fig
@@ -439,7 +440,7 @@ def weather_correlation_heatmap(weather: pd.DataFrame, site: str) -> go.Figure:
         color_continuous_scale="RdBu_r",
         zmin=-1,
         zmax=1,
-        title=f"Atmospheric Variable Correlations — {site_label}",
+        title=f"Correlation Between Weather Measurements — {site_label}",
     )
     return apply_theme(fig, height=420)
 
@@ -457,9 +458,9 @@ def energy_vs_temperature_scatter(
         y="consumption",
         color_discrete_sequence=[PALETTE[3]],
         opacity=0.55,
-        title=f"{meter_name.capitalize()} vs Outdoor Temperature — {site_label}",
+        title=f"Daily {meter_name.capitalize()} Use vs Outdoor Temperature — {site_label}",
         labels={
-            "temperature": "Daily Avg Temperature (°C)",
+            "temperature": "Daily Average Temperature (°C)",
             "consumption": f"Daily {meter_name.capitalize()} Total",
         },
     )
@@ -496,10 +497,10 @@ def peer_benchmark_histogram(
             line_dash="dash",
             line_color="#e11d48",
             line_width=2.5,
-            annotation_text=f"Selected: {building_val:,.1f}",
+            annotation_text=f"This building: {building_val:,.1f}",
             annotation_position="top right",
         )
-    fig.update_layout(yaxis_title="Peer Count", bargap=0.08)
+    fig.update_layout(yaxis_title="Number of Buildings", bargap=0.08)
     return apply_theme(fig, height=350)
 
 
@@ -511,14 +512,14 @@ def missing_comparison_bar(audit_df: pd.DataFrame) -> go.Figure:
     """Grouped bar chart comparing missing data points before and after cleaning."""
     fig = px.bar(
         audit_df,
-        x="Utility",
-        y=["Raw Missing", "Cleaned Missing"],
+        x="Meter Type",
+        y=["Missing Before Cleaning", "Missing After Cleaning"],
         barmode="group",
-        color_discrete_map={"Raw Missing": "#ef4444", "Cleaned Missing": "#3b82f6"},
-        title="Missing Value Reduction: Raw vs Preprocessed Datasets",
+        color_discrete_map={"Missing Before Cleaning": "#ef4444", "Missing After Cleaning": "#3b82f6"},
+        title="Missing Readings Before and After Cleaning",
     )
     fig.update_layout(
-        yaxis_title="Total Missing Observations",
+        yaxis_title="Number of Missing Readings",
         xaxis_title="",
         legend_title="",
     )
