@@ -36,7 +36,6 @@ OUTLIER_IQR_MULTIPLIER = 3
 
 
 def clean_metadata(meta_raw: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
-    """Clean the building metadata. Returns the cleaned table and the columns removed."""
     meta = meta_raw.copy()
 
     cols_to_drop = [
@@ -68,7 +67,6 @@ def clean_metadata(meta_raw: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
 
 
 def mark_removed_meters(meta: pd.DataFrame, dead_meters: dict[str, list[str]]) -> pd.DataFrame:
-    """Set a meter to 'No' for buildings whose meter column was removed as dead."""
     meta = meta.copy()
     for meter, buildings in dead_meters.items():
         if buildings and meter in meta.columns:
@@ -77,7 +75,6 @@ def mark_removed_meters(meta: pd.DataFrame, dead_meters: dict[str, list[str]]) -
 
 
 def clean_weather(weather_raw: pd.DataFrame) -> pd.DataFrame:
-    """Clean the weather data so every site has a row for every hour."""
     weather = weather_raw.copy()
 
     weather["precipDepth1HR"] = weather["precipDepth1HR"].clip(lower=0.0)
@@ -106,7 +103,6 @@ def clean_weather(weather_raw: pd.DataFrame) -> pd.DataFrame:
 
 
 def find_dead_columns(df: pd.DataFrame) -> dict[str, str]:
-    """Find meter columns with no useful readings. Returns {building: reason}."""
     dead = {}
     for col in df.columns:
         if (df[col] == 0).all():
@@ -117,11 +113,6 @@ def find_dead_columns(df: pd.DataFrame) -> dict[str, str]:
 
 
 def clean_meter(df_raw: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, str], int]:
-    """Clean one meter file.
-
-    Returns the cleaned table, the dead columns that were removed ({building: reason})
-    and the number of readings that were capped.
-    """
     dead = find_dead_columns(df_raw)
     df = df_raw.drop(columns=list(dead))
 
@@ -148,7 +139,6 @@ def read_meter(path: Path) -> pd.DataFrame:
 
 
 def check_cleaned_data(clean_dir: Path) -> list[str]:
-    """Check the cleaned files and return a list of problems found (empty if none)."""
     problems = []
 
     meta = pd.read_csv(clean_dir / "metadata" / "metadata.csv")
@@ -181,7 +171,6 @@ def check_cleaned_data(clean_dir: Path) -> list[str]:
 
 
 def to_builtin(value):
-    """Turn numpy numbers into plain Python numbers so they can be saved as JSON."""
     if isinstance(value, (np.integer,)):
         return int(value)
     if isinstance(value, (np.floating,)):

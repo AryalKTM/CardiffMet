@@ -54,7 +54,6 @@ def inject_custom_styles():
 
 
 def render_page_header(title: str, subtitle: str, icon: str | None = None):
-    """Render consistent clean header banner across all dashboard pages."""
     inject_custom_styles()
     header_text = f"{icon} {title}" if icon else title
     st.title(header_text)
@@ -77,7 +76,6 @@ METER_TYPES = [
 ]
 
 def _get_base_dir(cleaned: bool = True) -> Path:
-    """Resolve directory path for cleaned or raw data with robust fallback."""
     if cleaned:
         clean_path = BASE_DATA_DIR / "clean"
         if clean_path.exists():
@@ -94,7 +92,6 @@ def _get_base_dir(cleaned: bool = True) -> Path:
 
 
 def _resolve_meter_path(meter_type: str, cleaned: bool = True) -> Path:
-    """Resolve path to a meter CSV file."""
     base_dir = _get_base_dir(cleaned)
     file_path = base_dir / "meters" / f"{meter_type}.csv"
     if not file_path.exists():
@@ -103,7 +100,6 @@ def _resolve_meter_path(meter_type: str, cleaned: bool = True) -> Path:
 
 
 def _read_meter_columns(file_path: Path, target_cols: list[str]) -> pd.DataFrame:
-    """Read selected meter columns with timestamp index and float32 optimization."""
     if len(target_cols) <= 1:
         return pd.DataFrame()
     df = pd.read_csv(
@@ -119,7 +115,6 @@ def _read_meter_columns(file_path: Path, target_cols: list[str]) -> pd.DataFrame
 
 @st.cache_data(show_spinner=False)
 def load_metadata(cleaned: bool = True) -> pd.DataFrame:
-    """Load building metadata table."""
     base_dir = _get_base_dir(cleaned)
     meta_path = base_dir / "metadata" / "metadata.csv"
     if not meta_path.exists():
@@ -134,7 +129,6 @@ def load_metadata(cleaned: bool = True) -> pd.DataFrame:
 
 @st.cache_data(show_spinner=False, max_entries=2)
 def load_weather(nrows: int | None = None, cleaned: bool = True) -> pd.DataFrame:
-    """Load site weather observations."""
     base_dir = _get_base_dir(cleaned)
     weather_path = base_dir / "weather" / "weather.csv"
     if not weather_path.exists():
@@ -151,7 +145,6 @@ def load_meter(
     nrows: int | None = None,
     cleaned: bool = True,
 ) -> pd.DataFrame:
-    """Load hourly time-series readings for a given meter type with float32 optimization."""
     base_dir = _get_base_dir(cleaned)
     file_path = base_dir / "meters" / f"{meter_type}.csv"
     if not file_path.exists():
@@ -175,7 +168,6 @@ def load_meter_series(
     building_id: str,
     cleaned: bool = True,
 ) -> pd.Series | None:
-    """Load hourly time-series readings for a single building column (low memory)."""
     base_dir = _get_base_dir(cleaned)
     file_path = base_dir / "meters" / f"{meter_type}.csv"
     if not file_path.exists():
@@ -199,7 +191,6 @@ def load_site_meter(
     site: str,
     cleaned: bool = True,
 ) -> pd.DataFrame:
-    """Load hourly time-series readings only for buildings belonging to a specific site."""
     if site == "All Sites":
         return load_meter(meter_type, cleaned=cleaned)
 
@@ -218,7 +209,6 @@ def load_meter_buildings(
     building_ids: tuple[str, ...],
     cleaned: bool = True,
 ) -> pd.DataFrame:
-    """Load hourly time-series readings for an explicit list of building IDs."""
     file_path = _resolve_meter_path(meter_type, cleaned)
     if not file_path.exists():
         return pd.DataFrame()
@@ -230,7 +220,6 @@ def load_meter_buildings(
 
 @st.cache_data(show_spinner=False)
 def load_all_meter_totals(cleaned: bool = True) -> dict[str, float]:
-    """Compute aggregate consumption total for each meter type (fast precomputed cache)."""
     if SUMMARY_FILE.exists():
         try:
             with open(SUMMARY_FILE, "r") as f:
@@ -251,7 +240,6 @@ def load_all_meter_totals(cleaned: bool = True) -> dict[str, float]:
     return totals
 
 def load_meter_building_counts(cleaned: bool = True) -> dict[str, int]:
-    """Return building counts equipped per meter type (fast precomputed cache)."""
     if SUMMARY_FILE.exists():
         try:
             with open(SUMMARY_FILE, "r") as f:
@@ -265,7 +253,6 @@ def load_meter_building_counts(cleaned: bool = True) -> dict[str, int]:
 
 @st.cache_data(show_spinner=False)
 def load_cleaning_report() -> dict[str, Any]:
-    """Return the cleaning report saved by app_cleaning.py (empty if it is missing)."""
     if SUMMARY_FILE.exists():
         try:
             with open(SUMMARY_FILE, "r") as f:
@@ -286,32 +273,27 @@ METER_LABELS = {
 }
 
 def get_sites(meta: pd.DataFrame) -> list[str]:
-    """Return sorted unique site identifiers."""
     if "site_id" in meta.columns:
         return sorted([str(s) for s in meta["site_id"].dropna().unique()])
     return []
 
 def get_usage_types(meta: pd.DataFrame) -> list[str]:
-    """Return sorted primary space usage categories."""
     if "primaryspaceusage" in meta.columns:
         return sorted([str(u) for u in meta["primaryspaceusage"].dropna().unique() if str(u).strip()])
     return []
 
 def get_buildings_for_site(meta: pd.DataFrame, site: str) -> pd.DataFrame:
-    """Filter metadata to a specific site."""
     if "site_id" in meta.columns:
         return meta[meta["site_id"] == site].copy()
     return meta.copy()
 
 def get_meter_columns_for_site(df_meter: pd.DataFrame, site: str) -> list[str]:
-    """Extract columns from meter DataFrame that belong to a specific site."""
     if not site or site == "All Sites":
         return list(df_meter.columns)
     prefix = f"{site}_"
     return [col for col in df_meter.columns if col.startswith(prefix)]
 
 def get_active_meters_for_building(meta: pd.DataFrame, building_id: str) -> list[str]:
-    """Determine which meters are recorded or flagged for a given building."""
     match = meta[meta["building_id"] == building_id]
     if match.empty:
         return []
@@ -325,7 +307,6 @@ def get_active_meters_for_building(meta: pd.DataFrame, building_id: str) -> list
     return active
 
 def get_building_info(meta: pd.DataFrame, building_id: str) -> dict[str, Any]:
-    """Retrieve full attribute dictionary for a single building."""
     match = meta[meta["building_id"] == building_id]
     if match.empty:
         return {}
@@ -333,7 +314,6 @@ def get_building_info(meta: pd.DataFrame, building_id: str) -> dict[str, Any]:
 
 
 def compute_portfolio_kpis(meta: pd.DataFrame) -> dict[str, float | int]:
-    """Compute top-level summary metrics for the full building portfolio."""
     total_buildings = len(meta)
     total_sites = int(meta["site_id"].nunique()) if "site_id" in meta.columns else 0
     total_area_sqm = float(meta["sqm"].sum()) if "sqm" in meta.columns else 0.0
@@ -347,7 +327,6 @@ def compute_portfolio_kpis(meta: pd.DataFrame) -> dict[str, float | int]:
     }
 
 def compute_site_totals(df_meter: pd.DataFrame, sites: list[str]) -> pd.DataFrame:
-    """Compute aggregate meter consumption and building counts per campus site."""
     site_totals = []
     for s in sites:
         cols = [c for c in df_meter.columns if c.startswith(f"{s}_")]
@@ -367,7 +346,6 @@ def compute_site_totals(df_meter: pd.DataFrame, sites: list[str]) -> pd.DataFram
 def compute_top_consumers(
     df_meter: pd.DataFrame, site: str | None = None, n: int = 15
 ) -> pd.DataFrame:
-    """Identify and rank top consuming buildings for a given meter utility."""
     if site and site != "All Sites":
         cols = [c for c in df_meter.columns if c.startswith(f"{site}_")]
     else:
@@ -390,13 +368,11 @@ def compute_top_consumers(
 def compute_monthly_aggregates(
     df_meter: pd.DataFrame, columns: list[str] | None = None
 ) -> pd.DataFrame:
-    """Aggregate hourly consumption series into calendar month totals."""
     subset = df_meter[columns] if columns else df_meter
     monthly = subset.resample("ME").sum()
     return monthly
 
 def compute_series_stats(series: pd.Series) -> dict[str, float]:
-    """Compute summary operational metrics for a building's energy time-series."""
     clean_s = series.dropna()
     if clean_s.empty:
         return {
@@ -428,7 +404,6 @@ def compute_series_stats(series: pd.Series) -> dict[str, float]:
     }
 
 def compute_diurnal_profile(df: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
-    """Calculate 24-hour average consumption profile across selected buildings."""
     subset = df[columns].copy()
     subset["hour"] = subset.index.hour
     
@@ -443,7 +418,6 @@ def compute_diurnal_profile(df: pd.DataFrame, columns: list[str]) -> pd.DataFram
 def compute_weekday_weekend_profile(
     df: pd.DataFrame, columns: list[str]
 ) -> tuple[pd.Series, pd.Series]:
-    """Calculate 24-hour profiles separated into Weekdays vs Weekends."""
     subset = df[columns].copy()
     subset["hour"] = subset.index.hour
     subset["is_weekend"] = subset.index.dayofweek >= 5
@@ -457,7 +431,6 @@ def compute_weekday_weekend_profile(
     return s_weekday, s_weekend
 
 def compute_heatmap_matrix(df: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
-    """Compute day-of-week by hour-of-day mean consumption matrix."""
     subset = df[columns].copy()
     subset["hour"] = subset.index.hour
     subset["dow"] = subset.index.day_name()
@@ -471,7 +444,6 @@ def compute_heatmap_matrix(df: pd.DataFrame, columns: list[str]) -> pd.DataFrame
     return pivot.reindex([d for d in dow_order if d in pivot.index])
 
 def compute_weather_kpis(site_weather: pd.DataFrame) -> dict[str, float | int]:
-    """Compute summary climate metrics for a campus weather station."""
     if site_weather.empty:
         return {
             "records": 0,
@@ -494,7 +466,6 @@ def compute_weather_kpis(site_weather: pd.DataFrame) -> dict[str, float | int]:
 def align_energy_and_weather(
     df_meter: pd.DataFrame, site_cols: list[str], site_weather: pd.DataFrame
 ) -> pd.DataFrame:
-    """Align daily total consumption with daily mean outdoor temperature."""
     if not site_cols or site_weather.empty:
         return pd.DataFrame(columns=["consumption", "temperature"])
 
@@ -516,7 +487,6 @@ PLOTLY_CONFIG = {"responsive": True, "displayModeBar": False}
 
 
 def apply_theme(fig: go.Figure, height: int = 400, title: str | None = None) -> go.Figure:
-    """Apply standard clean styling across all dashboard charts."""
     layout_kwargs: dict = {
         "template": "plotly_white",
         "height": height,
@@ -540,7 +510,6 @@ def apply_theme(fig: go.Figure, height: int = 400, title: str | None = None) -> 
 
 
 def site_map(meta: pd.DataFrame, color_by: str = "site_id") -> go.Figure:
-    """Interactive geographic map of building locations (OpenStreetMap)."""
     valid_coords = meta.dropna(subset=["lat", "lng"]).copy()
     if valid_coords.empty:
         fig = go.Figure()
@@ -576,7 +545,6 @@ def site_map(meta: pd.DataFrame, color_by: str = "site_id") -> go.Figure:
 
 
 def space_usage_bar(meta: pd.DataFrame) -> go.Figure:
-    """Simple clean horizontal bar chart showing building counts by space usage."""
     usage_counts = meta["primaryspaceusage"].value_counts().reset_index()
     usage_counts.columns = ["Building Type", "Count"]
     usage_counts = usage_counts.sort_values("Count", ascending=True)
@@ -603,7 +571,6 @@ def distribution_histogram(
     color_idx: int = 0,
     x_label: str | None = None,
 ) -> go.Figure:
-    """Simple clean histogram distribution without cluttering marginal boxplots."""
     clean_series = df[column].dropna()
     fig = px.histogram(
         clean_series,
@@ -621,7 +588,6 @@ def distribution_histogram(
 
 
 def utility_totals_bar(totals_df: pd.DataFrame) -> go.Figure:
-    """Horizontal bar chart showing aggregate recorded consumption by meter type."""
     sorted_df = totals_df.sort_values("Total Consumption", ascending=True)
     fig = px.bar(
         sorted_df,
@@ -641,7 +607,6 @@ def utility_totals_bar(totals_df: pd.DataFrame) -> go.Figure:
 
 
 def site_consumption_bar(site_totals_df: pd.DataFrame, utility_name: str) -> go.Figure:
-    """Campus-level cumulative energy comparison bar chart."""
     if site_totals_df.empty or "Site" not in site_totals_df.columns:
         fig = go.Figure()
         fig.add_annotation(text="No readings for this meter type at any site.", showarrow=False)
@@ -665,7 +630,6 @@ def site_consumption_bar(site_totals_df: pd.DataFrame, utility_name: str) -> go.
 
 
 def top_consumers_bar(top_df: pd.DataFrame, title: str = "Buildings That Use the Most") -> go.Figure:
-    """Clean ranked horizontal bar chart of the highest consuming facilities."""
     if top_df.empty or "building" not in top_df.columns:
         fig = go.Figure()
         fig.add_annotation(text="No building readings available.", showarrow=False)
@@ -699,7 +663,6 @@ def box_by_group(
     x_label: str = "",
     y_label: str = "",
 ) -> go.Figure:
-    """Box plot showing distribution variance across facility usage categories."""
     fig = px.box(
         df,
         x=x_col,
@@ -721,7 +684,6 @@ def monthly_trend_chart(
     monthly_df: pd.DataFrame,
     title: str = "Monthly Total",
 ) -> go.Figure:
-    """Clean monthly trend line with markers showing consumption progression."""
     fig = go.Figure()
     for i, col in enumerate(monthly_df.columns):
         fig.add_trace(
@@ -743,7 +705,6 @@ def monthly_trend_chart(
 
 
 def seasonal_bar_chart(season_df: pd.DataFrame, utility_name: str) -> go.Figure:
-    """Clean seasonal average comparison bar chart."""
     fig = px.bar(
         season_df,
         x="Season",
@@ -767,7 +728,6 @@ def timeseries_line(
     title: str = "Meter Readings Over Time",
     y_label: str = "Reading",
 ) -> go.Figure:
-    """Simple clean interactive time-series line chart (no clunky range slider)."""
     fig = go.Figure()
     for i, col in enumerate(columns):
         fig.add_trace(
@@ -792,7 +752,6 @@ def diurnal_profile_chart(
     profile_df: pd.DataFrame,
     title: str = "Average Use Through the Day",
 ) -> go.Figure:
-    """Clean 24-hour diurnal profile curve with hourly markers."""
     fig = go.Figure()
     fig.add_trace(
         go.Scatter(
@@ -818,7 +777,6 @@ def weekday_vs_weekend_chart(
     s_weekend: pd.Series,
     title: str = "Weekday vs Weekend",
 ) -> go.Figure:
-    """Clean comparative load profile contrasting operational days vs weekends."""
     fig = go.Figure()
     fig.add_trace(
         go.Scatter(
@@ -853,7 +811,6 @@ def hour_dow_heatmap(
     pivot_df: pd.DataFrame,
     title: str = "Average Use by Hour and Day of the Week",
 ) -> go.Figure:
-    """2D Heatmap visualizing weekly operational rhythms."""
     fig = px.imshow(
         pivot_df,
         aspect="auto",
@@ -875,7 +832,6 @@ def weather_timeseries_line(
     site: str,
     var_label: str | None = None,
 ) -> go.Figure:
-    """Clean line chart for a meteorological variable over time."""
     site_label = "All Sites" if site == "All Sites" else f"Site: {site}"
     if site == "All Sites" or ("site_id" in df.columns and df["site_id"].nunique() > 1):
         plot_df = df.groupby("timestamp", as_index=False)[var_col].mean()
@@ -894,7 +850,6 @@ def weather_timeseries_line(
 
 
 def weather_month_hour_heatmap(p_table: pd.DataFrame, site: str) -> go.Figure:
-    """Clean 2D temperature heatmap across Month × Hour of Day."""
     fig = px.imshow(
         p_table,
         aspect="auto",
@@ -907,7 +862,6 @@ def weather_month_hour_heatmap(p_table: pd.DataFrame, site: str) -> go.Figure:
 
 
 def weather_correlation_heatmap(weather: pd.DataFrame, site: str) -> go.Figure:
-    """Correlation matrix across atmospheric observation variables."""
     site_label = "All Sites" if site == "All Sites" else f"Site: {site}"
     site_w = (
         weather[weather["site_id"] == site]
@@ -933,7 +887,6 @@ def energy_vs_temperature_scatter(
     meter_name: str,
     site: str,
 ) -> go.Figure:
-    """Clean scatter plot of daily consumption against outdoor temperature."""
     site_label = "All Sites" if site == "All Sites" else f"Site: {site}"
     fig = px.scatter(
         df_daily,
@@ -961,7 +914,6 @@ def peer_benchmark_histogram(
     color_hex: str = "#8da0cb",
     nbins: int = 25,
 ) -> go.Figure:
-    """Clean peer benchmark histogram with a clear marker line for the selected building."""
     fig = px.histogram(
         peers,
         x=col,
@@ -984,7 +936,6 @@ def peer_benchmark_histogram(
 
 
 def missing_comparison_bar(audit_df: pd.DataFrame) -> go.Figure:
-    """Grouped bar chart comparing missing data points before and after cleaning."""
     fig = px.bar(
         audit_df,
         x="Meter Type",
@@ -1002,7 +953,6 @@ def missing_comparison_bar(audit_df: pd.DataFrame) -> go.Figure:
 
 
 def page_overview():
-    """Page: General Overview."""
     render_page_header(
         title="Overview",
         subtitle="A summary of all 1,636 buildings in the dataset across 19 sites: where they are, what they are used for, and how much each meter type recorded in 2016 and 2017.",
@@ -1125,7 +1075,6 @@ def page_overview():
 
 
 def page_energy_analysis():
-    """Page: Energy Use and Trends."""
     render_page_header(
         title="Energy Use and Trends",
         subtitle="Compare use between sites, individual buildings and building types, and see how it changes across the months and seasons.",
@@ -1283,7 +1232,6 @@ def page_energy_analysis():
 
 
 def page_meter_explorer():
-    """Page: Meter Readings Over Time."""
     render_page_header(
         title="Meter Readings Over Time",
         subtitle="Look at hourly meter readings in detail, and see how use changes through the day and across the week.",
@@ -1457,7 +1405,6 @@ def page_meter_explorer():
 
 
 def page_weather_climate():
-    """Page: Weather and Climate."""
     render_page_header(
         title="Weather and Climate",
         subtitle="Hourly weather readings for the 19 sites, and how outdoor temperature relates to energy use.",
@@ -1603,7 +1550,6 @@ def page_weather_climate():
 
 
 def page_building_profiles():
-    """Page: Building Profiles."""
     render_page_header(
         title="Building Profiles",
         subtitle="Details for one building or a group of buildings: size, age, ratings, meter readings, and how they compare with similar buildings.",
@@ -1893,7 +1839,6 @@ def page_building_profiles():
 
 
 def page_data_audit():
-    """Page: Data Quality and Cleaning."""
     render_page_header(
         title="Data Quality and Cleaning",
         subtitle="What was wrong with the raw data, what the cleaning changed, and what each metadata column contains.",
