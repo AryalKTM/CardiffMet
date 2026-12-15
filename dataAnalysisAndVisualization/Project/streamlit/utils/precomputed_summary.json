@@ -1,12 +1,12 @@
 {
   "clean": {
     "totals": {
-      "electricity": 3652094661.2893715,
-      "chilledwater": 434852988160.9781,
-      "gas": 1771014957.864695,
+      "electricity": 3652094661.289371,
+      "chilledwater": 434852988160.97797,
+      "gas": 1771014957.8646953,
       "hotwater": 123649045565.56442,
-      "steam": 2785194436.2920384,
-      "water": 1201580765.726261,
+      "steam": 2785194436.292038,
+      "water": 1201580765.7262611,
       "irrigation": 152049436.5324619,
       "solar": 1520332.7998
     },
@@ -23,11 +23,11 @@
   },
   "raw": {
     "totals": {
-      "electricity": 3653670996.2971997,
+      "electricity": 3653670996.2972,
       "chilledwater": 439264714952.2036,
-      "gas": 1838419654.8419,
-      "hotwater": 130445000400.12033,
-      "steam": 12967736894.9242,
+      "gas": 1838419654.8418999,
+      "hotwater": 130445000400.1203,
+      "steam": 12967736894.924198,
       "water": 1241816207.03,
       "irrigation": 192595739.88609996,
       "solar": 1525580.2387999997
@@ -42,5 +42,261 @@
       "irrigation": 37,
       "solar": 5
     }
+  },
+  "cleaning": {
+    "metadata_columns_removed": [
+      "building_id.1",
+      "Unnamed: 3"
+    ],
+    "meters": [
+      {
+        "meter": "electricity",
+        "raw_buildings": 1578,
+        "clean_buildings": 1572,
+        "dead_removed": 6,
+        "raw_missing": 1312095,
+        "clean_missing": 1211918,
+        "gaps_filled": 100177,
+        "spikes_capped": 229952
+      },
+      {
+        "meter": "chilledwater",
+        "raw_buildings": 555,
+        "clean_buildings": 548,
+        "dead_removed": 7,
+        "raw_missing": 676512,
+        "clean_missing": 554869,
+        "gaps_filled": 121643,
+        "spikes_capped": 137292
+      },
+      {
+        "meter": "gas",
+        "raw_buildings": 177,
+        "clean_buildings": 177,
+        "dead_removed": 0,
+        "raw_missing": 103630,
+        "clean_missing": 93470,
+        "gaps_filled": 10160,
+        "spikes_capped": 179940
+      },
+      {
+        "meter": "hotwater",
+        "raw_buildings": 185,
+        "clean_buildings": 184,
+        "dead_removed": 1,
+        "raw_missing": 201260,
+        "clean_missing": 192414,
+        "gaps_filled": 8846,
+        "spikes_capped": 46741
+      },
+      {
+        "meter": "steam",
+        "raw_buildings": 370,
+        "clean_buildings": 350,
+        "dead_removed": 20,
+        "raw_missing": 730865,
+        "clean_missing": 364282,
+        "gaps_filled": 366583,
+        "spikes_capped": 58415
+      },
+      {
+        "meter": "water",
+        "raw_buildings": 146,
+        "clean_buildings": 144,
+        "dead_removed": 2,
+        "raw_missing": 148128,
+        "clean_missing": 96872,
+        "gaps_filled": 51256,
+        "spikes_capped": 41854
+      },
+      {
+        "meter": "irrigation",
+        "raw_buildings": 37,
+        "clean_buildings": 37,
+        "dead_removed": 0,
+        "raw_missing": 69435,
+        "clean_missing": 51164,
+        "gaps_filled": 18271,
+        "spikes_capped": 14884
+      },
+      {
+        "meter": "solar",
+        "raw_buildings": 5,
+        "clean_buildings": 4,
+        "dead_removed": 1,
+        "raw_missing": 17656,
+        "clean_missing": 8,
+        "gaps_filled": 17648,
+        "spikes_capped": 1703
+      }
+    ],
+    "dead_meters": {
+      "electricity": [
+        {
+          "building": "Eagle_assembly_Noel",
+          "reason": "all zero"
+        },
+        {
+          "building": "Eagle_lodging_Garland",
+          "reason": "all missing"
+        },
+        {
+          "building": "Hog_assembly_Arlie",
+          "reason": "all zero"
+        },
+        {
+          "building": "Hog_assembly_Marilynn",
+          "reason": "all zero"
+        },
+        {
+          "building": "Hog_assembly_Una",
+          "reason": "all zero"
+        },
+        {
+          "building": "Rat_public_Ulysses",
+          "reason": "all missing"
+        }
+      ],
+      "chilledwater": [
+        {
+          "building": "Bobcat_assembly_Franklin",
+          "reason": "all missing"
+        },
+        {
+          "building": "Cockatoo_education_Evangeline",
+          "reason": "all missing"
+        },
+        {
+          "building": "Cockatoo_education_Maynard",
+          "reason": "all missing"
+        },
+        {
+          "building": "Cockatoo_lodging_Jarrod",
+          "reason": "all missing"
+        },
+        {
+          "building": "Eagle_lodging_Blake",
+          "reason": "all zero"
+        },
+        {
+          "building": "Hog_assembly_Arlie",
+          "reason": "all zero"
+        },
+        {
+          "building": "Peacock_office_Dara",
+          "reason": "all missing"
+        }
+      ],
+      "gas": [],
+      "hotwater": [
+        {
+          "building": "Eagle_lodging_Blake",
+          "reason": "all zero"
+        }
+      ],
+      "steam": [
+        {
+          "building": "Cockatoo_education_Gussie",
+          "reason": "all missing"
+        },
+        {
+          "building": "Cockatoo_education_Joel",
+          "reason": "all missing"
+        },
+        {
+          "building": "Cockatoo_education_Maynard",
+          "reason": "all missing"
+        },
+        {
+          "building": "Cockatoo_education_Mayra",
+          "reason": "all missing"
+        },
+        {
+          "building": "Cockatoo_education_Sheryl",
+          "reason": "all missing"
+        },
+        {
+          "building": "Cockatoo_industrial_Nathaniel",
+          "reason": "all missing"
+        },
+        {
+          "building": "Cockatoo_lodging_Aimee",
+          "reason": "all missing"
+        },
+        {
+          "building": "Cockatoo_lodging_Albert",
+          "reason": "all missing"
+        },
+        {
+          "building": "Cockatoo_lodging_Ana",
+          "reason": "all missing"
+        },
+        {
+          "building": "Cockatoo_lodging_Cletus",
+          "reason": "all missing"
+        },
+        {
+          "building": "Cockatoo_lodging_Elvia",
+          "reason": "all missing"
+        },
+        {
+          "building": "Cockatoo_lodging_Eric",
+          "reason": "all missing"
+        },
+        {
+          "building": "Cockatoo_lodging_Tessie",
+          "reason": "all missing"
+        },
+        {
+          "building": "Cockatoo_office_Paige",
+          "reason": "all missing"
+        },
+        {
+          "building": "Cockatoo_office_Roxanna",
+          "reason": "all missing"
+        },
+        {
+          "building": "Cockatoo_public_Leah",
+          "reason": "all missing"
+        },
+        {
+          "building": "Cockatoo_religion_Diedre",
+          "reason": "all missing"
+        },
+        {
+          "building": "Hog_assembly_Arlie",
+          "reason": "all zero"
+        },
+        {
+          "building": "Peacock_office_Dara",
+          "reason": "all missing"
+        },
+        {
+          "building": "Peacock_office_Naomi",
+          "reason": "all missing"
+        }
+      ],
+      "water": [
+        {
+          "building": "Bobcat_education_Alissa",
+          "reason": "all missing"
+        },
+        {
+          "building": "Bobcat_office_Melody",
+          "reason": "all missing"
+        }
+      ],
+      "irrigation": [],
+      "solar": [
+        {
+          "building": "Bobcat_office_Justine",
+          "reason": "all missing"
+        }
+      ]
+    },
+    "check_notes": [
+      "steam: all-zero columns after filling gaps ['Hog_office_Simon']",
+      "water: all-zero columns after filling gaps ['Bobcat_science_Tammy']"
+    ]
   }
 }
