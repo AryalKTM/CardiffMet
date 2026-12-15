@@ -15,11 +15,11 @@ st.set_page_config(
 
 pages = [
     st.Page(str(STREAMLIT_DIR / "pages" / "Overview.py"), title="General Overview", default=True),
-    st.Page(str(STREAMLIT_DIR / "pages" / "Energy_Analysis.py"), title="Energy Analytics and Trends"),
-    st.Page(str(STREAMLIT_DIR / "pages" / "Meter_Explorer.py"), title="Meter Time-Series Data"),
-    st.Page(str(STREAMLIT_DIR / "pages" / "Weather_Climate.py"), title="Weather and Climate Dynamics"),
+    st.Page(str(STREAMLIT_DIR / "pages" / "Energy_Analysis.py"), title="Energy Use and Trends"),
+    st.Page(str(STREAMLIT_DIR / "pages" / "Meter_Explorer.py"), title="Meter Readings Over Time"),
+    st.Page(str(STREAMLIT_DIR / "pages" / "Weather_Climate.py"), title="Weather and Climate"),
     st.Page(str(STREAMLIT_DIR / "pages" / "Building_Profiles.py"), title="Building Profiles"),
-    st.Page(str(STREAMLIT_DIR / "pages" / "Data_Audit.py"), title="Data Quality and Cleanup"),
+    st.Page(str(STREAMLIT_DIR / "pages" / "Data_Audit.py"), title="Data Quality and Cleaning"),
 ]
 
 nav = st.navigation(pages)

@@ -17,8 +17,8 @@ from utils.metrics import align_energy_and_weather, compute_weather_kpis
 from utils.ui import render_page_header
 
 render_page_header(
-    title="Weather & Climate Dynamics",
-    subtitle="Atmospheric observations across the 19 sites and empirical correlation between ambient weather and facility energy demand.",
+    title="Weather and Climate",
+    subtitle="Hourly weather readings for the 19 sites, and how outdoor temperature relates to energy use.",
 )
 
 weather = load_weather()
@@ -36,7 +36,7 @@ WEATHER_VARS = [
 ]
 
 # --- Sidebar Site Selector ---
-selected_site = st.sidebar.selectbox("Select Campus Site:", ["All Sites"] + sites, index=0)
+selected_site = st.sidebar.selectbox("Site:", ["All Sites"] + sites, index=0)
 if selected_site == "All Sites":
     site_weather = weather.sort_values("timestamp")
 else:
@@ -47,34 +47,42 @@ if site_weather.empty:
     st.warning(f"No weather observations recorded for {scope_msg}.")
     st.stop()
 
-# --- Section 1: Climate KPIs ---
+# --- Section 1: Key numbers ---
 w_kpis = compute_weather_kpis(site_weather)
 
 k1, k2, k3, k4, k5 = st.columns(5)
-k1.metric("Station Records", f"{w_kpis['records']:,}")
-k2.metric("Mean Air Temp", f"{w_kpis['mean_temp']:.1f} °C")
-k3.metric("Temp Extreme Range", f"{w_kpis['min_temp']:.1f} to {w_kpis['max_temp']:.1f} °C")
-k4.metric("Avg Wind Speed", f"{w_kpis['mean_wind']:.1f} m/s")
-k5.metric("Total Recorded Precip", f"{w_kpis['total_precip']:.0f} mm")
+k1.metric("Hourly Readings", f"{w_kpis['records']:,}")
+k2.metric("Average Temperature", f"{w_kpis['mean_temp']:.1f} °C")
+k3.metric("Lowest to Highest", f"{w_kpis['min_temp']:.1f} to {w_kpis['max_temp']:.1f} °C")
+k4.metric("Average Wind Speed", f"{w_kpis['mean_wind']:.1f} m/s")
+k5.metric(
+    "Total Rainfall",
+    f"{w_kpis['total_precip']:,.0f}",
+    help=(
+        "Sum of the hourly rainfall readings. The values look like tenths of a millimetre rather than "
+        "millimetres, so use this to compare sites rather than as an exact amount. "
+        "Some sites (mostly in Europe) have no rainfall recorded."
+    ),
+)
 
 st.divider()
 
-# --- Section 2: Weather Time-Series Trajectory ---
-st.markdown("### Meteorological Trajectory")
+# --- Section 2: Weather over time ---
+st.markdown("### Weather Over Time")
 
 col_var1, _ = st.columns([1, 2])
 with col_var1:
     var_labels = {
         "airTemperature": "Air Temperature (°C)",
-        "dewTemperature": "Dew Point Temperature (°C)",
+        "dewTemperature": "Dew Point (°C)",
         "windSpeed": "Wind Speed (m/s)",
         "windDirection": "Wind Direction (degrees)",
         "seaLvlPressure": "Sea Level Pressure (hPa)",
-        "precipDepth1HR": "Precipitation 1-Hr (mm)",
-        "cloudCoverage": "Cloud Coverage (oktas)",
+        "precipDepth1HR": "Rainfall per Hour",
+        "cloudCoverage": "Cloud Cover (oktas, eighths of the sky)",
     }
     chosen_var = st.selectbox(
-        "Primary Weather Variable to Display:",
+        "Weather measurement:",
         options=WEATHER_VARS,
         index=0,
         format_func=lambda x: var_labels.get(x, x),
@@ -91,8 +99,13 @@ st.plotly_chart(
 
 st.divider()
 
-# --- Section 3: Atmospheric Patterns & Correlation ---
-st.markdown("### Atmospheric Patterns and Correlation")
+# --- Section 3: Temperature patterns and correlation ---
+st.markdown("### Temperature Patterns and Links Between Measurements")
+st.caption(
+    "Left: average temperature for each month and hour of the day. "
+    "Right: correlation runs from -1 to 1. Close to 1 means two measurements rise together, "
+    "close to -1 means one rises as the other falls, and close to 0 means there is no clear straight-line link."
+)
 
 col_heat, col_corr = st.columns(2)
 
@@ -115,22 +128,24 @@ with col_corr:
 
 st.divider()
 
-# --- Section 4: Weather vs Energy Demand Response ---
-st.markdown("### Thermal Energy Response: Demand vs Outdoor Temperature")
+# --- Section 4: Energy use vs temperature ---
+st.markdown("### Energy Use vs Outdoor Temperature")
 st.caption(
-    "Analyze how ambient outdoor temperature impacts daily utility demand (identifying weather sensitivity, cooling balance points, and heating baseloads)."
+    "Each point is one day. If use goes up on hot days, the meter is likely affected by cooling; "
+    "if it goes up on cold days, by heating. Days when meters were not recording yet (showing 0) "
+    "can appear as a separate line of points along the bottom."
 )
 
 col_meter_sel, _ = st.columns([1, 2])
 with col_meter_sel:
     energy_meter_choice = st.selectbox(
-        "Correlate With Meter Utility:",
+        "Meter type:",
         options=METER_TYPES,
         index=0,
         format_func=lambda x: x.capitalize(),
     )
 
-with st.spinner("Aligning daily energy with weather..."):
+with st.spinner("Matching daily use with daily temperature..."):
     try:
         df_target_meter = load_meter(energy_meter_choice)
         site_meter_cols = get_meter_columns_for_site(df_target_meter, selected_site)
@@ -146,6 +161,6 @@ with st.spinner("Aligning daily energy with weather..."):
             )
         else:
             scope_msg = "all sites" if selected_site == "All Sites" else f"site {selected_site}"
-            st.info(f"Insufficient overlapping time-series data between {energy_meter_choice} and weather for {scope_msg}.")
+            st.info(f"Not enough days with both {energy_meter_choice} readings and weather data for {scope_msg}.")
     except Exception as e:  # noqa: BLE001
-        st.warning(f"Could not correlate {energy_meter_choice} with weather: {e}")
+        st.warning(f"Could not compare {energy_meter_choice} with the weather: {e}")
