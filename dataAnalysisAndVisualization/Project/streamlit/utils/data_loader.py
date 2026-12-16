@@ -49,8 +49,22 @@ def _resolve_meter_path(meter_type: str, cleaned: bool = True) -> Path:
     return file_path
 
 
+def _assert_not_lfs_pointer(file_path: Path) -> None:
+    """Raise an actionable error if a data file is an unresolved Git LFS pointer."""
+    if not file_path.exists():
+        return
+    with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
+        first_line = f.readline().strip()
+    if first_line == "version https://git-lfs.github.com/spec/v1":
+        raise RuntimeError(
+            f"Data file '{file_path}' is an unresolved Git LFS pointer. "
+            "Run 'git lfs install && git lfs pull' to download the dataset."
+        )
+
+
 def _read_meter_columns(file_path: Path, target_cols: list[str]) -> pd.DataFrame:
     """Read selected meter columns with timestamp index and float32 optimization."""
+    _assert_not_lfs_pointer(file_path)
     if len(target_cols) <= 1:
         return pd.DataFrame()
     df = pd.read_csv(
@@ -71,7 +85,8 @@ def load_metadata(cleaned: bool = True) -> pd.DataFrame:
     meta_path = base_dir / "metadata" / "metadata.csv"
     if not meta_path.exists():
         meta_path = BASE_DATA_DIR / "metadata" / "metadata.csv"
-    
+
+    _assert_not_lfs_pointer(meta_path)
     df = pd.read_csv(meta_path)
     numeric_cols = ["sqm", "sqft", "lat", "lng", "yearbuilt", "numberoffloors", "occupants"]
     for col in numeric_cols:
@@ -86,7 +101,8 @@ def load_weather(nrows: int | None = None, cleaned: bool = True) -> pd.DataFrame
     weather_path = base_dir / "weather" / "weather.csv"
     if not weather_path.exists():
         weather_path = BASE_DATA_DIR / "weather" / "weather.csv"
-        
+
+    _assert_not_lfs_pointer(weather_path)
     df = pd.read_csv(weather_path, parse_dates=["timestamp"], nrows=nrows)
     for col in df.select_dtypes(include="float64").columns:
         df[col] = df[col].astype(np.float32)
@@ -106,6 +122,7 @@ def load_meter(
     if not file_path.exists():
         raise FileNotFoundError(f"Meter file '{meter_type}.csv' not found in {base_dir}")
 
+    _assert_not_lfs_pointer(file_path)
     df = pd.read_csv(
         file_path,
         parse_dates=["timestamp"],

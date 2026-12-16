@@ -45,6 +45,11 @@ def apply_theme(fig: go.Figure, height: int = 400, title: str | None = None) -> 
 
 def site_map(meta: pd.DataFrame, color_by: str = "site_id") -> go.Figure:
     """Interactive geographic map of building locations (OpenStreetMap)."""
+    if "lat" not in meta.columns or "lng" not in meta.columns:
+        fig = go.Figure()
+        fig.add_annotation(text="No geographic coordinates available.", showarrow=False)
+        return apply_theme(fig, height=500)
+
     valid_coords = meta.dropna(subset=["lat", "lng"]).copy()
     if valid_coords.empty:
         fig = go.Figure()
